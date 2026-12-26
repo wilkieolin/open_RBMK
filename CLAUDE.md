@@ -28,7 +28,24 @@ Work is tracked as cards in `kanban/` with the **kanban-ai** skill (`.claude/ski
 Code comments cite it as "PROGRESS (n)"; the done cards summarise it and point into it. Do not
 append to it. The retired plans (`TIER_A/B_WORKPLAN`, `PROJECT_PLAN`, …) are in `docs/history/`.
 
+## Goal and order of work (owner, 2026-12-25)
+
+The aim is **a realistic, real-time simulation, not a forensic model for novel failure analysis**. Assume no
+further incident records or documents will be found: an input the sources on disk do not fix becomes a labelled
+ASSUMPTION with a bracket, not a research question. The post-AZ-5 drum and flow record is an unexplained check
+(#29 closed; no fuel-dispersal model). INSAG-7 Fig. II-7 is taken as printed (#28 closed).
+
+Order: #27 (running) → #48 (the new nominal: as-printed tilt on Fig. 11 rod types) and, beside them, #30, #31,
+#34 (numerics and diagnostics), #45 (measured channel flows), #47 run 2, #46 (1983 start-up act) → close #32,
+#35, #37, #36 as brackets → #41 Morris. The real-time line is #42 (GPU thermal-hydraulics, ~1000x) → #49
+(detectors) → #43 (panel).
+
 ## Machine and process rules (hard)
+
+- **Where runs happen:** `ssh spark2` (the GB10, host `promaxgb10-49f4`), checkout `~/code/RBMK`, Julia at
+  `~/.juliaup/bin/julia` (not on a non-interactive PATH), logs in `~/rbmk_logs/`. Other checkouts (e.g. the
+  strongarm clone) have no DRAGON build, data or GPU: edit and commit there or on spark2, but never leave
+  spark2's tree with uncommitted results.
 
 - **DGX Spark GB10, ~110–120 GB unified CPU/GPU memory.** Analyse memory before any non-trivial
   GPU job; exceeding it pages to disk and locks the machine (hard reset). Never form a dense core

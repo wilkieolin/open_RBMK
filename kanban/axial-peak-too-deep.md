@@ -31,3 +31,4 @@ the flux ~35 cm too deep. The axial location sets where the void feedback and th
   - The newton B4 excursion peak stays in bundle 4, with Kz at peak 2.49 → 2.45.
   - ДКЭв axial rms gets slightly worse (0.054 → 0.058).
   - Hypothesis 3 is retracted as an explanation of the depth. The 716 cm УСП mis-typing is real, but the refit absorbs it. (by @assistant)
+- 2026-12-25: Review: the rod-type hypothesis is retracted (#44) and the mean t = 0 shape is reproduced, so the remaining candidates are rod speed, CPS worth and TH feedback. #29 is closed, so this card no longer bears on the drum record; it matters for where the panel shows the damage. Lower priority than #27, #48, #45 and #30. (by @assistant)

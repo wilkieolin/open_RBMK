@@ -19,3 +19,4 @@ the B5 inputs (brackets A/B).
 
 ## Narrative
 - 2026-11-08: Opened from PROGRESS (34)/(36). (by @assistant)
+- 2026-12-25: No further documents are expected (owner). Finish this as a like-with-like statement from the sources in hand (INSAG-7 pp. 36, 83; [TD722] p. 64: a core value near equilibrium burnup with additional absorbers), then fix the B5 bracket: A (2.35 beta), B (3.22 beta), and an upper member scaled toward the sourced ~5 beta, labelled as such. #47 run 1 shows the void worth changes the size of the excursion by a factor ~2 but not, alone, whether it happens. (by @assistant)

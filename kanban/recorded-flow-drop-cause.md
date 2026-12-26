@@ -22,3 +22,4 @@ after AZ-5 (the DREG-fitted run-down is extrapolated).
 
 ## Narrative
 - 2026-11-08: Opened from PROGRESS (43) and (49). (by @assistant)
+- 2026-12-25: No further incident documents are expected (owner). Close this card on its second criterion: write the negative search (what was looked for, where), enter hsh (1.1-1.5) and the post-AZ-5 pump behaviour as labelled ASSUMPTION brackets for B5, and keep `LOOP_WREC=1` (the recorded flow imposed) as the alternative boundary condition. No new mechanism is to be fitted. (by @assistant)

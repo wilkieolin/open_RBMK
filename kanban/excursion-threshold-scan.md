@@ -58,3 +58,4 @@ void worth: `U4_VOIDB`); #44 (Karpan depths `sources/derived/karpan_vk_fig3_rodd
     - the remaining sourced bracket in the threshold direction is their combination;
     - the sourced ~5 β void worth lies on the other side of B and would enlarge the excursion.
   - **Next (run 2):** K + VA combined, one newton run; then the members listed as not buildable. (by @assistant)
+- 2026-12-25: Review. Run 2 (K + VA combined, one newton run with `B4_CLAMP=1`) is still to do; it needs its own (27) refit, POWER-CHAN, deck and t = 0 dump as run 1 did (run 1's script was in a session scratchpad and is gone: rebuild it from this card's member table and `tools/threshold_scan_run1.sh`). It can run beside #27 (about 10 GB each; DONJON steps one at a time). After #48 the scan's members should be repeated from the new nominal only if run 2 comes within a factor ~2 of the threshold. (by @assistant)

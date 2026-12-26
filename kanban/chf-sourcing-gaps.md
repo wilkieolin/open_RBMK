@@ -23,3 +23,4 @@ missing; the film-boiling void factor M_a is interpolated between printed anchor
 
 ## Narrative
 - 2026-11-08: Opened from the gap list of the CHF write-up. (by @assistant)
+- 2026-12-25: No further documents are expected (owner). Each gap that the sources on disk do not close becomes a carried bracket (transient-CHF multiplier 1-2, M_a interpolation, the 2006 LUT as transcribed). After #29 / #40 the cladding path matters only up to the failure criteria, so #39 needs just the E110 burst and oxidation laws; if they are not on disk, #39 uses the Zr-1%Nb thresholds already in `fuel_failure_criteria.md` and closes. (by @assistant)
