@@ -1,6 +1,6 @@
 ---
 id: 27
-status: doing
+status: done
 priority: High
 blocked_by: []
 tags: [tier-b, loop, neutronics]
@@ -61,3 +61,4 @@ of the figure's orientation that the fixed-pressure model cannot make.
   - **For the nominal.** The tilt raises the excursion by +18 % in peak and +20 % in energy. It brings the peak 0.39 s earlier and moves the hottest channel from 1225 to 654. It lifts Kv at 30× from 4.0 to 5.1, against Ref. [28]'s 5.5. It puts the first mass past 120 cal/g (1.97 t) and past Eadia 160 (1.67 t).
   - Per the 2026-12-25 entry, this deck becomes the candidate nominal, but on the old (Leningrad-2) rod types. The Fig. 11 version is #48. The untilted base stays as the B5 bracket.
   - Acceptance criteria are met; ready to close when #48 takes over the nominal. (by @assistant)
+- 2026-12-26 (review): Trace spot-checked (peak 94.41 P0 at 5.51 s, 37.53 GJ at 7 s, 0 loose steps); the rest of the entry above is the worker's reading and was not recomputed. The as-printed tilt reproduces the recorded right-over-left drum split (6.50 against 6.10 kgf/cm2) that the untilted start does not (0.65): it becomes the nominal start. The deck still has the old rod types; the nominal proper is #48, now unblocked. Fuel on this run is reported on bundle and Eadia bases only (it predates `b4_fuelhot_*`, #34). Closed. (by @assistant)

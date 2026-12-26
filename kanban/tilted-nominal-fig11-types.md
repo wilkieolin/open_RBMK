@@ -2,7 +2,7 @@
 id: 48
 status: todo
 priority: High
-blocked_by: [27]
+blocked_by: []
 tags: [tier-a, tier-b, neutronics, rods, loop]
 ---
 
