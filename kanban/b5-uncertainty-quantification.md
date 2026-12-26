@@ -2,7 +2,7 @@
 id: 41
 status: backlog
 priority: Normal
-blocked_by: [29, 31, 36, 37]
+blocked_by: [31, 36, 37]
 tags: [tier-b, uq]
 ---
 
@@ -46,3 +46,4 @@ worth (brackets A/B), CPS worth, flow, subcooling, B₄C density, pin peaking, s
   - Consequence for B5: the output is bimodal, not a spread around one value. Sampling must resolve the threshold, and the ЛАР case must be weighted by its sources, not 50/50. Those sources are NUREG-1250 p. 2-30 and the exact Karpan water-column count for "with displacer"; for "without", only GRS-121's ambiguous "24 without a displacement part".
   - This is a check, not a selection: the post-AZ-5 record (an excursion) is not used to pick the branch. (by @assistant)
 - 2026-11-11: **ЛАР displacer settled (user decision).** NUREG-1250 p. 2-30 and Karpan's exact water-column count outweigh GRS-121's ambiguous "24 without a displacement part". ЛАР carries a displacer, and `U4_LARDSP=0` is **not** a B5 dimension. It stays as a documented sensitivity: it shows the nominal is ≤ ~110 pcm static (≈ 0.2 β) above the no-excursion branch. That margin, not the ЛАР question, is what B5 must resolve, using the remaining sourced brackets (Karpan depths, CPS worth gap 2, void gap 3, rod speed, the #33 TH items). Registered in `sources/README.md` "Displacers by type". (by @assistant)
+- 2026-12-25: Card 29 closed (owner decision): the post-AZ-5 drum pressure and flow record is out of scope as a target. It is dropped from B5's conditioning and check lists except as a noted, unexplained mismatch; the +9 s channel-rupture signal likewise. `blocked_by` no longer lists 29. (by @assistant)

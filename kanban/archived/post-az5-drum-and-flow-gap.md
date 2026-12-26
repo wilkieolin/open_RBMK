@@ -1,6 +1,6 @@
 ---
 id: 29
-status: todo
+status: done
 priority: High
 blocked_by: []
 tags: [tier-b, loop, fuel, th]
@@ -24,3 +24,4 @@ start (cards 27, 28), local energy concentration and the dispersal heat transfer
 
 ## Narrative
 - 2026-11-08: Opened as the umbrella for the post-AZ-5 mismatch carried since PROGRESS (43). (by @assistant)
+- 2026-12-25: **Closed by owner decision, on the card's second criterion.** The model class cannot reproduce the post-AZ-5 drum rise and the ~40 % flow drop without a fuel-dispersal / fuel-coolant heat-transfer path. Evidence: the energy bound (PROGRESS (46): the record needs 30-40 % of the release in the water within a second, about 8-19 t of dispersed UO2, against 11-13 % in any loop case); every sourced starting-state corner, the two-region drum, the steam volume and post-CHF tried in (44)-(49); post-CHF leaves the fuel enthalpy nearly unchanged (card 25). Dispersal is past the project's scope boundary (fuel failure), and the owner's statement of the aim is "a realistic, real-time simulation, not a forensic model for novel failure analysis of the reactor". The post-AZ-5 drum and flow record therefore stays an unexplained check: it is not a B5 conditioning datum and not a gate. Card 40 (FCI model) is closed unbuilt with this one; cards 27 and 32 keep their own questions. (by @assistant)

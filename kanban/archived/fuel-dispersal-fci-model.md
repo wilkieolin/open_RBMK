@@ -1,6 +1,6 @@
 ---
 id: 40
-status: backlog
+status: done
 priority: Normal
 blocked_by: []
 tags: [tier-b, fuel, th]
@@ -19,3 +19,4 @@ model, triggered by the sourced enthalpy thresholds, would make the drum record 
 
 ## Narrative
 - 2026-11-08: Opened. (by @assistant)
+- 2026-12-25: **Closed unbuilt (owner decision).** A fuel-coolant interaction model is beyond the fuel-failure scope boundary and beyond the aim (a realistic real-time simulation, not a forensic failure analysis). No design was written. See card 29 for the evidence that the drum record would need it. (by @assistant)

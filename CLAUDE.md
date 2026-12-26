@@ -48,7 +48,7 @@ append to it. The retired plans (`TIER_A/B_WORKPLAN`, `PROJECT_PLAN`, …) are i
 - `5.1` is an upstream submodule (shows as modified because `decks/` is linked into it): never
   commit it. Our Fortran changes live in `patches/` (applied by `tools/apply_patches.sh`).
 - `atomas.ru` is blocked by DNS policy; do not circumvent it.
-- Commit to branch `tier-a/a6` and push. Commit messages end with the session's
+- Commit to `main` and push (`tier-a/a6` was merged into `main` on 2026-12-25 and is retired). Commit messages end with the session's
   `Co-Authored-By:` / `Claude-Session:` trailer.
 
 ## Scientific rules
