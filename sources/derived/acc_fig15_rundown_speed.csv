@@ -1,0 +1,48 @@
+# Run-down pump (MCP) motor speed, relative to nominal, against time after 01:23:04 (card #50).
+# Source: [ACC] Fig. 15, sources/accidont/picture215.JPG (md5 69628328e3332df18b3c701c5b7c47b4),
+#   "Осцилограммы выбега турбогенератора (относительные единицы)", oscillogram No. 2 (on КРУ-6),
+#   trace n_гцн = speed of the motor of MCP-13 (a pump on TG-8's run-down sections 8РА/8РБ).
+#
+# READ (printed on the figure; read independently on 2026-12-26 for card #50, agreeing with the
+# first reading in sources/derived/flow_drop_search.md 3.1):
+#   n_гцн 0.75 at D (MCP disconnection), 0.6 at E (oscillograph lamp out); its start value is not printed.
+#   n_тг (TG-8 speed, oscillogram 1) 1.0 at B (stop valves shut), 0.95 at C (8РНА section off), 0.8 at E.
+#   Intervals: B->C 6.6 s; C->D 35.4 s (osc. 1) / 35.6 s (osc. 2); D->E 5.85 s (osc. 1) / 5.7 s (osc. 2);
+#   grey arrow "36 сек (по ДРЕГ)" from B to * (the AZ-5 press). Pixel check: B->C 100 px = 6.6 s,
+#   B->* 540 px = 35.6 s, C->D 536 px = 35.4 s (0.066 s/px throughout).
+# INFERRED (clock): B = 01:23:04.0 (DREG stop-valve closure, the model's t = 0), C = 6.6 s, AZ-5 = 36.0 s
+#   (DREG 01:23:40), D = 42.0 s = 01:23:46.0 (INSAG-7 Table I-1: first pair of run-down MCPs off at
+#   01:23:46, second at 01:23:46.5), E = 47.85 s = 01:23:51.85 ([ACC] chronology: power lost
+#   between 01:23:51 and 01:23:52).
+# INFERRED (start value): 1.0 at B. Second check from the image: on oscillogram 2 the n_гцн trace lies at
+#   y = 303 px at D and 318 px at E (0.75, 0.6: 100 px per unit) and at y = 278 px from A to C, i.e. 1.00
+#   on that scale. The redraw is not to scale everywhere (oscillogram 1's n_тг gives 60 px/unit between
+#   B and C, 102 px/unit between B and E), so the trace's shape is a check, not a source.
+#
+# Variants (piecewise linear between the knots; held at the end values outside them):
+#   nom    linear 1.0 at B -> 0.75 at D, then 0.6 at E (card #50's nominal; 0.786 at AZ-5)
+#   trace  1.0 held to C, then linear to 0.75 at D, 0.6 at E: the shape the redrawn trace shows
+#          (flat to C within 1 px, straight C->D); 0.792 at AZ-5
+#   lo     ASSUMPTION bracket, 0.77 at AZ-5: TG-8's speed at AZ-5 (0.843, linear 0.95 at C -> 0.8 at E)
+#          less the motor's slip at D (TG 0.821 - MCP 0.75 = 0.071) applied from B
+#   hi     ASSUMPTION bracket, 0.84 at AZ-5: the motor at TG-8's speed (zero slip) to AZ-5
+#   lo and hi keep the printed 0.75 at D and 0.6 at E.
+# ASSUMPTION: all four run-down pumps (MCPs 13, 14, 23, 24 = the model's pumps 3, 4 of each half)
+#   follow MCP-13's trace (one bus, TG-8's sections 8РА/8РБ; the second pair's 0.5 s later
+#   disconnection is not represented). After D the pumps coast free; the trace D->E is used as is.
+variant,t_s,clock,a
+nom,0.0,01:23:04.00,1.0
+nom,42.0,01:23:46.00,0.75
+nom,47.85,01:23:51.85,0.6
+trace,0.0,01:23:04.00,1.0
+trace,6.6,01:23:10.60,1.0
+trace,42.0,01:23:46.00,0.75
+trace,47.85,01:23:51.85,0.6
+lo,0.0,01:23:04.00,1.0
+lo,36.0,01:23:40.00,0.77
+lo,42.0,01:23:46.00,0.75
+lo,47.85,01:23:51.85,0.6
+hi,0.0,01:23:04.00,1.0
+hi,36.0,01:23:40.00,0.84
+hi,42.0,01:23:46.00,0.75
+hi,47.85,01:23:51.85,0.6

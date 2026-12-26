@@ -1,6 +1,6 @@
 ---
 id: 50
-status: todo
+status: doing
 priority: High
 blocked_by: []
 tags: [tier-b, loop, th]
@@ -28,3 +28,34 @@ takes a speed), `test/loop_setup.jl` (`infer_rundown`), `test/b3b_loop_core.jl`,
 
 ## Narrative
 - 2026-12-25: Opened from #32's result. The -12/-14 % flow drop had no mechanism in the model since PROGRESS (43); the worker's reading is that the deficit came from inferring pump speed from the flows, not from a missing loss. That reading rests on a hand sketch and one reading of a redrawn figure, so this card tests it in the loop model. Does not need DONJON. (by @assistant)
+- 2026-12-26: **Fig. 15 re-read; `LOOP_PSPEED` added (off = byte-identical); TH-only pre-run with it: the total drop is about reproduced (−15.5 / −15.2 % against DREG −12.0 / −13.7 %), but only because the run-down pumps stall (0.08 / 0.21 ·10³ m³/h at 01:23:40 against DREG 5.6–6.0), so the per-pump split is not reproduced.** Worked in worktree `~/code/RBMK-c50` (branch `card-50`) on spark2, deck `…pc193dcb…_cB4af83e_bpl2p8_0p4` (the tilted start of #27).
+  - **Second reading of [ACC] Fig. 15** (`sources/accidont/picture215.JPG`, md5 69628328…, read from the image, zoomed): the printed values agree with #32's reading. n_гцн (MCP-13) 0.75 at D, 0.6 at E; n_тг 1.0 at B, 0.95 at C, 0.8 at E; B→C 6.6 s, C→D 35.4 s (osc. 1) / 35.6 s (osc. 2), D→E 5.85 / 5.7 s, the "36 сек (по ДРЕГ)" arrow from B to *. Pixel scale of osc. 1: B→C 100 px = 6.6 s, B→* 540 px = 35.6 s, C→D 536 px = 35.4 s (0.066 s/px), so * is AZ-5 and D is 6.0–6.3 s after it. Clock mapping unchanged (INFERRED): B = 01:23:04.0 (t = 0), C = 6.6 s, AZ-5 = 36.0 s, D = 42.0 s = 01:23:46.0 (INSAG-7 Table I-1: 01:23:46 / 46.5), E = 47.85 s ([ACC]: power lost 01:23:51–52).
+  - New from the image: the n_гцн start value, not printed, comes out as 1.00 when osc. 2's own scale is set by the two printed points (y 303 px at D = 0.75, 318 px at E = 0.6, so 100 px per unit; the trace lies at 278 px from A to C). The trace is flat from A to C (within 1 px) and straight from C to D. The redraw is not to scale everywhere: osc. 1's n_тг gives 60 px/unit between B and C but 102 px/unit between B and E. So the shape is a check, not a source. It gives 0.792 at AZ-5 (flat to C, then linear), against 0.786 for the card's linear-from-B nominal.
+  - **Table** `sources/derived/acc_fig15_rundown_speed.csv` (registered in `sources/README.md`). Piecewise-linear knots (t s after 01:23:04 : a), each ending 0.75 at 42.0 s and 0.6 at 47.85 s:
+    - `nom`: 1.0 at 0. This is the card's nominal: 0.786 at AZ-5, 0.724 at +7 s.
+    - `trace`: 1.0 held to 6.6 s, the redrawn trace's shape: 0.792 at AZ-5.
+    - `lo`: 0.77 at 36 s. ASSUMPTION bracket: TG-8's speed at AZ-5, 0.843 (linear from 0.95 at C to 0.8 at E), less the motor slip at D (0.821 − 0.75 = 0.071).
+    - `hi`: 0.84 at 36 s. ASSUMPTION bracket: the motor at TG-8's speed, zero slip.
+    - ASSUMPTION: all four run-down pumps (MCPs 13, 14, 23, 24, the model's pumps 3 and 4 in each half) follow MCP-13. The second pair's 0.5 s later disconnection is not represented. After D the trace to E is used as is (free coastdown on the record).
+  - **Code** (`tierb/RBMKCore.jl/test/`). `pump_speed.jl` is new: `fig15_speed(variant)` and `pspeed_key`. In `b4_coupled.jl`, `LOOP_PSPEED=nom|trace|lo|hi` drives pumps 3 and 4 through `rundown(tabs)` before and after AZ-5. The output tag gains `_ps<variant>`, and the pre-run cache key gains the table's and `pump_speed.jl`'s contents (empty when unset). `b3b_loop_core.jl` does the same through `speedfrac`, tag `_ps<variant>`. `src/Loop.jl` and `test/loop_setup.jl` are untouched, because they are in the pre-run key. `loop_step!` already takes a prescribed speed in rad/s.
+  - **Off = byte-identical.** I ran a 30-step loop run (`B4_TH=loop DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1`, dt 0.01) with the code at e146113 (`~/rbmk_logs/c50_byte_before.log`) and again with the change and the option unset (`c50_byte_after.log`). `cmp` finds all six outputs identical: `b4_trace_*` (md5 b52b848b…), `b4_loop_*` (5c2de4dc…), `b4_fuel_*`, `b4_fuelhot_*`, `b4_shape_*` and the empty 30-step `b4_pw_*`. Copies are in `<dump>/bytecheck_before/` and `bytecheck_after/`. The pre-run cache key is unchanged: the "before" run computed `b4_loop_prerun_d0be54e7ff35.jls`, and the "after" run loaded it from cache under the same key.
+    - Note: the main tree's cached pre-run for this deck (`…da5e3a535e40.jls`, #27) no longer matches the code at e146113. The key covers `src/*.jl`, and #30 changed them since. Its end state is the same to the printed digits (pd 66.173 / 69.351, W 5932 / 5938).
+  - **TH-only pre-run** (`b3b_loop_core.jl … 1.2 296 34 0.5`, `DRUM_TAU=3`, full core). Outputs are `<dump>/b3b_loop_core_h1.2_v296_q34_dt0.5_tau3{,_psnom}.csv` and the logs `~/rbmk_logs/c50_b3b_{infer,psnom}.log`. The table below is from `tools/c50_flowdrop.py`. DREG is interpolated as the model does it, so its drop reads −12.0 / −13.7 % here, against PROGRESS (43)'s −12.3 / −13.5 %.
+
+    | 01:23:04 → 01:23:40 | `infer_rundown` (a(36 s) = 0.978) | **`LOOP_PSPEED=nom`** (0.786) | DREG |
+    |---|---|---|---|
+    | drum L / R, kgf/cm² | 66.17 / 69.35 | **66.09 / 69.27** | 66.11 / 70.04 |
+    | half flow Σ4, L (10³ m³/h) | 28.51 (−1.2 %) | **24.41 (−15.5 %)** | 25.40 (−12.0 %) |
+    | half flow Σ4, R | 28.75 (−1.1 %) | **24.66 (−15.2 %)** | 25.10 (−13.7 %) |
+    | W at AZ-5, L / R (kg/s; 6049 / 6074 at 0) | 5932 / 5938 | **5081 / 5097** | |
+    | grid pumps 1, 2 at end, L / R | 7.70 / 7.76 each | **12.12 / 12.12 each** | 7.01, 6.79 / 7.46, 6.44 |
+    | run-down pumps 3, 4 at end, L / R | 6.55 / 6.62 each | **0.08 / 0.21 each** | 5.95, 5.65 / 5.63, 5.58 |
+    | Σ4 at 12 s / 24 s, L | 28.73 / 28.62 | 27.70 / 26.26 | 27.47 / 27.48 |
+    | drum level change at end, L / R | +20 / +21 mm | +21 / +22 mm | |
+
+  - **Reading.**
+    - The total drop is reproduced to within 2–3.5 points with no circuit parameter changed. It overshoots both halves, which is consistent with #32's sketch (−14.7 % at hsh 1.2, a 0.79).
+    - The drums are unchanged, about 0.08 kgf/cm² lower; the drop does not affect them.
+    - The mechanism is wrong against the record. At hsh 1.2 the run-down pumps' shut-off head at a 0.786 is 1.2 × 0.618 = 0.74 of rated. The two grid pumps alone hold the header there at 12.1 ·10³ m³/h each, at the upper end of INSAG-7 p. 17's 5500–12000 m³/h. So pumps 3 and 4 run down to zero flow (the model's pumps cannot reverse: `pump_flow` ≥ 0, i.e. check valves). This contradicts DREG (5.6–6.0 on all four run-down pumps at 01:23:39–45), INSAG-7 p. 77 printed (Ref. [31]: "both the pumps being run down and those not being run down maintained a steady water supply") and DREG's note at 01:23:43 and :45 that every MCP's flow was normal.
+    - The per-pump split DREG shows (grid flat, run-down ~0.78 of initial) is therefore **not reproduced**; it is worse than with `infer_rundown`. #32's reading that the split is impossible on one common header at this speed with any monotone head curve stands. Nothing was fitted.
+    - The hsh bracket (1.5) and the `lo` / `hi` speeds are running; see the next entry. (by @assistant)
