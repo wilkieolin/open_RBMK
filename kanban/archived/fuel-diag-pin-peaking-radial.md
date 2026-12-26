@@ -1,6 +1,6 @@
 ---
 id: 34
-status: todo
+status: done
 priority: Normal
 blocked_by: []
 tags: [tier-b, fuel]
@@ -39,3 +39,4 @@ PROGRESS (47)) are peak radial-average enthalpy of the hottest rod. The OpenMC r
   - At the hot nodes the rod basis adds ~4 cal/g (2.5 %). It moves no mass across a criterion above 160.
   - The tilted and VA reruns (#30) give, at their last steps: tilted 5.57 s, rod 164.55 / bundle 160.54 cal/g, m > 160 0.24 t rod / 0.01 t bundle; VA 6.94 s, rod 119.88 / bundle 116.90 cal/g, nothing above 120.
   - Acceptance met. (by @assistant)
+- 2026-12-26 (review): Merged to `main` (f031f68). The code diff was read; the numbers are the worker's and were not rerun. A point of reading for other cards: the "264 cal/g" and "68.9 / 35.2 / 3.0 t" quoted for the nominal in #44, #47, #31 and #41 are the **adiabatic** local energy of `b4_shape_*` (an upper bound, no heat leaving the pellet). The stored enthalpy, which the criteria are defined on, is 162.5 cal/g bundle / 166.6 cal/g hottest rod at 7 s, with 34.3 t above 120 and 0.95 t above 160. Quote the `b4_fuelhot_*` basis for failure from now on and name Eadia as the bound. The coolant-baseline scaling and the hold at the table ends stay ASSUMPTION for #41. Closed. (by @assistant)
