@@ -703,8 +703,18 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
             for l in 1:nd-1
                 tre10[l] = s0.temps[l, k]; tre11[l] = T11[l, k]
             end
-            ce = cell_eval(g, o, k, h, hinflow, Gt, pk, sv, k0, xfl0, eps0, tre10, tre11, s0.temps[nd, k],
-                           qfuel[k], qcool[k], burn[k], dtinv, w; tight=true, localonset)
+            # a trial iterate on which a closure fails (THMROD/THMH2O/THMPH not converging, or a
+            # correlation taken outside its domain, e.g. a negative base to a fractional power in
+            # wall_coef) is not a solution: it is rejected like one outside the property range, so
+            # the line search backtracks and a failed Jacobian probe sub-steps (card #30; before,
+            # the error stopped the run, so with no such failure nothing changes)
+            ce = try
+                cell_eval(g, o, k, h, hinflow, Gt, pk, sv, k0, xfl0, eps0, tre10, tre11, s0.temps[nd, k],
+                          qfuel[k], qcool[k], burn[k], dtinv, w; tight=true, localonset)
+            catch e
+                (e isa DomainError || (e isa ErrorException && startswith(e.msg, "THM"))) || rethrow()
+                return false
+            end
             keep && (T11[:, k] .= tre11)
             ces[j] = ce; sv = ce.sv; k0 = ce.k0
             rho0 = s0.rho[k]; h0 = s0.h[k]
