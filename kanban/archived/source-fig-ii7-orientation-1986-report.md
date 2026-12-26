@@ -1,6 +1,6 @@
 ---
 id: 28
-status: todo
+status: done
 priority: High
 blocked_by: []
 tags: [sourcing, tier-b, neutronics]
@@ -31,3 +31,4 @@ parameter plots that independently check INSAG-7 and DREG.
   - **Model band-B t = 0 channel power vs Fig. 8:** identity is the *worst* (r 0.764, inner 0.40); antitranspose 0.866 (0.68), rot90 0.860 (0.50), rot180 0.841 (0.58). So the (49) result "model matches II-7 rotated 90°" more likely says the **model's** radial field is mis-arranged (unsourced burnup placement #36; wrong rod types #44) than that II-7 is rotated. This bears on #27: the "as printed" tilt may be the correct one.
   - Still open: the 1986 report's maps (user's copy) would settle it; Fig. 8 is uncalibrated detector readings, so it constrains shape, not level.
 - 2026-12-25: The owner looked through the hard copy of the 1986 report and found nothing that bears on the orientation (no usable core plan views). With the working assumption that no further incident documents will be found, the first three criteria end as "unresolvable from a source". What is left of this card is the decision how to carry the orientation (see #27 and accidont Fig. 8 above). (by @assistant)
+- 2026-12-25: **Decided (owner): Fig. II-7 is taken as printed.** Basis: the figure most likely shares the orientation of the other core maps in the reports and is not rotated; accidont Fig. 8, the one plant-labelled measured radial field, weakly favours the same reading (r 0.821 against 0.739 rotated). No source states the orientation, so this is a labelled ASSUMPTION, not a sourced fact. Consequences: the tilted start (`U4_BURNMAP=pl2p8_0p4`, 62 % of power in the right half) becomes the nominal starting state once #27 has run it through the loop; the untilted field (which matches II-7 only when rotated 90 deg) is kept as a bracket for B5; the model's own radial mis-arrangement against Fig. 8 goes to #36 (burnup placement). (by @assistant)

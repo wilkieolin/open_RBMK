@@ -21,3 +21,4 @@ the sources (placement worth up to +10 860 pcm). Enters B5 as an uncertain input
 
 ## Narrative
 - 2026-11-08: Opened from PROGRESS (49). (by @assistant)
+- 2026-12-25: With Fig. II-7 taken as printed (#28, owner decision), the placement family must reproduce the as-printed tilt (planar fit `pl2p8_0p4` as the first member) and is to be scored against accidont Fig. 8 in plant orientation, where the current model's field does worst (r 0.764). (by @assistant)

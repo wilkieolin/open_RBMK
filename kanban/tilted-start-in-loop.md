@@ -23,3 +23,4 @@ of the figure's orientation that the fixed-pressure model cannot make.
 
 ## Narrative
 - 2026-11-08: Opened from PROGRESS (49) "Next (1)". The rotated orientation already matches the model's untilted field (r 0.885), so this run is the other branch of the orientation question. (by @assistant)
+- 2026-12-25: #28 closed by owner decision: Fig. II-7 is taken **as printed**. This run is therefore no longer one branch of an orientation question but the candidate nominal: the tilted start replaces the untilted one as nominal when this card reports, and the untilted deck stays as a B5 bracket. The left/right drum comparison is kept as a check of the assumption (the post-AZ-5 record is a check, not a selection; and after #29 its absolute levels are not a target). (by @assistant)
