@@ -1,0 +1,30 @@
+# B5 threshold scan (card #47, run 2, member K+VA): the Fig. II-9 t=0 inversion on the re-typed map with Karpan VK Fig. 3 rod depths AND void-worth bracket A (DRAGON void worth, no OpenMC correction) (U4_RODTYPE=fig11 U4_CPSB=1 U4_VOIDB=0 U4_RODDEPTH=karpan_vk_fig3_roddepth.txt).
+# tools/a8_axinvert.py, N=6, start from insag7_fig_II9_t0_axburn_fit_cB.txt (rms 0.0207 on this build); rms 0.0193, k 1.027189, 24 solves. Bottom bundle first.
+0.466644
+0.655902
+0.814367
+0.930505
+1.008605
+1.059753
+1.095140
+1.123041
+1.148232
+1.172479
+1.195333
+1.214955
+1.228904
+1.234864
+1.231248
+1.217595
+1.194669
+1.164245
+1.128639
+1.090070
+1.049973
+1.008326
+0.963038
+0.909513
+0.840720
+0.748466
+0.626826
+0.477951
