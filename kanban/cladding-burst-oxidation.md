@@ -2,7 +2,7 @@
 id: 39
 status: backlog
 priority: Normal
-blocked_by: [35]
+blocked_by: []
 tags: [tier-b, fuel, chf]
 ---
 

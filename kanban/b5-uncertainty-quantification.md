@@ -2,7 +2,7 @@
 id: 41
 status: backlog
 priority: Normal
-blocked_by: [31, 36, 37]
+blocked_by: [31, 36]
 tags: [tier-b, uq]
 ---
 

@@ -141,3 +141,4 @@ nominal channel flow; DREG `dreg_0123_mfcc.csv` for the total at 01:23.
        `Column.col_from_steady` take `speed`). Also confirm how the loop model distributes flow among channels; I did
        not trace it.
   (by @assistant)
+- 2026-12-25: Stage 1 reviewed and committed (07a1161); register text added to `sources/README.md`. Stage 2 (the `U4_FLOW=fig7` option, t = 0 dump, one newton run) follows the spec above; it needs the generator and DONJON, so it starts when #47 run 2 has released them. Card stays `todo`. (by @assistant)

@@ -25,3 +25,7 @@ old rod types; the only Fig. 11 deck is untilted. The nominal for B5, B6 and Tie
 
 ## Narrative
 - 2026-12-25: Opened after #28's decision. Not started: it waits for #27, whose result says whether the tilt behaves in the loop as the fixed-pressure run suggested. (by @assistant)
+- 2026-12-25: Two results from today's workers change what "the nominal" must carry; decide them here before the deck is built.
+  - **Channel flows (#45 stage 1):** the measured flows do not follow power (interior correlation 0.06; closer to uniform than to `prop`). Build this nominal with `U4_FLOW=fig7` once #45 stage 2 has added and checked the option; `prop` becomes a bracket.
+  - **Rod sites (#45):** Fig. 7 prints ДП at 61-34 where the fig11 map has fuel, and disagrees with Fig. 11 at four АР/РР sites (50-27, 40-33, 40-43 РР; 36-25 АР). Carry Fig. 11 as nominal and record the alternatives as brackets unless a third source decides.
+  - **Pump run-down (#50):** if the prescribed run-down speed reproduces the recorded pre-AZ-5 flow drop, the loop run of this card uses it. (by @assistant)
