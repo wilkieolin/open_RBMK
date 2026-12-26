@@ -309,3 +309,8 @@ top-entry absorber, all in the top 0.8 m).
   position. An in-core fixed displacer in the lower part of the channel would block the АР absorber's own
   travel to the bottom, so the consistent reading is that it is parked below the active core, where it has no
   neutronic effect. [KARVK] also counts АР as having no displacer in 1986. This bracket is not built.
+
+**Derived search notes (cards #32, #35, #37, 2026-12-25; sources on disk only).**
+- `derived/flow_drop_search.md` (#32): the pre-AZ-5 flow drop and pump inputs; uses [ACC] Fig. 15 (`accidont/picture215.JPG`, TG-8 / MCP-13 run-down oscillograms).
+- `derived/void_worth_definitions.md` (#37): the "~5 β" void worth by definition and state; the A / B / C bracket.
+- `derived/chf_postchf_correlations.md` §6.1 (#35): gap status; [KM0011] Appendix C used to check [GRO06T] at 6–7 MPa.

@@ -555,3 +555,77 @@ on Zircaloy (inference: not on E110).
 11. **E110 burst (ballooning) criteria**, and **E110 oxidation kinetics**.
 12. **[GRO03T] film-boiling LUT**: grid and units are not documented in the file. The primary is
     paywalled. [TD1203] App. IV (open, images) is the older version.
+
+### 6.1 Status of each gap after the search of 2026-12-25 (card #35, no further documents)
+
+Searched on disk: [D] pp. 69–73, 116, 170–181; [TD722] (кризис, критическая мощность: pp. 9, 11, 16, 50, 52,
+69, 133–137, 163); [ALM98], [USP], [LEI05], [BIB], [SKI05], [ADE98] (critical power, CHF, dryout, E110, helium);
+[HOZ] pp. 1–12; [NEA10] §5.2.1.7, §5.2.2, §6.2, Table 8; [KM0011] (`ML19029B306.pdf`, now on disk) Sections 6.2–6.4
+and Appendix C. Tags and pages as in the register; "p." = PDF page.
+
+1. **[D]'s validity range and the 4.07 coefficient — not on disk; carried.** No other file gives the range or
+   the NIKIET report behind p. 70. The code (`src/Channel.jl` `chf_dol`) uses the energy-balance value 41.2 as
+   its nominal (comment: "printed 4.07: a misprint"), whereas §1.1 above recommended 4.07 as printed with 41.2 as
+   the sensitivity; the two differ by ≤ 2 % in N_кр at Unit 4's 3–4 kcal/kg inlet subcooling (§1.1), so it is
+   recorded, not made a B5 dimension. The [D] p. 69–70 scatter (rms 8.7 % for the predecessor; the refit
+   raised N_кр by 5–7 %; axial non-uniformity "another 5–7 %") is the correlation's own uncertainty.
+2. **Osmachkin primary — not on disk; closed as a negative search.** [D]'s formula is used instead (§5).
+3. **The 2006 LUT — now checked against the author's own publication.** [KM0011] is D.C. Groeneveld's
+   NUREG/KM-0011 (2019), whose Appendix C (pp. 107–121, image tables) is "the complete 2006 critical heat flux
+   (CHF) lookup table, which gives the CHF in kilowatts per square meter". I compared [GRO06T] with it entry by
+   entry, by eye from the page images (`pdfimages` of pp. 112–113), for **P = 6 MPa, G = 0, 50, …, 8000** (all 21
+   rows) and **P = 7 MPa, G = 0–4500** (14 rows), all 23 qualities: **no difference found**. Other pressures were
+   not compared; the transcription's layout (24 P × 21 G × 23 X, the grid in `src/Channel.jl` `LUT06_*`) agrees
+   with the appendix. The 7 MPa rows that matter for the RBMK dryout region (G 2000–3000, X 0.35–0.60) are
+   dark-shaded in the appendix: §6.2 of [KM0011], p. 40: "the dark gray entries represent the LQR, where rapid
+   changes in CHF versus quality curve can be observed"; light grey = "calculated values based on selected
+   prediction methods"; unshaded = "derived directly from the experimental data". The bundle application stays
+   unsourced for RBMK: [KM0011] §6.4, p. 40–41: Doerffer et al. found "the CHF on the inner rod in annuli (after
+   correcting for the equivalent diameter effect) is lower than it is in tubes, especially at higher qualities",
+   consistent with the ×1.7 over-prediction of LUT × K1 K2 against [D] found in §2.4; the code's min() takes [D]
+   there. The "LUT as transcribed" bracket is therefore **dropped**.
+4. **[TD1203] App. II (1995 LUT) not digitised — no longer needed** (item 3).
+5. **RBMK spacer loss coefficient (K3) and ring power split (K6) — not on disk; ASSUMPTION K3 = K6 = 1**, acting only
+   on the LUT branch (low quality / subcooled), where the min() rarely selects it in the excursion.
+6. **EPRI, Bowring, Condie–Bengston, Groeneveld 5.7/5.9, Groeneveld–Delorme — not on disk; closed** (not used).
+7. **RELAP5 M_a spline — not on disk; carried as an interpolation ASSUMPTION.** The code joins the printed anchors
+   (1 at α ≤ 0.2, 0.0108 at 0.95, 0 at 0.999) log-linearly then linearly (`src/Channel.jl` line ~434). Bracket:
+   linear-in-α between the same anchors. No environment option exists; not measured.
+8. **Groeneveld–Stewart primary — not on disk; carried.** T_min bracket 411 °C ([DUA18] reading) to ≥ 482 °C
+   ([CTF23] eq 470 floor), §5.
+9. **Transient CHF at ~7 MPa — not on disk; carried as the multiplier 1–2** (`B4_CHFMUL`, `ThmOpts.chfmul`):
+   [TD1203] §3.7.3 ("The assumption that CHF_transient = CHF_steady state for the same instantaneous local flow
+   conditions is frequently made") for 1, [NEA10] Table 8 (PATRICIA, 15 MPa, 3 → 4–6 MW/m²) for the upper end.
+   PROGRESS (49): the bracket moves the hottest single-channel cladding from 893 to 458 °C at 7 s.
+10. **ATHLET / RELAP5-3D Ignalina choices — not on disk; closed** (not needed).
+11. **E110 burst and oxidation laws — not on disk.** Negative search: [HOZ] gives Zr-1%Nb RIA ballooning failure
+    (~160 cal/g) and the E110 embrittlement time limit (eq 6, p. 8) but no burst strain/temperature law and no
+    oxidation kinetics; it says (p. 7) "there are no real differences between oxidation criteria for different Zr
+    alloys" while "The E110 cladding becomes brittle at much lower oxidation rate than Zircaloy-4 in LOCA
+    conditions". [NEA10] p. 77 §5.2.1.7 lists Kurchatov burst tests on E110 "at temperatures from 900 to 1 400 K,
+    using gas as pressure medium", results in its Ref. [149] (Yegorova), which is not on disk. [BIB] p. 2
+    mentions nodular corrosion of Zr-1%Nb in service only. So card #39 uses the thresholds already in
+    `fuel_failure_criteria.md` plus [HOZ] eq 6, and Zircaloy kinetics (Cathcart–Pawel best estimate ≥ 1000 °C,
+    Baker–Just conservative, §4.6) applied to E110 as a labelled ASSUMPTION. New inputs found for #39 (rod
+    internal pressure): He fill **0.5 MPa** ([LEI05] p. 9, "Helium pressure in the cladding 0.5 MPa", RBMK-1500
+    rod, E110 cladding; [ADE98] p. 12, OCR "Pj,=0.5 MPa helium", the initial helium pressure of the test rods); end-of-cycle gas pressure **1.83 MPa** for the standard
+    RBMK-1000 rod at 26 000 MWd/tU average ([BIB] p. 14, Table 11; 1.85 MPa at 20 MWd/kg in [ADE98] p. 12). The
+    value at Unit 4's ~10 MWd/kgU lies between (INFERRED, not interpolated by any source).
+12. **[GRO03T] film-boiling LUT — not used; closed.**
+
+**B5 inputs from the CHF / post-CHF model**
+
+| name | nominal | bracket | basis | where it enters |
+|---|---|---|---|---|
+| transient CHF multiplier | 1 | 1–2 | [TD1203] §3.7.3 (1); [NEA10] Table 8 PATRICIA ×1.3–2 at 15 MPa (2); ASSUMPTION at 7 MPa | `B4_CHFMUL` → `ThmOpts.chfmul` |
+| [D] correlation scatter | 1 | ±8.7 % rms (predecessor); could widen the multiplier's lower end to ~0.91 | [D] p. 69 | folded into `B4_CHFMUL` if used |
+| [D] subcooling coefficient | 41.2 (code) | 4.07 (as printed) | [D] p. 70 vs energy balance (INFERRED); ≤ 2 % at Unit 4 | hard-coded in `chf_dol`; not a B5 dimension |
+| 2006 LUT values | [GRO06T] | none (checked = [KM0011] App. C at 6–7 MPa) | sourced | `chf_lut` |
+| LUT bundle factors K1, K2; K3 = K6 = 1 | [TD1203] Table 3.3 | — | K1, K2 sourced (generic); K3, K6 ASSUMPTION | `chf_lut` call in `chf` |
+| M_a (film-boiling void factor) interpolation | log-linear between printed anchors | linear between the same anchors | ASSUMPTION ([R5V4] prints anchors only) | hard-coded (`src/Channel.jl` ~434); no option |
+| T_min | Groeneveld–Stewart 411 °C | ≥ 482 °C (CTF floor) | [DUA18], [CTF23] | post-CHF branch |
+| post-CHF on/off | on (`B4_CHF=1`) | — | PROGRESS (49) | `B4_CHF` |
+| cladding heat-storage form | `zrsec` (H(T₁) − H(T₀)) | — | a correction, not an uncertainty (PROGRESS (49)) | `B4_ZRSEC` / implied by `B4_CHF` |
+| E110 oxidation kinetics | Cathcart–Pawel (Zry-4) | Baker–Just | ASSUMPTION for E110 ([CP77], [BJ62]) | #39 (not yet in code) |
+| E110 failure thresholds | `fuel_failure_criteria.md`; [HOZ] eq 6 | — | sourced (VVER Zr-1%Nb) | `fuel_diag.jl` (#39) |
+| rod internal gas pressure (cold) | — | 0.5 MPa (fill) to 1.83 MPa (end of cycle, 26 GWd/t) | [LEI05] p. 9, [ADE98] p. 12, [BIB] p. 14 | #39 (not yet in code) |
