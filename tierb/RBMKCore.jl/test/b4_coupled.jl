@@ -18,7 +18,7 @@ using RBMKCore.Column.Lines: col_step_newton_flux, NewtonCache
 # TH state at t = 0 is the loop's own after its 01:23:04 -> 01:23:40 run-down at the FMAP power, so the
 # t = 0 eigenpair is recomputed on it.  B4_HSH (1.2), B4_VST (296 m3), B4_QG (34 MW): as b3b_loop_core.jl)
 const THSOLVER = get(ENV, "B4_TH", "thmtrs"); const SCHEME = Symbol(get(ENV, "B4_SCHEME", "thm"))
-using Printf, HDF5
+using Printf, HDF5, Serialization
 
 const ROOT = joinpath(@__DIR__, "..", "..", "..")
 const LAMBDA = [1.333600E-02, 3.273900E-02, 1.207800E-01, 3.027800E-01, 8.494900E-01, 2.853000E+00]
@@ -376,7 +376,17 @@ for n in n0+1:nsteps
                     stepn(nothing)
                 catch e2
                     e2 isa RBMKCore.Column.ColFailure || rethrow()
-                    stepn(nothing; loose=RBMKCore.Loop.LOOSE)          # counted in Column.Lines.LOOSE_N
+                    try
+                        stepn(nothing; loose=RBMKCore.Loop.LOOSE)      # counted in Column.Lines.LOOSE_N
+                    catch e3
+                        # the fallback failed too: the inputs of the step, for an offline replay (as
+                        # the loop path's b4_loop_colfail_*), then stop as before
+                        e3 isa RBMKCore.Column.ColFailure &&
+                            serialize(joinpath(dumpdir, @sprintf("b4_newton_colfail_t%.2f_ch%d.jls", tt, ich)),
+                                      (; ich, g=geoms[ich], o=o_t, s0=states[ich], pow=copy(pow), burn=burns[ich],
+                                       Gin=speed[ich] * prop_pT97(pout, tin).rho, tin, dt, err=e3))
+                        rethrow()
+                    end
                 end
                 caches[ich] = NewtonCache(nothing, 0, 0.0, cfb.nbuild, cfb.nres, cfb.dGin_dph, cfb.dGin_dpd, cfb.dGout_dph, cfb.dGout_dpd)
                 sfb
