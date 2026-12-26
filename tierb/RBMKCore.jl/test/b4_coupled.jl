@@ -265,6 +265,24 @@ fuel_items() = THSOLVER == "loop" ?
 fout = open(replace(out.name[7:end-1], "b4_trace_" => "b4_fuel_"), "w")
 println(fout, fuel_header()); fd0 = fuel_diag(fuel_items())
 @printf(fout, "# total fuel %.2f t; t = 0: %s\n", fd0.mtot / 1e3, fuel_line(0.0, fd0))
+# the same on the hottest-rod basis (card #34; a new file, b4_fuel_* is unchanged): the OpenMC
+# rod-to-rod peaking by burnup and coolant density applied ring by ring (fuel_diag.jl, fuel_hot)
+fuel_hot_items() = THSOLVER == "loop" ?
+    [(H.g[j], H.L.chans[j], chans[i][3], H.burn[j]) for H in values(halves) for (j, i) in enumerate(H.idx)] :
+    [(geoms[ich], states[ich], chans[ich][3], burns[ich]) for ich in 1:nch]
+if THSOLVER in ("loop", "newton")
+    fhot = open(replace(out.name[7:end-1], "b4_trace_" => "b4_fuelhot_"), "w")
+    println(fhot, fuel_hot_header()); fh0 = fuel_hot(fuel_hot_items())
+    @printf(fhot, "# %s\n# t = 0: %s\n", PINPEAK_NOTE, fuel_hot_line(0.0, fh0))
+end
+# B4_TH=newton: the channel-step fallback (card #30), one line per step in which it fired
+const FB_NOCACHE = Threads.Atomic{Int}(0); const FB_LOCK = ReentrantLock(); const FB_CHANS = Int[]
+fbtot = [0, 0]
+if THSOLVER == "newton"
+    fbout = open(replace(out.name[7:end-1], "b4_trace_" => "b4_newtonfb_"), "w")
+    println(fbout, "# t_s n_retry_nocache n_loose worst_loose_r_sofar channels   (only steps in which a channel step " *
+                   "failed: retried without the chord cache, then accepted below Loop.LOOSE = $(RBMKCore.Loop.LOOSE))")
+end
 # power shape against INSAG-7's Kv / Kr / Kz, and the adiabatic local energy (test/shape_diag.jl);
 # bundle powers every 0.1 s from 3.5 s appended to b4_pw_*.bin as (t, pwk) Float64 records
 include("shape_diag.jl")
@@ -342,8 +360,27 @@ for n in n0+1:nsteps
             Threads.atomic_add!(ncyc, s1.substeps)          # (column: sub-steps taken)
             dcol = s1.rho
         elseif THSOLVER == "newton"
-            s1 = col_step_newton_flux(geoms[ich], o_t, states[ich], pow, burns[ich], speed[ich] * prop_pT97(pout, tin).rho,
-                                      tin, dt; cache=caches[ich])
+            stepn(c; loose=0.0) = col_step_newton_flux(geoms[ich], o_t, states[ich], pow, burns[ich],
+                                                       speed[ich] * prop_pT97(pout, tin).rho, tin, dt; cache=c, loose)
+            # the loop path's fallback (Loop.loop_step!, card #30): a failed step is retried without
+            # the chord cache, then the best iterate below Loop.LOOSE is accepted; both counted and
+            # written to b4_newtonfb_* (with no failure the first call is the only one, unchanged)
+            s1 = try
+                stepn(caches[ich])
+            catch e
+                e isa RBMKCore.Column.ColFailure || rethrow()
+                cfb = caches[ich]
+                Threads.atomic_add!(FB_NOCACHE, 1)
+                lock(FB_LOCK) do; push!(FB_CHANS, ich); end
+                sfb = try
+                    stepn(nothing)
+                catch e2
+                    e2 isa RBMKCore.Column.ColFailure || rethrow()
+                    stepn(nothing; loose=RBMKCore.Loop.LOOSE)          # counted in Column.Lines.LOOSE_N
+                end
+                caches[ich] = NewtonCache(nothing, 0, 0.0, cfb.nbuild, cfb.nres, cfb.dGin_dph, cfb.dGin_dpd, cfb.dGout_dph, cfb.dGout_dpd)
+                sfb
+            end
             Threads.atomic_add!(ncyc, s1.substeps)
             dcol = s1.rho
         else
@@ -360,6 +397,17 @@ for n in n0+1:nsteps
     tl = @sprintf("%.4f %.6e %.5e %.2f %.5f %d %d", tt, P, energy, maximum(tf), minimum(dca), ncyc[], nit)
     println(out, tl); push!(trl, tl)
     THSOLVER in ("loop", "newton") && (println(fout, fuel_line(tt, fuel_diag(fuel_items()))); flush(fout))
+    THSOLVER in ("loop", "newton") && (println(fhot, fuel_hot_line(tt, fuel_hot(fuel_hot_items()))); flush(fhot))
+    if THSOLVER == "newton"
+        LNf = RBMKCore.Column.Lines
+        nloose = LNf.LOOSE_N[]; LNf.LOOSE_N[] = 0
+        if FB_NOCACHE[] > 0 || nloose > 0
+            fbl = @sprintf("%.4f %d %d %.2e ", tt, FB_NOCACHE[], nloose, LNf.LOOSE_MAX[]) * join(sort(FB_CHANS), ",")
+            println(fbout, fbl); flush(fbout); println("  newton fallback: ", fbl); flush(stdout)
+            fbtot[1] += FB_NOCACHE[]; fbtot[2] += nloose
+        end
+        FB_NOCACHE[] = 0; empty!(FB_CHANS)
+    end
     println(sout, shape_line!(sacc, tt, dt, pwk)); flush(sout)
     (tt >= 3.5 - 1e-9 && n % 10 == 0) && (write(pwout, tt); write(pwout, pwk); flush(pwout))
     if THSOLVER == "loop" && n % CKPT == 0
@@ -372,3 +420,5 @@ for n in n0+1:nsteps
                                        n, tt, P, energy, maximum(tf), minimum(dca), ncyc[], nit, tb, tk, tth); flush(stdout))
 end
 close(out); close(fout); close(sout); close(pwout); THSOLVER == "loop" && close(lout)
+THSOLVER in ("loop", "newton") && close(fhot)
+THSOLVER == "newton" && (println(fbout, "# total: $(fbtot[1]) retries without the cache, $(fbtot[2]) accepted below LOOSE"); close(fbout))

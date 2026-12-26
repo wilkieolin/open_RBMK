@@ -589,8 +589,8 @@ balances solved simultaneously, with the same smooth closures.  `cache` (a
 iterations and steps (chord Newton, rebuilt when it stops contracting).
 """
 function col_step_newton_flux(g, o, s0::ColState, pow, burn, Gin, tin, dt;
-                              tol=1e-9, maxit=40, depth=0, localonset=true, cache=nothing, qext=nothing)
-    newton_substep(g, o, s0, pow, burn, (:flux, Gin), tin, dt; tol, maxit, depth, localonset, cache, qext)
+                              tol=1e-9, maxit=40, depth=0, localonset=true, cache=nothing, qext=nothing, loose=0.0)
+    newton_substep(g, o, s0, pow, burn, (:flux, Gin), tin, dt; tol, maxit, depth, localonset, cache, qext, loose)
 end
 
 """
@@ -679,6 +679,12 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
     function resid!(r, x; keep=false)
         Gin = x[1]; ptop = x[n]
         (PMIN <= x[ix(1, 2)] <= PMAX) || return false
+        # every cell's enthalpy positive before any closure sees one: a cell's evaluation also
+        # reads its upper neighbour's h (reversed flow: hinflow = ha), which the per-cell check
+        # below reached only after it, so a trial iterate with h < 0 there went into THMPH and
+        # stopped the run (card #30).  Where the old code returned false this returns false
+        # too, and with every h > 0 nothing changes.
+        all(j -> x[ix(j, 1)] > 0.0, 1:N) || return false
         hin = prop_pT(x[ix(1, 2)], tin).h
         r[1] = loop ? (x[ix(1, 2)] - (ph - dp_inlet(L, Av, Gin * L.Ach, W0in, a_in.rho, a_in.mu, dt))) / sp :
                       (Gin - Gbc) / smass[1]
