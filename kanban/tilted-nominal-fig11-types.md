@@ -152,3 +152,93 @@ old rod types; the only Fig. 11 deck is untilted. The nominal for B5, B6 and Tie
       ~700 MB each, deletable);
     - scratch: `~/rbmk_logs/card48/` (`tilt/log.txt`, `fit/`, `report.py`). (by @assistant)
 - 2026-12-27 (review): Trace spot-checked (50.61 P0 at 6.27 s; 20.49 GJ and hottest rod 88.91 cal/g at 7 s); the rest of the entry above is the worker's and was not recomputed. Not adopted as the nominal yet: the peak halves against #27 (94.4 P0) and the drum split falls to 3.77 (DREG 6.10, #27 6.50) with three inputs changed at once (rod types, tilt 2.8/0.4 → 1.7/0.8, fig7 flows). Two loop runs separate them and are launched next: (a) this deck with `U4_FLOW=prop`; (b) the untilted Fig. 11 deck in loop mode. `CLAUDE.md` keeps the old stems until they report. The newton path cannot run fig7 decks (53-54 at 10 m³/h fails at 0.02 s; noted in #30). (by @assistant)
+- 2026-12-27: **The two attribution runs, both in loop mode with #27's settings (`B4_TH=loop DRUM_TAU=3 B4_VST=296 B4_QG=34
+  B4_CLAMP=1`, 700 × 0.01 s, `-t 5`), both reached 7.00 s and exited cleanly with 0 loose steps. The fig7 flows do not cause
+  the drop from #27. Adding the tilt does: on the Fig. 11 types, the untilted deck gives 93.1 P0 / 35.6 GJ, and the tilted one
+  gives 50.6 P0 / 21.9 GJ.** Nothing committed.
+  - **(a) The nominal with `U4_FLOW=prop`** (only the flow option changed). Stem
+    `rbmk_unit4_a7_acco668_pc2cd5c7_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_rt9f0a8f`.
+    - Before building it: the environment of `tools/nominal_fig11_tilt_fig7.sh` (band B + `U4_RODTYPE=fig11 U4_FLOW=fig7
+      U4_BURNMAP=pl1p7_0p8 U4_AXBURN=file:<abs>/insag7_fig_II9_t0_axburn_fit_f11pl1p7_0p8.txt`), run on a copy of the
+      generator in `~/rbmk_logs/card48b/scratch/` (with `sources` and `5.1` symlinked), regenerates the fig7 nominal
+      `.don` and `.don.access` `cmp`-identical (md5 6432c595…).
+    - Then `U4_FLOW=prop U4_PCHAN=<abs>/sources/derived/a8_fit_pchan_f11pl1p7_0p8.txt`, everything else the same. The
+      deck differs from the fig7 nominal only in the flow comment block and the THM velocity table (309 diff lines). The
+      `.access` is identical. Velocities run 0.921–7.028 m/s from powers of 424–3235 kW, a total of 30 895 t/h.
+    - The deck was written in the real tree at 19:01 (2026-12-26). The scratch copy differs from it in one comment line
+      only (the relative path of the POWER-CHAN file).
+    - Dump: `tools/tierb_kinref.py <stem> --dual --t0only`, finished 19:04 (it postdates the deck), log
+      `~/rbmk_logs/card48b/t0_prop.log`.
+  - **Axial fit, not redone.** The (27) refit (`a8_axinvert.py`, step (2) of the 2026-12-26 entry) was made on the static
+    device model (`U4_DEV=1 U4_RODS=wat`, no THM), so no flow option enters it. The method does not call for a refit
+    under prop.
+    - Check on the coupled t = 0 dumps, prop against fig7:
+      - ДКЭв 12-string mean axial shape rms 0.057 against 0.056 (`a8_dkev_compare.py`); string levels r 0.135 against 0.134.
+      - Fig. II-7 as printed: r 0.913, rms 15.4 % against 0.914, 15.5 %; Kr 1.669 against 1.683 (`a8_tiltfit.py --eval`).
+      - Fig. 8 ДКЭр, identity orientation: r 0.827 (inner 0.463) against 0.824 (0.457) (`a8_fig8_orient.py`).
+    - None of these moves materially.
+  - **(b) The untilted Fig. 11 deck** `rbmk_unit4_a7_acco668_pc9f6a01_dev_ax980df8_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_rt9f0a8f`.
+    - Launched by the controller (PID 2132563, `~/rbmk_logs/card48_untilted_f11_loop.log`) and ended 03:47.
+    - Its dump (2026-11-09 09:19) postdates the deck (09:16), and `deck.md5` matches the deck on disk.
+    - Run (a): PID 2135830, `~/rbmk_logs/card48_prop_tilt_loop.log`. Pre-run cached 20:02, ended 03:29.
+  - Outputs: `b4_{trace,shape,fuel,fuelhot}_dt0.01_loop_h1.2_v296_q34_tau3_cl.txt`,
+    `b4_loop_dt0.01_h1.2_v296_q34_tau3_cl.txt` and `b4_pw_…bin` in each `tierb/xs/<stem>_tbd0/`. Numbers from
+    `~/rbmk_logs/card48b/report.py` (the 2026-12-26 `report.py` plus a drum/DCA readout). On the fig7 nominal it
+    reproduces the values of the 2026-12-26 entry.
+
+    | | #27 tilted 2.8/0.4, old types, prop | (b) untilted, Fig. 11, prop | (a) tilt 1.7/0.8, Fig. 11, prop | nominal: tilt 1.7/0.8, Fig. 11, fig7 | DREG |
+    |---|---|---|---|---|---|
+    | peak P/P0 (t) | 94.41 (5.51 s) | **93.11 (5.78 s)** | **50.56 (6.17 s)** | 50.61 (6.27 s) | |
+    | E(7 s) | 37.53 GJ | **35.57 GJ** | **21.87 GJ** | 20.49 GJ | |
+    | P/P0 at 5 / 6 / 7 s | | 48.66 / 87.54 / 35.10 | 24.76 / 49.64 / 31.91 | 21.00 / 47.89 / 33.59 | |
+    | Kv at peak (Kr, Kz) | 4.40 (1.67, 2.59) | 3.96 (1.51, 2.61) | 4.29 (1.56, 2.71) | 4.32 (1.59, 2.72) | |
+    | Kv at first 30× (t) | 5.14 (4.37 s) | 4.11 (4.64 s) | 4.49 (5.21 s) | 4.52 (5.37 s) | Ref. [28]: 5.5 |
+    | hottest rod H at 7 s (f_out); Hup | (no file) | **120.07** (1.0297); 120.58 | **92.04** (1.0309); 92.57 | 88.91 (1.0303); 89.42 | |
+    | hottest rod H at peak / 6 s | | 86.18 / 97.50 | 71.97 / 65.93 | 70.05 / 60.25 | |
+    | m(H_rod > 120 / 160 / 193 cal/g) at 7 s | | 0.0032 t (from 7.00 s) / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | |
+    | bundle-average Hmax at 7 s | 129.4 | 117.1 | 89.8 | 86.8 | |
+    | max Eadia at 7 s (channel, bundle) | 179.2 (654, 4) | 149.2 (1017, 4) | 99.6 (1192, 4) | 93.9 (1152, 4) | |
+    | m(Eadia > 60 / 100 / 160 / 240) | 63.1 / 27.9 / 1.67 / 0 t | 60.91 / 24.29 / 0 / 0 t | 27.77 / 0 / 0 / 0 t | 23.48 / 0 / 0 / 0 t | |
+    | peak clad, clad > 700 °C, dry nodes | 423.7 °C, 0, 0 | 410.6 °C, 0, 0 | 382.6 °C, 0, 0 | 379.7 °C, 0, 0 | |
+    | TFmax (`B4_CLAMP` acted?) | | 1666 K (no) | 1409 K (no) | 1377 K (no) | |
+    | DCAmin at t = 0.01 s | 0.630 | 0.659 | 0.641 | 0.438 | |
+    | drum p L / R at 0.01 s | 66.17 / 69.35 | 67.14 / 68.37 | 66.44 / 69.08 | 66.42 / 69.11 | 66.11 / 70.05 |
+    | drum p L / R at +5 s | 67.15 / 71.26 | 68.35 / 69.54 | 67.20 / 70.19 | 67.09 / 70.10 | 67.50 / 77.22 |
+    | drum p L / R at +6 s | 69.16 / 74.56 | 70.54 / 71.62 | 68.13 / 71.48 | 67.90 / 71.21 | 72.80 / 78.66 |
+    | drum p L / R at +7 s | 71.45 / 77.95 | **73.56 / 74.51** | **69.73 / 73.54** | 69.44 / 73.20 | 74.00 / 80.10 |
+    | R − L at AZ-5 / +7 s | 3.18 / 6.50 | **1.23 / 0.95** | **2.65 / 3.81** | 2.69 / 3.77 | 3.94 / 6.10 |
+    | pump W L / R at +5 / +6 / +7 s (kg/s) | 5672/5577, 5420/5378, 5418/5413 | 5674/5717, 5385/5442, 5368/5425 | 5785/5777, 5626/5618, 5541/5549 | 5823/5807, 5691/5661, 5619/5591 | |
+
+    (Pressures in kgf/cm², `pd` from `b4_loop_*`. The #27 column is copied from the 2026-12-26 entry.)
+  - **Attribution.**
+    - **Flows (nominal vs (a): only `U4_FLOW` differs).** The peak is the same, 50.61 against 50.56 P0. fig7 lowers
+      E(7 s) by 1.38 GJ (−6 %), delays the peak by 0.10 s, and lowers the hottest rod by 3.1 cal/g.
+    - The drums agree within 0.3 kgf/cm². The only large t = 0 effect of fig7 is DCAmin, 0.44 against 0.64.
+    - The measured flows account for none of the peak drop from #27 and for about 1.4 of the 17.0 GJ energy drop.
+    - **Tilt (a vs (b): both on Fig. 11 types and prop).** These differ in the tilt `pl1p7_0p8` and in the axial file
+      and POWER-CHAN refitted under it (step (2) of the 2026-12-26 entry). They do not differ only in the burnup map.
+    - The tilt takes the peak from 93.11 to 50.56 P0 (−46 %) and E(7 s) from 35.57 to 21.87 GJ (−39 %). It delays the
+      peak by 0.39 s, takes max Eadia from 149 to 100 cal/g, and the hottest rod at 7 s from 120.1 to 92.0 cal/g.
+    - It also makes the drum split: R − L is 1.23 / 0.95 untilted (AZ-5 / +7 s) and 2.65 / 3.81 tilted (DREG 3.94 / 6.10).
+    - Untilted, the absolute drum rise at +7 s is closer to DREG on the left (73.56 against 74.00) and farther on the
+      right (74.51 against 80.10).
+    - **Rod types: still confounded.** #27 and (b) are within 1.4 % in peak and 5 % in energy (94.41 against 93.11 P0;
+      37.53 against 35.57 GJ). But they differ in both the rod types and the tilt (2.8/0.4 against none, each with its
+      own axial file and POWER-CHAN).
+    - #27 vs (a) changes the rod types and the tilt size (2.8/0.4 → 1.7/0.8) together.
+    - Separating them needs a run these four do not include: the old types untilted, or the old types at 1.7/0.8, or
+      the Fig. 11 types at 2.8/0.4, under the same driver and `_cl` settings.
+    - The only old-type untilted loop run on disk (`…pc99b7f3…_tbd0/b4_trace_dt0.01_loop_h1.2_v296_q34_tau3.txt`,
+      2026-10-23) has no clamp and predates the current driver. It is not used here.
+    - So the four runs show the following. The halving against #27 comes with going from no tilt to `pl1p7_0p8` on the
+      Fig. 11 types, and not from the fig7 flows. Whether the Fig. 11 types on their own raise or lower the excursion,
+      at a fixed tilt, is not determined.
+  - **Fuel:** on the hottest-rod basis, only (b) reaches 120 cal/g, and only at 7.00 s (3.2 kg). No run reaches 160.
+  - **Not done:** no refit (see above). `CLAUDE.md` is unchanged. The card stays open.
+  - Files:
+    - new deck (gitignored): `decks/Donjon/data/<(a) stem>.don{,.access}` and the `_tbd0` deck/result written by tierb_kinref;
+    - new dump dir (gitignored): `tierb/xs/<(a) stem>_tbd0/` with the outputs above;
+    - (b)'s outputs: `tierb/xs/<(b) stem>_tbd0/`;
+    - modified: this card;
+    - scratch: `~/rbmk_logs/card48b/` (`scratch/`, `t0_prop.log`, `report.py`). (by @assistant)
+- 2026-12-27 (review): Peaks and end lines of (a) and (b) spot-checked against the traces. A point the entry above does not resolve: the tilt acts with opposite sign on the two rod-type sets. Old types: untilted 79.96 P0 (base loop case) → 94.41 with tilt 2.8/0.4, the axial file unchanged (`axf527ca`). Fig. 11 types: untilted 93.11 → 50.56 with tilt 1.7/0.8, where the axial burnup file was also refitted (`ax980df8` → `ax54124b`). So the halving may come from the axial refit and not from the tilt. Next: the static AZ-5 ramp worth of the four decks (minutes each), and one loop run of the Fig. 11 types at 1.7/0.8 with the untilted axial file `ax980df8`. The nominal is not adopted until this is separated. (by @assistant)
