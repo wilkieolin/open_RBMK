@@ -74,3 +74,38 @@ takes a speed), `test/loop_setup.jl` (`infer_rundown`), `test/b3b_loop_core.jl`,
   - **The split is wrong in every case.** The grid pumps rise to 9–12 ·10³ m³/h where DREG has them flat at 6.4–7.5, and the run-down pumps fall to 0–3.5 where DREG has 5.6–6.0. At hsh 1.2 the `nom` speed stalls the run-down pumps outright. That contradicts DREG, the 01:23:43 / :45 "flows through each MCP normal" notes and Ref. [31] via INSAG-7 p. 77 printed. The steeper curve, hsh 1.5, avoids the stall and happens to give the closest total, but #32 already said the split cannot be met on one header with any monotone curve. hsh stays the 1.1–1.5 ASSUMPTION bracket and is not chosen from this.
   - **Numerics.** The hsh 1.5 run logged 142 `loop_step!: header closure not converged` warnings, with residuals at the tolerance itself: |f1| 0.004–0.0065 kg/s against tol·W ≈ 0.005, and dph 7.7–10.5 Pa against 1e-6·ph ≈ 7.5 Pa. I cannot tell from the log when they occurred, because stderr is flushed at exit. The other runs logged none.
   - **For the acceptance criterion "if the drop is reproduced".** The total is reproduced, but by a mechanism the per-pump record and the sources contradict. So this entry does **not** retire `LOOP_WREC`. The prescribed speed and `LOOP_WREC` are two boundary conditions that each match the total and neither matches the split. That is the owner's call. (by @assistant)
+- 2026-12-26: **Loop AZ-5 run with `LOOP_PSPEED=nom` on the tilted deck reached t = 7.00 s. Peak 107.24 P0 at 5.58 s (#27: 94.41 at 5.51 s), E(7 s) 39.32 GJ (#27: 37.53, +4.8 %).** I launched it with `setsid nohup` (PID 373320, log `~/rbmk_logs/c50_az5_psnom.log`) using `JULIA_CUDA_HARD_MEMORY_LIMIT=8GiB B4_TH=loop DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1 LOOP_PSPEED=nom … -t 5 test/b4_coupled.jl <stem> <dump> 700 0.01`. It exited cleanly with 0 loose steps and no header-closure warnings.
+  - Its pre-run was computed fresh, `b4_loop_prerun_<key with pspeed>.jls`, in 6981 s. The new t = 0 eigenpair was k0 1.032366 (infer case 1.032155), with bundle powers 5.4 % rms from DONJON's (infer case 4.0 %) and D-COOL min 0.612 (infer case 0.630).
+  - Files are `<dump>/b4_{trace,shape,fuel,fuelhot,loop}_dt0.01_loop_h1.2_v296_q34_tau3_psnom_cl.txt` and `b4_pw_…_psnom_cl.bin`, written 18:26, where `<dump>` = `~/code/RBMK-c50/tierb/xs/…pc193dcb…_bpl2p8_0p4_tbd0` on spark2. Results are not in the main tree. T-FUEL max is 1803 K, so `B4_CLAMP` never acted.
+
+  | | #27 (`infer_rundown`) | **`LOOP_PSPEED=nom`** | DREG |
+  |---|---|---|---|
+  | peak P/P0 (t), trace | 94.41 (5.51 s) | **107.24 (5.58 s)** | |
+  | E(7 s) | 37.53 GJ | **39.32 GJ** | |
+  | first 30× (t), Kv | 4.37 s, 5.14 | 4.48 s, 5.21 | Ref. [28]: 5.5 at ~30× |
+  | Kv at peak (Kr, Kz) | 4.40 (1.67, 2.59) | 4.32 (1.65, 2.58) | |
+  | max Eadia at 7 s (channel, bundle) | 179.2 cal/g (654, 4) | 186.1 cal/g (654, 4) | |
+  | m(Eadia > 60 / 100 / 160 / 240) at 7 s | 63.1 / 27.9 / 1.67 / 0 t | 66.3 / 31.4 / 3.22 / 0 t | |
+  | hottest bundle-average H at 7 s | 129.4 cal/g | 133.2 cal/g | |
+  | m(H > 120 / 160 cal/g) | 1.97 / 0 t | 3.84 / 0 t | |
+  | hottest rod H (`b4_fuelhot_*`, #34) | (not written) | 136.5 cal/g; m(H_rod > 120) 3.98 t, > 160 0 | |
+  | peak clad | 423.7 °C | 428.1 °C | |
+  | drum p L / R at t = 0.01 s | 66.17 / 69.35 | 66.09 / 69.27 | 66.11 / 70.05 |
+  | drum p L / R at +5 s | 67.15 / 71.26 | 66.93 / 70.94 | 67.50 / 77.22 |
+  | drum p L / R at +6 s | 69.16 / 74.56 | 68.97 / 74.28 | 72.80 / 78.66 |
+  | drum p L / R at +7 s | 71.45 / 77.95 | 71.49 / 78.00 | 74.00 / 80.10 |
+  | pump flow W L / R at 0.01 s (kg/s) | 5932 / 5938 | 5081 / 5097 | |
+  | W L / R at +5 / +6 / +7 s | 5672 / 5577; 5420 / 5378; 5418 / 5413 | 4872 / 4789; 4664 / 4644; 4689 / 4693 | |
+
+  - **Reading.**
+    - The recorded run-down speed starts AZ-5 with about 14 % less loop flow and slightly more void. That makes the excursion 13.6 % higher in peak and 4.8 % higher in energy, with the peak 0.07 s later.
+    - The hot spot (channel 654, bundle 4) and Kv are unchanged within 2 %.
+    - The drum pressures, and the right-over-left split #27 used to check the tilt (R − L 6.51 at +7 s against #27's 6.50 and DREG's 6.10), are unchanged. So the drums do not discriminate between the two pump boundary conditions.
+    - The post-AZ-5 flow falls further than in #27: −8 % from AZ-5 to +7 s, against −9 % in #27 measured from its higher start. Relative to 01:23:04 it is down −22.5 % at +7 s, against #27's −10.4 % and INSAG-7's ~−40 % (a check, #29).
+    - This run carries the same caveat as the pre-run. It is driven by a speed history whose hsh-1.2 pumps stall the run-down pumps (≈0 flow at AZ-5; after AZ-5 the speed falls further, 0.786 → 0.724). It is a B5 bracket of the pump boundary condition, not a new nominal.
+  - **Against the acceptance criteria.**
+    - Fig. 15 re-read: done.
+    - Option with off = byte-identical and pre-run key unchanged: done.
+    - Pre-run against DREG beside `infer_rundown`: done. Total reproduced; per-pump split **not** reproduced.
+    - One loop AZ-5 run: done, compared with `infer_rundown` (#27). A `LOOP_WREC=1` run exists only on the untilted base deck (`…pc99b7f3…_cB4af83e_tbd0`: 85.35 P0 at 6.02 s, 31.02 GJ, against that deck's `infer_rundown` 79.96 P0 at 5.90 s, 31.39 GJ). It is not on the tilted deck, so there is no like-for-like third column.
+    - `LOOP_WREC` is **not** retired: the split is unexplained under both boundary conditions. Left for the owner. Status stays `doing` pending that decision. (by @assistant)
