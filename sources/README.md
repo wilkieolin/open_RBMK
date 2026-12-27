@@ -304,6 +304,13 @@ top-entry absorber, all in the top 0.8 m).
   `U4_RODDEPTH` file for that map (211 rods, 49.10 m against II-6's 43.46 m); this is the depth bracket.
 - `derived/insag7_fig_II9_t0_axburn_fit_f11.txt`: the (27) inversion redone on the re-typed map.
 - `derived/a8_fit_pchan_f11.txt`: its channel powers, used by `U4_FLOW=prop`.
+
+**Derived for the new nominal (card #48, 2026-12-26).**
+- `derived/insag7_fig_II9_t0_axburn_fit_f11pl1p7_0p8.txt`: the (27) inversion on the re-typed map under the planar
+  burnup tilt `U4_BURNMAP=pl1p7_0p8`. The tilt was solved to INSAG-7 Fig. II-7 as printed by `tools/a8_tiltfit.py`
+  on coupled t = 0 dumps with `U4_FLOW=fig7` (rms 0.155, r 0.914 against the figure); a FIT, labelled as such.
+- `derived/a8_fit_pchan_f11pl1p7_0p8.txt`: the static channel powers of that state. Only a `U4_FLOW=prop` bracket of
+  it reads them; the fig7 nominal does not.
 - **АР displacers (start-up act §3.4):** "целесообразно демонтировать вытеснители стержней АР, установив их в
   нижние части каналов. Такое решение оправдало себя на реакторе III блока ЧАЭС". The act gives no length or
   position. An in-core fixed displacer in the lower part of the channel would block the АР absorber's own

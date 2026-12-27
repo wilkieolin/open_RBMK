@@ -1,0 +1,30 @@
+# INSAG-7 Fig. II-9 t=0 axial inversion on Unit 4's own rod types under the planar burnup tilt U4_BURNMAP=pl1p7_0p8 (card #48: Fig. II-7 as printed, solved by tools/a8_tiltfit.py) with U4_RODTYPE=fig11 U4_CPSB=1 U4_VOIDB=1.
+# tools/a8_axinvert.py, N=6 Legendre, start from insag7_fig_II9_t0_axburn_fit_f11.txt (rms 0.0288 under the tilt); best: k 1.027393  rms 0.0193  (70 solves)  c [-0.04217684 -0.58489752  0.04461531 -0.22298534  0.03508707 -0.11637952]. Bottom bundle first.
+0.466014
+0.654263
+0.812076
+0.928101
+1.006547
+1.058318
+1.094430
+1.123031
+1.148824
+1.173530
+1.196685
+1.216446
+1.230385
+1.236211
+1.232370
+1.218443
+1.195231
+1.164545
+1.128723
+1.089997
+1.049810
+1.008138
+0.962889
+0.909463
+0.840824
+0.748765
+0.627329
+0.478611

@@ -142,3 +142,107 @@ nominal channel flow; DREG `dreg_0123_mfcc.csv` for the total at 01:23.
        not trace it.
   (by @assistant)
 - 2026-12-25: Stage 1 reviewed and committed (07a1161); register text added to `sources/README.md`. Stage 2 (the `U4_FLOW=fig7` option, t = 0 dump, one newton run) follows the spec above; it needs the generator and DONJON, so it starts when #47 run 2 has released them. Card stays `todo`. (by @assistant)
+- 2026-12-26: **Stage 2: `U4_FLOW=fig7` in the generator, the t = 0 TH state, and the newton run (which stops at 0.02 s on
+  channel 53-54).** Nothing committed; the files are listed at the end.
+  - **The option** (`decks/Donjon/data/gen_rbmk_unit4.py`, +107 lines; it follows the spec above):
+    - `U4_FLOW=fig7` reads `sources/derived/accidont_fig7_channel_flow.csv` (`U4_F7=<path>` overrides it). It places Q by
+      plant row-col in channel order, using the map rows of the `cells` loop itself. It writes
+      `SPEED CHAN` = V̄ · Q/⟨Q⟩, where V̄ is the unif velocity: `V_ACC` = 4.1758 m/s under `U4_TH=acc`, or
+      `V_REF·⟨P⟩/P_REF` under nom. So only the measured shape is used and the total stays INSAG-7's 56 000 m³/h.
+    - Stem: `_fig7` (the existing FLOW term) plus `_f7` + md5(csv)[:6] = `_f7ea89d9`. Under `U4_TH=nom` the stem also
+      gets `pc` + md5(U4_PCHAN), because V̄ then depends on the channel powers. `_pc` stays prop-only.
+    - **ASSUMPTIONS, printed in the deck's flow comment:**
+      - 61-34 (Fig. 7 prints ДП): flow = mean of its 4 banded face neighbours, 29.75 m³/h.
+      - 53-54 ("10" in an unbanded cell): the printed 10 as nominal.
+    - **B5 brackets** (off by default, each with its own stem letter):
+      - `U4_F7X=nbr` (`…f7ea89d9n`): 53-54 = neighbour mean 31.50 m³/h.
+      - `U4_F7TOT=fig7` (`…f7ea89d9t`): the printed flows taken absolutely, 52 089 m³/h over 1661 channels (×QFRAC);
+        acc only.
+    - The option does **not** change the map. 61-34 stays a fuel channel, and Fig. 7's АР/РР labels at 50-27, 40-33,
+      40-43 and 36-25 are not used. Both are recorded as rod-site brackets on #48; neither is built.
+    - `U4_FLOW` values other than prop/unif/fig7 are now refused (before, anything else silently meant unif). The
+      `U4_F7*` variables are refused without fig7.
+  - **Byte identity with the option off.** The decks were regenerated in a scratch tree (the generator copied, `sources/`,
+    `5.1/`, `tools/` symlinked, `U4_AXBURN` given the real absolute path, so the `ax` digests are unchanged). Each was
+    compared with `cmp` against the deck in `decks/Donjon/data/`, before and after the edit. The real decks were never
+    rewritten, so no existing result now predates its deck:
+
+    | deck | before | after | md5 |
+    |---|---|---|---|
+    | Fig. 11 nominal `…pc9f6a01_dev_ax980df8_…_cB4af83e_rt9f0a8f` | identical | identical | 6f791e357114 |
+    | tilted `…pc193dcb_dev_axf527ca_…_cB4af83e_bpl2p8_0p4` | identical | identical | ef52f4b890b4 |
+    | band B `…pc99b7f3_dev_axf527ca_…_cB4af83e` | identical | identical | b0ceee60308e |
+
+    Old against new generator, same environment (Fig. 11 nominal plus the change shown): `U4_FLOW=unif` (acc), `U4_FLOW=unif U4_TH=nom`,
+    `U4_THM=0` (core deck) and `U4_FLOW=prop U4_TH=nom`. All four have the same stem and are `cmp`-identical. The
+    `.access` files are identical too.
+  - **The fig7 deck:** `rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax980df8_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_rt9f0a8f`
+    (the Fig. 11 nominal with `U4_FLOW=fig7`; `U4_PCHAN` is not used under acc).
+    - Velocities run 1.3316–6.2584 m/s, mean 4.1758. Q runs 10–47 m³/h, mean 31.3599, sum 52 089 over 1661 channels.
+    - Its `SPEED CHAN` was read back by a separate script (`~/rbmk_logs/card45/chk7.py`), with the channel order built
+      from `unit4_channel_map_fig11.csv` as in the stage-1 tool. v/v̄ − Q/⟨Q⟩ is at most 1.3e-5 over all 1661 channels.
+      Spot checks of Q/⟨Q⟩ against v/v̄:
+
+      | channel | Q/⟨Q⟩ = v/v̄ |
+      |---|---|
+      | 53-54 (ch 1321) | 0.3189 |
+      | 61-34 (ch 1512) | 0.9487 |
+      | 67-31 (ch 1648, yellow) | 0.5421 |
+      | 40-40 (r 0.7 pitch, green) | 0.9885 |
+      | 32-32 (orange) | 1.1161 |
+      | 37-36 (pink) | 1.2436 |
+
+      The `n` bracket gives 53-54 = 1.0041.
+  - **How Tier B takes it** (spec item 8):
+    - `test/b4_coupled.jl` l. 52 reads the deck's `SPEED CHAN` into `speed[ich]`. The newton and thmtrs paths use
+      `speed[ich]·ρ(pout, tin)` as the channel inlet mass flux.
+    - The loop path (`test/loop_setup.jl` `build_halves`) scales each half to its four DREG pump flows at 01:23:04 and
+      keeps the deck's `SPEED CHAN` as the shape within the half. It then closes each channel's valve throat so that the
+      steady flow is that channel's share.
+    - So fig7 needs no Tier B change.
+  - **t = 0 TH state** (`tools/tierb_kinref.py <stem> --dual --t0only`, 07:26–07:30; dump
+    `tierb/xs/<fig7 stem>_tbd0/fmap0.asc`), against the prop deck's dump. Read with `~/rbmk_logs/card45/thcmp.py`.
+    "Exit" is the top bundle.
+
+    | | prop (`…pc9f6a01…rt9f0a8f`) | fig7 |
+    |---|---|---|
+    | exit D-COOL min / mean / max (g/cm³) | 0.7333 / 0.7358 / 0.7377 | **0.5620** / 0.7260 / 0.7513 |
+    | channels with exit D-COOL < 0.70 / < 0.72 | 0 / 0 | 352 / 565 |
+    | corr(exit density, channel power) | +0.546 | **−0.796** |
+    | channel Kr, bundle Kv | 1.648, 2.543 | 1.660, 2.584 |
+    | TFmax | 604.2 K | 606.2 K |
+    | Fig. II-7 as printed: r, rms | 0.674, 28.4 % | 0.668, 28.9 % |
+
+    - The power field barely moves: channel powers r 0.9998, rms 0.9 %, max 2.2 %.
+    - The coolant moves a lot. Under prop the exit density is flat by construction (0.733–0.738). Under fig7 the hot
+      interior channels boil: the lowest exit densities after 53-54 are 0.646–0.651 at 27-45, 20-36, 20-40, 25-45 and
+      21-40, all at 1.60–1.63 ⟨P⟩. The lowest of all is **53-54 at 0.562** (10 m³/h, 0.88 ⟨P⟩, exit void ≈ 0.27).
+    - So fig7 starts the transient with the void where the power is, which prop rules out by construction.
+  - **Newton B4 run (`B4_TH=newton B4_CLAMP=1`, 700 × 0.01 s, PID 377951, `~/rbmk_logs/card45_fig7_newton.log`): FAILED at
+    t = 0.02 s (step 2).**
+    - The fixed-pressure newton channel step of **channel 1321 = 53-54** failed. Then the #30 fallback failed too (no
+      chord cache, then `Loop.LOOSE` = 1e-3): `ColFailure("newton: line search failed at |r| = 2.86e-3 (row 78: cell 28 eq
+      energy …)")`.
+    - The driver wrote `b4_newton_colfail_t0.02_ch1321.jls` into the dump directory. `test/newton_replay.jl` on it
+      (inputs: G_in 1003.5 kg/m²s, 0.106 MW over 28 cells, void 0–0.266, T-fuel 580 K) repeats the failure. It halves
+      the step down to dt = 7.8e-5 s, and the residual stalls at 1.7e-3 – 2.9e-2, always in the energy equation of cells
+      26–30 at the channel top.
+    - With the acceptance relaxed to 1e-2 (diagnostic only) it converges at |r| 5.3e-3.
+    - Step 1 had passed: P/P0 0.99938, DCAmin 0.5581. Tier B's t = 0 rebuild agreed with DONJON: bundle powers rms
+      0.018 %, D-COOL max |d| 6.0e-3 g/cc.
+    - **So the measured nominal (53-54 at its printed 10 m³/h) is beyond the newton column solver's convergence at
+      ~1000 kg/m²s with 27 % exit void.** The cause is the Tier B solver, not the deck. I did not change Tier B, and I did
+      not swap in the `n` bracket to get a run through. The flow-vs-power comparison with prop (the `b4_*_newton_cl`
+      files of the prop deck) is therefore **not made**.
+    - Ways forward, for the controller: (i) a solver change in `Column.Lines` (card #30's area); (ii) running the `U4_F7X=nbr`
+      bracket as an explicitly labelled bracket; (iii) the loop path, which sets each channel's flow through its own valve
+      (#48 runs it on the fig7 nominal).
+  - `prop` is not retracted here. The record does not follow power (stage 1), but the B4 comparison the criterion calls
+    for has not run. #48 builds the new nominal on fig7 regardless, per its 2026-12-25 note.
+  - Files: `decks/Donjon/data/gen_rbmk_unit4.py` (modified). Scratch (not in the repo) on spark2: `~/rbmk_logs/card45/` holds
+    `regen.sh`, `env.sh` and `tree/` (the byte-identity setup), plus `chk7.py` and `thcmp.py`. The fig7 deck and its dump
+    are gitignored products. (by @assistant)
+- 2026-12-26 (later): On the loop path the fig7 flows run. #48's nominal (fig7, `pl1p7_0p8`, Fig. 11 types) reached
+  t = 7.00 s with 0 loose steps; 53-54 converges there behind its own valve throat. The fixed-pressure newton failure above is
+  specific to that path, where the channel's inlet flow is held fixed. The prop-against-fig7 B4 comparison still needs either a newton fix or a
+  loop run of a prop deck with the same rod types and tilt (`a8_fit_pchan_f11pl1p7_0p8.txt` now exists for one). (by @assistant)

@@ -73,8 +73,27 @@ _RODS0 = os.environ.get("U4_RODS", "wat")
 #                 normalisation.  The hot channels then boil much harder.
 # The real reactor is between the two, and the pair bounds it.  'prop' needs
 # the channel powers, which come from a previous run's POWER-CHAN dump.
+#   U4_FLOW=fig7  the MEASURED channel flows at 01:22:30, accidont Fig. 7 [ACC]
+#                 (sources/derived/accidont_fig7_channel_flow.csv, card #45;
+#                 U4_F7=<path> overrides).  Only their SHAPE is used: each
+#                 channel gets the unif velocity times Q/<Q>, so the total
+#                 stays the sourced one (INSAG-7 p. 64 under U4_TH=acc).
+#                 B5 brackets, off by default: U4_F7TOT=fig7 takes the printed
+#                 flows absolutely (their sum is 0.89-0.93 of the pumps' flow);
+#                 U4_F7X=nbr replaces 53-54's printed 10 by its neighbours' mean.
 WITH_THM = os.environ.get("U4_THM", "0") != "0"
 FLOW = os.environ.get("U4_FLOW", "prop")
+if FLOW not in ("prop", "unif", "fig7"):
+    raise SystemExit(f"U4_FLOW={FLOW!r}: want prop, unif or fig7")
+F7FILE = os.environ.get("U4_F7", "") or os.path.join(
+    ROOT, "sources", "derived", "accidont_fig7_channel_flow.csv")
+F7TOT = os.environ.get("U4_F7TOT", "src")
+F7X = os.environ.get("U4_F7X", "printed")
+if FLOW != "fig7" and (os.environ.get("U4_F7") or "U4_F7TOT" in os.environ
+                       or "U4_F7X" in os.environ):
+    raise SystemExit("U4_F7, U4_F7TOT and U4_F7X need U4_FLOW=fig7")
+if F7TOT not in ("src", "fig7") or F7X not in ("printed", "nbr"):
+    raise SystemExit("U4_F7TOT: src or fig7; U4_F7X: printed or nbr")
 PCHAN = os.environ.get("U4_PCHAN", "")
 _TILT0 = os.environ.get("U4_TILT", "0")
 _DCA0 = os.environ.get("U4_DCA", "0.72")
@@ -339,6 +358,16 @@ if WITH_THM:
              + ("" if not os.environ.get("U4_PCHAN") or FLOW != "prop" else
                 "_pc" + __import__("hashlib").md5(
                     open(os.environ["U4_PCHAN"], "rb").read()).hexdigest()[:6])
+             # fig7: keyed on the flow record's content and its two brackets;
+             # under U4_TH=nom its mean velocity also comes from U4_PCHAN
+             + ("" if FLOW != "fig7" else
+                "_f7" + __import__("hashlib").md5(
+                    open(F7FILE, "rb").read()).hexdigest()[:6]
+                + ("" if F7TOT == "src" else "t") + ("" if F7X == "printed" else "n")
+                + ("" if os.environ.get("U4_TH", "nom") != "nom"
+                   or not os.environ.get("U4_PCHAN") else
+                   "pc" + __import__("hashlib").md5(
+                       open(os.environ["U4_PCHAN"], "rb").read()).hexdigest()[:6]))
              + ("" if os.environ.get("U4_THDUMP", "0") == "0" else "_thd")
              + _DEVSFX + _BSFX)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), _STEM + ".don")
@@ -1209,6 +1238,58 @@ def chan_power():
     raise SystemExit(f"no POWER-CHAN block in {src}; run the core deck first")
 
 
+def fig7_flows(chans, g):
+    """U4_FLOW=fig7: the measured flow Q (m3/h) of each fuel channel in
+    CHANNEL ORDER (chans: the map rows, in the order the FMAP numbers them),
+    from accidont Fig. 7 (card #45).  Two model fuel channels carry no banded
+    value; each is an ASSUMPTION, written into the deck:
+      * 61-34: Fig. 7 prints DP (additional absorber) where the map has fuel
+        -> the mean of its banded face neighbours;
+      * 53-54: '10' printed in an unbanded (white) cell -> the printed 10 as
+        nominal; U4_F7X=nbr (B5 bracket) takes the neighbour mean instead.
+    Every other model fuel channel must have a banded fuel value."""
+    rec = {(r["row"], r["col"]): r for r in csv.DictReader(
+        l for l in open(F7FILE, encoding="utf-8") if not l.startswith("#"))}
+
+    def banded(r):
+        return (r is not None and r["kind"] == "fuel" and r["band"] != "white"
+                and r["Q_m3h"] != "")
+
+    def nbr_mean(c):
+        i, j = int(c["i"]), int(c["j"])
+        v = [float(rec[(n["row"], n["col"])]["Q_m3h"])
+             for n in (g.get((i + 1, j)), g.get((i - 1, j)), g.get((i, j + 1)), g.get((i, j - 1)))
+             if n is not None and banded(rec.get((n["row"], n["col"])))]
+        if not v:
+            raise SystemExit(f"U4_FLOW=fig7: {c['row']}-{c['col']} has no banded neighbour")
+        return sum(v) / len(v), len(v)
+
+    q, notes = [], []
+    for c in chans:
+        r = rec.get((c["row"], c["col"]))
+        if banded(r):
+            q.append(float(r["Q_m3h"]))
+            continue
+        m, n = nbr_mean(c)
+        site = f"{c['row']}-{c['col']}"
+        if r is not None and r["kind"] == "fuel" and r["Q_m3h"] != "" and F7X == "printed":
+            q.append(float(r["Q_m3h"]))
+            notes.append(f"*  ASSUMPTION {site}: '{r['Q_m3h']}' printed in an unbanded cell, taken as printed\n"
+                         f"*    (bracket U4_F7X=nbr: the mean of its {n} banded neighbours, {m:.2f} m3/h).\n")
+        elif r is not None and r["kind"] == "fuel" and r["Q_m3h"] != "":
+            q.append(m)
+            notes.append(f"*  ASSUMPTION {site} (U4_F7X=nbr, B5 BRACKET): '{r['Q_m3h']}' printed unbanded,\n"
+                         f"*    replaced by the mean of its {n} banded neighbours, {m:.2f} m3/h.\n")
+        elif r is not None and r["kind"] == "dp":
+            q.append(m)
+            notes.append(f"*  ASSUMPTION {site}: Fig. 7 prints DP (absorber) where the map has fuel; flow =\n"
+                         f"*    the mean of its {n} banded neighbours, {m:.2f} m3/h.\n")
+        else:
+            raise SystemExit(f"U4_FLOW=fig7: model fuel channel {site} has no Fig. 7 flow "
+                             f"({None if r is None else r['kind'] + '/' + r['band']})")
+    return q, "".join(notes)
+
+
 def load():
     rows = list(csv.DictReader(open(MAP)))
     g = {(int(r["i"]), int(r["j"])): r for r in rows}
@@ -1938,6 +2019,32 @@ CREATE ROD-GR {len([k for k, v in devn.items() if v])}
                        f"*  {sum(pw)/P_REF*30.0:.0f} t/h against a real RBMK's ~37 500.\n"
                        f"*  THIS MAKES THE EXIT QUALITY FLAT BY CONSTRUCTION, which is the design\n"
                        f"*  intent and therefore also the uninformative end of the bracket.\n")
+        elif FLOW == "fig7":
+            vbar = (V_REF * (lambda p: sum(p) / len(p))(chan_power()[0]) / P_REF
+                    if TH_STATE == "nom" else V_ACC)
+            q7, f7doc = fig7_flows([g[(i - NPAD, j - NPAD)] for i, j in cells], g)
+            assert len(q7) == nfuel
+            qbar = sum(q7) / len(q7)
+            if F7TOT == "src":
+                vel = [vbar * q / qbar for q in q7]
+            else:
+                if TH_STATE != "acc":
+                    raise SystemExit("U4_F7TOT=fig7 needs U4_TH=acc")
+                vel = [q * QFRAC / 3600.0 / A_FLOW_M2 for q in q7]
+            speed = ("  SPEED CHAN\n"
+                     + fmt([f"{v:.4f}" for v in vel], 12, "    "))
+            flowdoc = (f"*  U4_FLOW=fig7: the MEASURED channel flows at 01:22:30, accidont Fig. 7 [ACC],\n"
+                       f"*  from {os.path.relpath(F7FILE, ROOT)}\n"
+                       f"*  (md5 {__import__('hashlib').md5(open(F7FILE, 'rb').read()).hexdigest()[:12]}),"
+                       f" placed by plant row-col in channel order.\n"
+                       f"*  Q {min(q7):.2f} to {max(q7):.2f} m3/h, mean {qbar:.4f}, sum {sum(q7):.0f} over {len(q7)} channels.\n"
+                       + f7doc +
+                       (f"*  Only the SHAPE is used: v = {vbar:.4f} m/s x Q/<Q> (the unif velocity),\n"
+                        f"*  so the total flow is the sourced one, not the flowmeters' sum.\n"
+                        if F7TOT == "src" else
+                        f"*  U4_F7TOT=fig7 (B5 BRACKET): the printed flows taken absolutely, v = Q/A,\n"
+                        f"*  {sum(q7) * QFRAC:.0f} m3/h in all against INSAG-7's {Q_ACC:.0f}.\n")
+                       + f"*  Velocities {min(vel):.4f} to {max(vel):.4f} m/s, mean {sum(vel) / len(vel):.4f}.\n")
         else:
             pw, psrc = chan_power()
             vbar = (V_REF * (sum(pw) / len(pw)) / P_REF if TH_STATE == "nom"
