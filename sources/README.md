@@ -321,3 +321,11 @@ top-entry absorber, all in the top 0.8 m).
 - `derived/flow_drop_search.md` (#32): the pre-AZ-5 flow drop and pump inputs; uses [ACC] Fig. 15 (`accidont/picture215.JPG`, TG-8 / MCP-13 run-down oscillograms).
 - `derived/void_worth_definitions.md` (#37): the "~5 β" void worth by definition and state; the A / B / C bracket.
 - `derived/chf_postchf_correlations.md` §6.1 (#35): gap status; [KM0011] Appendix C used to check [GRO06T] at 6–7 MPa.
+
+**Derived for the loop model (card #50, 2026-12-26).**
+- `derived/acc_fig15_rundown_speed.csv`: the run-down MCPs' motor speed against time after 01:23:04, from [ACC] Fig. 15
+  (`accidont/picture215.JPG`, md5 69628328…; MCP-13's n_гцн, printed 0.75 at the disconnection D and 0.6 at lamp-out E;
+  re-read for #50, agreeing with #32's reading). Clock mapping INFERRED (B = 01:23:04, D = 01:23:46.0, E = 01:23:51.85;
+  INSAG-7 Table I-1 and [ACC] chronology). Variants `nom` (linear 1.0 → 0.75 at D; 0.786 at AZ-5), `trace` (the redrawn
+  trace's shape, flat to C; 0.792), and ASSUMPTION brackets `lo` / `hi` (0.77 / 0.84 at AZ-5). All four run-down pumps
+  follow MCP-13 (ASSUMPTION). Read by `tierb/RBMKCore.jl/test/pump_speed.jl` under `LOOP_PSPEED=<variant>`.

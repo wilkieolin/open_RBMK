@@ -94,15 +94,26 @@ if THSOLVER == "loop"
     # see Loop.loop_step!'s `freeze` -- the decomposition of the loop's effect (PROGRESS (44))
     FREEZE = Symbol(get(ENV, "B4_FREEZE", "none"))
     dreg = load_dreg()
-    XTAG = (get(ENV, "LOOP_PSD_GAUGE", "0") == "1" ? "_pg" : "") * (get(ENV, "LOOP_WREC", "0") == "1" ? "_wrec" : "")
+    # LOOP_PSPEED=nom|trace|lo|hi (card #50): the run-down pumps' speed prescribed from [ACC] Fig. 15
+    # (test/pump_speed.jl) instead of infer_rundown's a(t), before and after AZ-5; unset = unchanged
+    include("pump_speed.jl")
+    PSPEED = get(ENV, "LOOP_PSPEED", "")
+    XTAG = (get(ENV, "LOOP_PSD_GAUGE", "0") == "1" ? "_pg" : "") * (get(ENV, "LOOP_WREC", "0") == "1" ? "_wrec" : "") *
+           (isempty(PSPEED) ? "" : "_ps" * PSPEED)
     kfit, npts = infer_rundown(dreg, hsh)
     @printf("loop: run-down pumps a(t) = 1 - %.3e t from %d DREG points (hsh %.2f ASSUMPTION); a(AZ-5) %.4f\n",
             kfit, npts, hsh, 1 - 36kfit)
+    afig, afigpts = isempty(PSPEED) ? (nothing, nothing) : fig15_speed(PSPEED)
+    isempty(PSPEED) || @printf("loop: LOOP_PSPEED=%s -- run-down pumps prescribed from [ACC] Fig. 15 (knots %s); a(AZ-5) %.4f, a(+7 s) %.4f (replaces the fit above)\n",
+                               PSPEED, join([@sprintf("%g:%g", t, a) for (t, a) in afigpts], " "), afig(36.0), afig(43.0))
     pp = PumpParams(hsh=hsh); leg = leg_unit4(pp; Vsteam=Vst)
     halves = build_halves(chans, hz, hx, hy, pw0, burn, tf, speed, pout, tin, clus, radius, rodm, o_s, pp, leg, QgMW, dreg)
     # the run-down pumps: the DREG-fitted a(t) also through the 7 s after AZ-5 (an ASSUMPTION:
-    # the trip/coast times of pumps 3, 4 are not sourced; DREG flows exist to 01:23:43)
-    rundown(tabs) = Any[:grid, :grid, max(0.0, 1 - kfit * tabs) * pp.wr, max(0.0, 1 - kfit * tabs) * pp.wr]
+    # the trip/coast times of pumps 3, 4 are not sourced; DREG flows exist to 01:23:43); with
+    # LOOP_PSPEED, Fig. 15's history instead (disconnection at +6.0 s, the trace to lamp-out after it)
+    rundown(tabs) = afig === nothing ?
+        Any[:grid, :grid, max(0.0, 1 - kfit * tabs) * pp.wr, max(0.0, 1 - kfit * tabs) * pp.wr] :
+        Any[:grid, :grid, afig(tabs) * pp.wr, afig(tabs) * pp.wr]
     # LOOP_WREC=1 (starting-state probe, PROGRESS (49)): through the pre-run each half's pump flow
     # is the DREG record (loop_step!'s Wpres) -- the recorded -12/-14 % that the model's own pumps
     # and leg do not give (43); the leg loss it implies (Loop.KEFF) is averaged over the last
@@ -148,7 +159,7 @@ if THSOLVER == "loop"
     srcs = [joinpath(@__DIR__, "..", "src", f) for f in ("Channel.jl", "Column.jl", "Loop.jl", "IF97.jl")]
     push!(srcs, joinpath(@__DIR__, "loop_setup.jl"), joinpath(LROOT, "sources", "derived", "dreg_mfcc_full.csv"),
           joinpath(dumpdir, "fmap0.asc"), deckpath)
-    prekey = bytes2hex(sha1(join([read(f, String) for f in srcs]) * string((hsh, Vst, QgMW, get(ENV, "DRUM_TAU", "eq"))) * (PGAUGE ? "pg" : "") * (WREC ? "wrec" : "") * CHFTAG))[1:12]
+    prekey = bytes2hex(sha1(join([read(f, String) for f in srcs]) * string((hsh, Vst, QgMW, get(ENV, "DRUM_TAU", "eq"))) * (PGAUGE ? "pg" : "") * (WREC ? "wrec" : "") * CHFTAG * pspeed_key(PSPEED)))[1:12]
     precache = joinpath(dumpdir, "b4_loop_prerun_" * prekey * ".jls")
     # explicit override, for a code change that only touches paths which failed before (logged)
     haskey(ENV, "B4_PRERUN_FILE") && (precache = ENV["B4_PRERUN_FILE"];

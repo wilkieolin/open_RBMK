@@ -28,6 +28,11 @@ hsh = parse(Float64, get(ARGS, 3, "1.2")); Vst = parse(Float64, get(ARGS, 4, "29
 QgMW = parse(Float64, get(ARGS, 5, "34")); dt = parse(Float64, get(ARGS, 6, "0.5"))
 SUB = parse(Int, get(ENV, "B3B_SUB", "1")); WDECK = get(ENV, "B3B_WDECK", "0") == "1"
 tag = @sprintf("h%g_v%g_q%g_dt%g", hsh, Vst, QgMW, dt) * (haskey(ENV, "DRUM_TAU") ? "_tau" * ENV["DRUM_TAU"] : "") * (SUB == 1 ? "" : "_sub$SUB") * (WDECK ? "_wdeck" : "")
+# LOOP_PSPEED=nom|trace|lo|hi (card #50): pumps 3, 4 at [ACC] Fig. 15's speed history (test/pump_speed.jl)
+# instead of infer_rundown's fit; unset = unchanged
+include("pump_speed.jl")
+PSPEED = get(ENV, "LOOP_PSPEED", "")
+isempty(PSPEED) || (tag *= "_ps" * PSPEED)
 dreg = load_dreg()
 
 # ---------------------------------------------------------------- deck and t = 0 FMAP
@@ -61,7 +66,12 @@ end
 kfit, npts = infer_rundown(dreg, hsh)
 @printf("run-down pumps: %d inferred speed points, a(t) = 1 - %.3e t  (a = %.4f at 01:23:40); hsh %.2f (ASSUMPTION)\n",
         npts, kfit, 1 - 36kfit, hsh)
-speedfrac(t) = max(0.0, 1 - kfit * t)
+afig, afigpts = isempty(PSPEED) ? (nothing, nothing) : fig15_speed(PSPEED)
+speedfrac(t) = afig === nothing ? max(0.0, 1 - kfit * t) : afig(t)
+if !isempty(PSPEED)
+    @printf("LOOP_PSPEED=%s: run-down pumps prescribed from [ACC] Fig. 15 (knots %s), a = %.4f at 01:23:40 (replaces the fit above)\n",
+            PSPEED, join([@sprintf("%g:%g", t, a) for (t, a) in afigpts], " "), afig(36.0))
+end
 pp = PumpParams(hsh=hsh)
 leg = leg_unit4(pp; Vsteam=Vst)
 @printf("leg: I %.1f 1/m, loss at nominal %.2f kgf/cm2 (pipe %.2f + closed), drum %.0f m3 + steam piping %.0f m3\n",
