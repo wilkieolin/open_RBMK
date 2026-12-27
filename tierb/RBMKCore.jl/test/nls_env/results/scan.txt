@@ -1,0 +1,38 @@
+
+== t5.58_ch583 (dt 1e-02 s): hand-written FAILED, 20 accepted iterates, |r| 2.06e-02 7.10e-03 7.04e-03 7.00e-03 6.96e-03 6.95e-03 6.93e-03 6.91e-03 6.91e-03 6.90e-03 6.90e-03 6.89e-03 6.89e-03 6.88e-03 6.88e-03 6.88e-03 6.87e-03 6.87e-03 6.87e-03 6.87e-03 6.86e-03
+  largest residual rows at the final iterate: cell 30 energy 6.86e-03; cell 30 mass 6.85e-03; cell 29 energy 6.18e-03; cell 29 mass 6.17e-03
+  face fluxes (Gin, then top of each cell) min 622.7 max 1243.5; cells with drift floor active: Int64[]; reversed faces: Int64[]
+  (no line-search failure: no last direction recorded)
+  two best iterates: |r| 6.863e-03 and 6.865e-03, |x1-x2| scaled max 1.09e-02
+  [two best iterates (x1 at 0, x2 at 1)] 2001 points, lam -0.250..1.250: inadmissible at 0 points; |r|_inf: at lam=-0.250 6.864e-03, at lam=1.250 6.867e-03, min 6.863e-03 at lam=0.2555
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 energy; its largest 2nd difference 5.20e-12 (median 5.08e-12) at lam -0.2477, switches there: no listed switch
+
+== t6.95_ch1125 (dt 1e-02 s): hand-written FAILED, 6 accepted iterates, |r| 3.09e-01 9.27e-02 8.31e-02 4.91e-02 3.24e-02 3.14e-02 3.14e-02
+  largest residual rows at the final iterate: cell 26 energy 3.14e-02; cell 26 mass 3.14e-02; cell 28 mass -1.91e-02; cell 28 energy -1.90e-02
+  face fluxes (Gin, then top of each cell) min -512.1 max 909.2; cells with drift floor active: Int64[]; reversed faces: [27, 28, 29, 30]
+  [last Newton direction] 2001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 3.139e-02, at lam=1.000 2.483e+01, min 1.850e-02 at lam=0.0045
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 26 mass; its largest 2nd difference 1.12e-01 (median 2.03e-09) at lam 0.0035, switches there: drift floor cell 26
+  two best iterates: |r| 3.139e-02 and 3.140e-02, |x1-x2| scaled max 1.64e-02
+  [two best iterates (x1 at 0, x2 at 1)] 2001 points, lam -0.250..1.250: inadmissible at 0 points; |r|_inf: at lam=-0.250 3.139e-02, at lam=1.250 3.141e-02, min 3.139e-02 at lam=0.1633
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 26 energy; its largest 2nd difference 2.14e-11 (median 2.07e-11) at lam -0.2492, switches there: no listed switch
+
+== fig7_t0.02_ch1321 (dt 1e-02 s): hand-written FAILED, 20 accepted iterates, |r| 6.50e-03 5.73e-03 5.57e-03 5.48e-03 5.44e-03 5.40e-03 5.39e-03 5.38e-03 5.37e-03 5.36e-03 5.35e-03 5.35e-03 5.35e-03 5.34e-03 5.34e-03 5.34e-03 5.34e-03 5.34e-03 5.33e-03 5.33e-03 5.33e-03
+  largest residual rows at the final iterate: cell 30 energy 5.33e-03; cell 30 mass 5.33e-03; cell 29 energy 3.93e-03; cell 29 mass 3.92e-03
+  face fluxes (Gin, then top of each cell) min 575.9 max 1027.6; cells with drift floor active: Int64[]; reversed faces: Int64[]
+  (no line-search failure: no last direction recorded)
+  two best iterates: |r| 5.333e-03 and 5.334e-03, |x1-x2| scaled max 7.51e-03
+  [two best iterates (x1 at 0, x2 at 1)] 2001 points, lam -0.250..1.250: inadmissible at 0 points; |r|_inf: at lam=-0.250 5.333e-03, at lam=1.250 5.335e-03, min 5.333e-03 at lam=0.1648
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 energy; its largest 2nd difference 1.79e-12 (median 1.76e-12) at lam -0.2492, switches there: no listed switch
+
+== fig7pl_t0.02_ch1321 (dt 1e-02 s): hand-written FAILED, 20 accepted iterates, |r| 1.65e-02 1.43e-02 1.41e-02 1.41e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.40e-02 1.39e-02 1.39e-02 1.39e-02
+  largest residual rows at the final iterate: cell 30 energy 1.39e-02; cell 30 mass 1.39e-02; cell 29 energy 1.26e-02; cell 29 mass 1.25e-02
+  face fluxes (Gin, then top of each cell) min 827.9 max 1080.7; cells with drift floor active: Int64[]; reversed faces: Int64[]
+  (no line-search failure: no last direction recorded)
+  two best iterates: |r| 1.395e-02 and 1.395e-02, |x1-x2| scaled max 1.41e-02
+  [two best iterates (x1 at 0, x2 at 1)] 2001 points, lam -0.250..1.250: inadmissible at 0 points; |r|_inf: at lam=-0.250 1.395e-02, at lam=1.250 1.395e-02, min 1.395e-02 at lam=0.4303
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 energy; its largest 2nd difference 6.98e-12 (median 6.78e-12) at lam -0.2477, switches there: no listed switch
