@@ -126,6 +126,10 @@ With Unit 4's own rod types (card #44: `U4_RODTYPE=fig11`, `U4_PCHAN=…/a8_fit_
     the top (every `U4_FLOW=fig7` deck at 0.02 s) and that is not to be fixed. Quote results from loop runs.
   - loop: `DRUM_TAU` (s; two-region drum), `B4_VST` (m³), `B4_QG` (MW), `B4_HSH`, `B4_FREEZE`,
     `LOOP_WREC=1` (recorded pre-AZ-5 flow), `LOOP_PSD_GAUGE=1`; pre-runs are cached by content.
+  - `B4_KIN=cpu`: kinetics on the CPU (outputs tagged `_kcpu`; equal to the GPU's at printed precision over 30
+    steps), for machines without a GPU. About 8 s a step on spark2 and 21 s on strongarm against 1 s on the GPU,
+    and it does not thread: a strongarm loop run is about 8 h at `-t 48` with `OPENBLAS_NUM_THREADS=1`. Decks,
+    t = 0 dumps and DONJON stay on spark2; copy the pre-run and eigenpair caches across together.
   - `B4_CHF=1` (post-CHF), `B4_CHFMUL`, `B4_ZRSEC=1`, `B4_CLAMP=1` (T-FUEL held at 2000 K: an
     upper estimate after it).
   - outputs per run: `b4_trace_*`, `b4_fuel_*` (failure criteria, dry nodes), `b4_shape_*`
