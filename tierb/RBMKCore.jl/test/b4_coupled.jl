@@ -18,6 +18,11 @@ using RBMKCore.Column.Lines: col_step_newton_flux, NewtonCache
 # TH state at t = 0 is the loop's own after its 01:23:04 -> 01:23:40 run-down at the FMAP power, so the
 # t = 0 eigenpair is recomputed on it.  B4_HSH (1.2), B4_VST (296 m3), B4_QG (34 MW): as b3b_loop_core.jl)
 const THSOLVER = get(ENV, "B4_TH", "thmtrs"); const SCHEME = Symbol(get(ENV, "B4_SCHEME", "thm"))
+# B4_KIN=cpu: the kinetics step on the CPU (DualKinetics.dual_kin_step!, the reference the GPU path
+# is verified against) and, if not cached, the t = 0 eigenpair (Mixed.solve_k_dual +
+# dual_wielandt_polish), for a machine without a GPU; outputs and checkpoints carry "_kcpu".
+# Unset: the GPU path, unchanged.
+const KCPU = get(ENV, "B4_KIN", "gpu") == "cpu"; const KTAG = KCPU ? "_kcpu" : ""
 using Printf, HDF5, Serialization
 
 const ROOT = joinpath(@__DIR__, "..", "..", "..")
@@ -198,8 +203,20 @@ fuelcell = findall(i -> sum(base.fiss[p0.cell[i], :, :]) > 0, eachindex(p0.cell)
 @assert length(fuelcell) == nch * nb
 key = string(hash((p0.K, p0.R, p0.S, p0.F)); base=16)
 cache = joinpath(ROOT, "tierb", "xs", "cache", "dual_k_" * key * "_w.h5")
-G0 = gdual(p0)
-if isfile(cache)
+KCPU && (cachec = replace(cache, "_w.h5" => "_wcpu.h5"))   # a CPU eigenpair: its own file
+G0 = KCPU ? nothing : gdual(p0)
+if KCPU && !isfile(cache) && isfile(cachec)
+    k0, phi = h5open(h -> (read(h["k"]), [read(h["phi$g"]) for g in 1:2]), cachec)
+    println("t=0 eigenpair from cache ", basename(cachec), " (CPU)")
+elseif KCPU && !isfile(cache)
+    t = @elapsed begin
+        k0, phi = solve_k_dual(p0; tol=1e-6)
+        k0, phi, rw = dual_wielandt_polish(p0, k0, phi)
+    end
+    @printf("t=0 eigenpair (CPU): k %.9f residual %.2e (%.0f s)\n", k0, rw, t)
+    mkpath(dirname(cachec))
+    h5open(cachec, "w") do h; h["k"] = k0; h["phi1"] = phi[1]; h["phi2"] = phi[2]; end
+elseif isfile(cache)
     k0, phi = h5open(h -> (read(h["k"]), [read(h["phi$g"]) for g in 1:2]), cache)
     println("t=0 eigenpair from cache ", basename(cache))
 else
@@ -214,7 +231,7 @@ else
 end
 x0 = dual_kin_xs(p0, Fd0, Pd0, chid0, ov0, k0)
 s = dual_kin_init(x0, phi, LAMBDA, k0)
-sg = gkin_init(s)
+KCPU ? (kcache = DualStepCache()) : (sg = gkin_init(s))
 Pall0 = dual_kin_power(x0, s)
 # FLPOW: BUND-PW (kW) = E-POW * (H phi V)_bundle / sum_all (H phi V)
 cellpow(p, phi) = sum(p.hfac[:, g] .* phi[g] .* p.vol for g in 1:2)
@@ -264,9 +281,9 @@ end
 
 # --- the transient
 movers = vcat(get(d.groups, 1, Int[]), get(d.groups, 2, Int[]))
-out = open(joinpath(dumpdir, @sprintf("b4_trace_dt%g%s.txt", dt, THSOLVER == "col" ? "_col" * string(SCHEME) :
+out = open(joinpath(dumpdir, @sprintf("b4_trace_dt%g%s%s.txt", dt, THSOLVER == "col" ? "_col" * string(SCHEME) :
                                                             THSOLVER == "newton" ? "_newton" * CHFTAG :
-                                                            THSOLVER == "loop" ? @sprintf("_loop_h%g_v%g_q%g", hsh, Vst, QgMW) * (haskey(ENV, "DRUM_TAU") ? "_tau" * ENV["DRUM_TAU"] : "") * XTAG * CHFTAG * (FREEZE === :none ? "" : "_frz" * string(FREEZE)) : "")), "w")
+                                                            THSOLVER == "loop" ? @sprintf("_loop_h%g_v%g_q%g", hsh, Vst, QgMW) * (haskey(ENV, "DRUM_TAU") ? "_tau" * ENV["DRUM_TAU"] : "") * XTAG * CHFTAG * (FREEZE === :none ? "" : "_frz" * string(FREEZE)) : "", KTAG)), "w")
 println(out, "# t_s P/P0 E_GJ TFmax_K DCAmin ncyc kin_it")
 # fuel / cladding against the failure criteria, every step (test/fuel_diag.jl)
 include("fuel_diag.jl")
@@ -301,7 +318,7 @@ sacc = ShapeAcc(pw0, nch, nb, fd0.mtot / length(pw0))
 sout = open(replace(out.name[7:end-1], "b4_trace_" => "b4_shape_"), "w")
 println(sout, shape_header()); println(sout, shape_line!(sacc, 0.0, 0.0, pw0))
 pwout = open(replace(replace(out.name[7:end-1], "b4_trace_" => "b4_pw_"), ".txt" => ".bin"), "w")
-THSOLVER == "loop" && (lout = open(joinpath(dumpdir, @sprintf("b4_loop_dt%g_h%g_v%g_q%g", dt, hsh, Vst, QgMW) * (haskey(ENV, "DRUM_TAU") ? "_tau" * ENV["DRUM_TAU"] : "") * XTAG * CHFTAG * (FREEZE === :none ? "" : "_frz" * string(FREEZE)) * ".txt"), "w"))
+THSOLVER == "loop" && (lout = open(joinpath(dumpdir, @sprintf("b4_loop_dt%g_h%g_v%g_q%g", dt, hsh, Vst, QgMW) * (haskey(ENV, "DRUM_TAU") ? "_tau" * ENV["DRUM_TAU"] : "") * XTAG * CHFTAG * (FREEZE === :none ? "" : "_frz" * string(FREEZE)) * KTAG * ".txt"), "w"))
 energy = 0.0; Pprev = P0MW
 # B4_TH=loop checkpoints (the transient is hours): every B4_CKPT steps the kinetics state, the loop
 # halves, the FMAP fields and the trace lines; B4_RESUME=1 restarts from the latest.  Keyed on the
@@ -311,7 +328,7 @@ if THSOLVER == "loop"
     CKPT = parse(Int, get(ENV, "B4_CKPT", "50"))
     ckkey = bytes2hex(sha1(prekey * string(dt) * string(FREEZE) * read(@__FILE__, String) *
                            read(joinpath(@__DIR__, "..", "src", "GPUDual.jl"), String) *
-                           read(joinpath(@__DIR__, "..", "src", "DualKinetics.jl"), String)))[1:12]
+                           read(joinpath(@__DIR__, "..", "src", "DualKinetics.jl"), String) * KTAG))[1:12]
     ckfile = joinpath(dumpdir, "b4_loop_ckpt_" * ckkey * ".jls")
     haskey(ENV, "B4_CKPT_FILE") && (ckfile = ENV["B4_CKPT_FILE"];
                                     println("EXPLICIT OVERRIDE: checkpoint ", ckfile, " (key would be ", ckkey, ")"))
@@ -319,7 +336,8 @@ if THSOLVER == "loop"
         ck = deserialize(ckfile)
         global n0 = ck.n; global energy = ck.energy; global Pprev = ck.Pprev; global halves = ck.halves
         tf .= ck.tf; dca .= ck.dca; global trl = ck.trl; global lol = ck.lol
-        global sg = GKinState(map(CuArray, ck.phi), map(CuArray, ck.C), map(CuArray, ck.Pd), ck.t)
+        KCPU && (s.phi = ck.phi; s.C = ck.C; s.Pd_old = ck.Pd; s.t = ck.t)
+        KCPU || global sg = GKinState(map(CuArray, ck.phi), map(CuArray, ck.C), map(CuArray, ck.Pd), ck.t)
         foreach(l -> println(out, l), trl); foreach(l -> println(lout, l), lol)
         hasproperty(ck, :eadia) ? (sacc.e .= ck.eadia) : println("checkpoint has no adiabatic energies: b4_shape's Eadia restarts at 0")
         println("resumed from ", basename(ckfile), " at step ", n0)
@@ -333,7 +351,10 @@ for n in n0+1:nsteps
         p, Fd, Pd, chid, ov = problem_at(b, shift)
         x = dual_kin_xs(p, Fd, Pd, chid, ov, k0)
     end
-    tk = @elapsed begin
+    tk = KCPU ? @elapsed(begin
+        nit = dual_kin_step!(s, x, LAMBDA, dt; cache=kcache)
+        pc = cellpow(x.p, s.phi)
+    end) : @elapsed begin
         xg = gkin_xs(x; topo=G0)
         nit = gkin_step!(sg, xg, LAMBDA, dt)
         gkin_free!(xg)
@@ -432,6 +453,8 @@ for n in n0+1:nsteps
     println(sout, shape_line!(sacc, tt, dt, pwk)); flush(sout)
     (tt >= 3.5 - 1e-9 && n % 10 == 0) && (write(pwout, tt); write(pwout, pwk); flush(pwout))
     if THSOLVER == "loop" && n % CKPT == 0
+        KCPU ? serialize(ckfile * ".tmp", (; n, energy, Pprev, halves, tf, dca, trl, lol, phi=s.phi,
+                                           C=s.C, Pd=s.Pd_old, t=s.t, eadia=sacc.e)) :
         serialize(ckfile * ".tmp", (; n, energy, Pprev, halves, tf, dca, trl, lol, phi=map(Array, sg.phi),
                                     C=map(Array, sg.C), Pd=map(Array, sg.Pd_old), t=sg.t, eadia=sacc.e))
         mv(ckfile * ".tmp", ckfile; force=true)
