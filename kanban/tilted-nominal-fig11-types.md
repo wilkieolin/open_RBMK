@@ -242,3 +242,121 @@ old rod types; the only Fig. 11 deck is untilted. The nominal for B5, B6 and Tie
     - modified: this card;
     - scratch: `~/rbmk_logs/card48b/` (`scratch/`, `t0_prop.log`, `report.py`). (by @assistant)
 - 2026-12-27 (review): Peaks and end lines of (a) and (b) spot-checked against the traces. A point the entry above does not resolve: the tilt acts with opposite sign on the two rod-type sets. Old types: untilted 79.96 P0 (base loop case) → 94.41 with tilt 2.8/0.4, the axial file unchanged (`axf527ca`). Fig. 11 types: untilted 93.11 → 50.56 with tilt 1.7/0.8, where the axial burnup file was also refitted (`ax980df8` → `ax54124b`). So the halving may come from the axial refit and not from the tilt. Next: the static AZ-5 ramp worth of the four decks (minutes each), and one loop run of the Fig. 11 types at 1.7/0.8 with the untilted axial file `ax980df8`. The nominal is not adopted until this is separated. (by @assistant)
+- 2026-12-27: **The discriminating run (tilt `pl1p7_0p8` on the Fig. 11 types, prop flow, with the UNTILTED axial file `ax980df8`) reached 7.00 s in loop mode: 83.35 P0 at 5.80 s and 32.83 GJ. The halving belongs to the axial refit, not to the tilt map.** On the Fig. 11 types the tilt map alone takes the peak from 93.11 to 83.35 P0 (−10 %) and E(7 s) from 35.57 to 32.83 GJ (−8 %). Refitting the axial file under the tilt (`ax980df8` → `ax54124b`) then takes it from 83.35 to 50.56 P0 (−39 %) and from 32.83 to 21.87 GJ (−33 %). Nothing committed.
+  - **(1) The two axial files** (`sources/derived/insag7_fig_II9_t0_axburn_fit_f11.txt`, `…_f11pl1p7_0p8.txt`, 28 bundles, bottom first).
+    - They differ by at most 0.0029 in g (bundle 27), or 0.56 % relative (bundle 28, the top).
+    - The refit raises g (burnup) by about +0.1 % over bundles 3–17 and lowers it over bundles 19–28, by −0.1 % rising to −0.56 % at the top. Half means: lower +0.10 %, upper −0.16 %.
+    - In log-Legendre coefficients the change is at most 0.0027: start `[-0.0395 -0.582 0.0448 -0.222 0.0348 -0.1138]`, end `[-0.0422 -0.5849 0.0446 -0.223 0.0351 -0.1164]` (`~/rbmk_logs/card48/fit.log`).
+    - Fit logs:
+      - f11: rms 0.0192, k 1.027323, 65 solves, from the file header and #44. Its iterate log is not on disk.
+      - f11pl1p7_0p8: under the tilt, the f11 file starts at rms 0.0288 and the refit ends at 0.0193, k 1.027393, 70 solves (`~/rbmk_logs/card48/fit.log`, `fit/log.txt`).
+      - The core is that sensitive: in iteration 0, the Jacobian step of 0.005 in c1 alone moves the rms from 0.029 to 0.065.
+    - **Static device model at 0 cm** (POWER-BUND from the ramp solves below, rms against the Fig. II-9 t = 0 target as `a8_axinvert.py` computes it):
+
+      | static, 0 cm | rms vs Fig. II-9 | max dev | upper/lower half | mean of bottom / top 4 bundles |
+      |---|---|---|---|---|
+      | Fig. 11 untilted, f11 axial | 0.0192 | 0.052 | 1.385 | 0.631 / 0.914 |
+      | Fig. 11 tilt 1.7/0.8, refitted axial (`ax54124b`) | 0.0193 | 0.052 | 1.384 | 0.631 / 0.914 |
+      | **Fig. 11 tilt 1.7/0.8, f11 axial (`ax980df8`)** | **0.0286** | 0.065 | **1.331** | 0.650 / 0.889 |
+      | old types untilted, cB axial (`axf527ca`) | 0.0194 | 0.053 | 1.385 | 0.631 / 0.914 |
+      | old types tilt 2.8/0.4, cB axial (`axf527ca`, #27, not refitted) | 0.0546 | 0.090 | 1.259 | 0.684 / 0.859 |
+
+      Without the refit, the tilt map pushes the static axial power towards the bottom. The refit restores the untilted shape to within 0.001. #27's tilted deck kept the untilted axial file, and its static shape is shifted down more than in the new deck.
+    - **Coupled t = 0 dumps** (`fmap0.asc`, core sum of BUND-PW; `~/rbmk_logs/card48c/axcmp.py`; ДКЭв from `a8_dkev_compare.py`):
+
+      | coupled t = 0 | rms vs Fig. II-9 | upper/lower | axial peak | ДКЭв 12-string rms (string levels r) |
+      |---|---|---|---|---|
+      | (b) untilted, prop | 0.0202 | 1.389 | 1.436 at D 162 | 0.058 (0.001) |
+      | **(c) tilt, f11 axial, prop (new)** | **0.0263** | **1.339** | 1.408 at D 162 | **0.066** (0.143) |
+      | (a) tilt, refitted axial, prop | 0.0204 | 1.392 | 1.437 at D 162 | 0.057 (0.135) |
+      | tilt, f11 axial, fig7 (tilt-fit iterate dump) | 0.0227 | 1.354 | 1.416 | 0.063 (0.142) |
+      | nominal: tilt, refitted axial, fig7 | 0.0219 | 1.407 | 1.445 | 0.056 (0.134) |
+
+      Against (b), (c)'s normalised shape is higher by +0.007 to +0.024 in bundles 1–14 (the lower half) and lower by up to −0.030 in the upper hump (bundles 22–26). (a) is within 0.002 of (b) everywhere.
+    - Radial checks on (c) match (a): Fig. II-7 as printed r 0.913, rms 15.4 %, Kr 1.672 (`a8_tiltfit.py --eval`; (a) 0.913, 15.4 %, 1.669). Fig. 8 ДКЭр identity orientation r 0.827, inner r 0.467 ((a) 0.827, 0.463).
+  - **(2) Static AZ-5 ramp** (`tools/a8_ramp.py 0 10 25 40 80 120 160 200 240 280`, `A8_USP=0`, `U4_CPSB=1 U4_VOIDB=1`, as #47 run 1, plus `U4_PBUND=1` to keep the shapes; `~/rbmk_logs/card48c/ramps.sh`, `ramp_R*.log`, 03:53–04:14, DONJON one at a time):
+
+    | ρ (pcm) at advance (cm) | 10 | 25 | 40 | 80 | 120 | **160 (peak)** | 200 | 280 | zero crossing |
+    |---|---|---|---|---|---|---|---|---|---|
+    | Fig. 11 untilted, f11 axial | −84.0 | −81.2 | −15.1 | +307.4 | +510.8 | **+521.1** | +473.4 | +281.4 | ~42 cm |
+    | Fig. 11 tilt 1.7/0.8, refitted axial | −83.2 | −80.8 | −16.9 | +296.9 | +493.8 | **+501.6** | +452.0 | +251.4 | ~42 cm |
+    | **Fig. 11 tilt 1.7/0.8, f11 axial** | −75.6 | −65.2 | +2.6 | +317.7 | +514.1 | **+521.6** | +472.0 | +270.7 | ~39 cm |
+    | old types untilted, cB axial | −86.1 | −83.9 | −17.9 | +302.4 | +503.0 | **+511.0** | +460.6 | +258.1 | ~42 cm |
+    | old types tilt 2.8/0.4, cB axial (#27) | −63.5 | −38.2 | +36.7 | +346.8 | +533.5 | **+536.4** | +482.2 | +261.9 | ~33 cm |
+
+    - The first row reproduces #47's nominal (+521.1 pcm at 160 cm; k(0) 1.027323, the f11 fit's k).
+    - The tilt map without a refit keeps the Fig. 11 peak (+521.6) but makes the first 40 cm less negative: +18 pcm at 40 cm, crossing about 3 cm earlier.
+    - The refit takes 20 pcm off the peak (+501.6) and puts the early part back on the untilted curve.
+    - On the old types the un-refitted tilt adds +25 pcm at the peak and +55 pcm at 40 cm.
+    - Zero crossings are linear interpolations between the 25 and 40 cm points, or the 40 and 80 cm points.
+  - **(3) The discriminating deck** `rbmk_unit4_a7_acco668_pc2cd5c7_dev_ax980df8_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_rt9f0a8f`.
+    - Proof first (`~/rbmk_logs/card48c/regen.sh`, `regen.log`). A fresh copy of the generator from `main` sits in `~/rbmk_logs/card48c/scratch/`, with `sources`, `5.1` and `tools` symlinked, and U4_PCHAN given through the scratch `sources` link so the relative path in the comment matches. It regenerates two decks `cmp`-identical, `.don` and `.don.access`:
+      - (a) `…pc2cd5c7_dev_ax54124b_…_bpl1p7_0p8_rt9f0a8f` (md5 fbdb1b8bb116…);
+      - (b) `…pc9f6a01_dev_ax980df8_…_rt9f0a8f` (md5 6f791e357114…).
+    - Then only `U4_AXBURN` changed, to `file:<abs>/sources/derived/insag7_fig_II9_t0_axburn_fit_f11.txt`. The real-tree deck (03:55) is `cmp`-identical to the scratch one.
+    - Against (a), it differs only in the per-bundle burnup block, its comment, and the ECHO stem. The `.access` is identical.
+    - **POWER-CHAN.** `U4_FLOW=prop` needs a `U4_PCHAN` (channel powers whose ratios set the channel flows); without one the generator falls back to `rbmk_unit4_core_out.don.result`.
+      - I used the tilt state's registered file `a8_fit_pchan_f11pl1p7_0p8.txt` (pc2cd5c7), so the deck differs from (a) only in the axial file.
+      - The strictly consistent file would be the POWER-CHAN of the static tilt state with the f11 axial file. That static state is the ramp's 0 cm solve (`~/rbmk_logs/card48c/shape_R3_f11_tilt_ax980/shape_+000.00_nousp.result`). Its normalised channel powers differ from `a8_fit_pchan_f11pl1p7_0p8.txt` by rms 0.60 % (range −1.4 % to +0.9 %), against 30 % for the untilted file (`pchan_cmp.txt`).
+      - The ramp's 0 cm solve of the tilt-plus-refit state reproduces the registered file exactly. So the choice is well-defined to 0.6 % in flow ratio, and no new derived file was made.
+    - Dump: `tools/tierb_kinref.py <stem> --dual --t0only`, 04:15–04:19 (it postdates the deck; `~/rbmk_logs/card48c/t0.log`).
+  - **(4) Loop run, #27's settings** (`B4_TH=loop DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1`, 700 × 0.01 s, `-t 5`).
+    - julia PID 3418688, `setsid nohup` via `~/rbmk_logs/card48c/t0_and_loop.sh`, log `~/rbmk_logs/card48c_tilt_ax980_loop.log`, 04:19–12:40. MemAvailable was 115 GB at launch.
+    - The pre-run was recomputed (05:13, `b4_loop_prerun_ac64f0eb0418.jls`), as expected after the diagnostic-only `Column.jl` change.
+    - It reached t = 7.00 s, exited with code 0, with 0 loose steps on all 700 and no resume. TFmax is 1644 K, so `B4_CLAMP` never acted.
+    - Numbers from `~/rbmk_logs/card48b/report.py`.
+
+    | | #27 tilted 2.8/0.4, old types, cB axial, prop | (b) untilted, Fig. 11, f11 axial, prop | **(c) tilt 1.7/0.8, Fig. 11, f11 axial, prop** | (a) tilt 1.7/0.8, Fig. 11, refitted axial, prop | nominal: (a) with fig7 | DREG |
+    |---|---|---|---|---|---|---|
+    | static ramp peak (160 cm) | +536.4 pcm | +521.1 | **+521.6** | +501.6 | (static: as (a)) | |
+    | peak P/P0 (t) | 94.41 (5.51 s) | 93.11 (5.78 s) | **83.35 (5.80 s)** | 50.56 (6.17 s) | 50.61 (6.27 s) | |
+    | E(7 s) | 37.53 GJ | 35.57 GJ | **32.83 GJ** | 21.87 GJ | 20.49 GJ | |
+    | P/P0 at 5 / 6 / 7 s | | 48.66 / 87.54 / 35.10 | **44.52 / 79.75 / 33.52** | 24.76 / 49.64 / 31.91 | 21.00 / 47.89 / 33.59 | |
+    | Kv at peak (Kr, Kz) | 4.40 (1.67, 2.59) | 3.96 (1.51, 2.61) | **4.10** (1.54, 2.63) | 4.29 (1.56, 2.71) | 4.32 (1.59, 2.72) | |
+    | Kv at first 30× (t) | 5.14 (4.37 s) | 4.11 (4.64 s) | **4.45** (4.69 s) | 4.49 (5.21 s) | 4.52 (5.37 s) | Ref. [28]: 5.5 |
+    | hottest rod H at 7 s (f_out); Hup | (no file) | 120.07 (1.0297); 120.58 | **117.46** (1.0297); 117.97 | 92.04 (1.0309); 92.57 | 88.91 (1.0303); 89.42 | |
+    | hottest rod H at peak / 6 s | | 86.18 / 97.50 | **85.88 / 95.47** | 71.97 / 65.93 | 70.05 / 60.25 | |
+    | m(H_rod > 120 / 160 / 193 cal/g) at 7 s | | 0.0032 t / 0 / 0 | **0 / 0 / 0** | 0 / 0 / 0 | 0 / 0 / 0 | |
+    | bundle-average Hmax at 7 s | 129.4 | 117.1 | **114.6** | 89.8 | 86.8 | |
+    | max Eadia at 7 s (channel, bundle) | 179.2 (654, 4) | 149.2 (1017, 4) | **144.3** (1192, 4) | 99.6 (1192, 4) | 93.9 (1152, 4) | |
+    | m(Eadia > 60 / 100 / 160 / 240) | 63.1 / 27.9 / 1.67 / 0 t | 60.91 / 24.29 / 0 / 0 t | **55.86 / 19.17 / 0 / 0 t** | 27.77 / 0 / 0 / 0 t | 23.48 / 0 / 0 / 0 t | |
+    | peak clad, clad > 700 °C, dry nodes | 423.7 °C, 0, 0 | 410.6 °C, 0, 0 | **408.9 °C, 0, 0** | 382.6 °C, 0, 0 | 379.7 °C, 0, 0 | |
+    | TFmax (`B4_CLAMP` acted?) | | 1666 K (no) | **1644 K (no)** | 1409 K (no) | 1377 K (no) | |
+    | DCAmin at t = 0.01 s | 0.630 | 0.659 | **0.640** | 0.641 | 0.438 | |
+    | drum p L / R at 0.01 s | 66.17 / 69.35 | 67.14 / 68.37 | **66.43 / 69.09** | 66.44 / 69.08 | 66.42 / 69.11 | 66.11 / 70.05 |
+    | drum p L / R at +5 s | 67.15 / 71.26 | 68.35 / 69.54 | **67.37 / 70.46** | 67.20 / 70.19 | 67.09 / 70.10 | 67.50 / 77.22 |
+    | drum p L / R at +6 s | 69.16 / 74.56 | 70.54 / 71.62 | **69.04 / 72.69** | 68.13 / 71.48 | 67.90 / 71.21 | 72.80 / 78.66 |
+    | drum p L / R at +7 s | 71.45 / 77.95 | 73.56 / 74.51 | **71.47 / 75.73** | 69.73 / 73.54 | 69.44 / 73.20 | 74.00 / 80.10 |
+    | R − L at AZ-5 / +7 s | 3.18 / 6.50 | 1.23 / 0.95 | **2.66 / 4.27** | 2.65 / 3.81 | 2.69 / 3.77 | 3.94 / 6.10 |
+    | pump W L / R at +5 / +6 / +7 s (kg/s) | 5672/5577, 5420/5378, 5418/5413 | 5674/5717, 5385/5442, 5368/5425 | **5720/5702, 5453/5459, 5418/5446** | 5785/5777, 5626/5618, 5541/5549 | 5823/5807, 5691/5661, 5619/5591 | |
+
+    (Pressures in kgf/cm², `pd` from `b4_loop_*`. Other columns are copied from the entries above. Outputs of (c), all 12:40, are in its `_tbd0/`: `b4_{trace,shape,fuel,fuelhot}_dt0.01_loop_h1.2_v296_q34_tau3_cl.txt`, `b4_loop_dt0.01_h1.2_v296_q34_tau3_cl.txt`, `b4_pw_…bin`, the pre-run and checkpoint `.jls`.)
+  - **Attribution.**
+    - **Tilt map alone ((b) → (c): only `U4_BURNMAP` and the prop POWER-CHAN that follows it differ).**
+      - Peak −10 % (93.11 → 83.35 P0), E(7 s) −8 %, peak time unchanged (5.78 → 5.80 s).
+      - Hottest rod at 7 s 120.1 → 117.5 cal/g; max Eadia 149 → 144.
+      - The drum split appears: R − L 1.23 / 0.95 → 2.66 / 4.27 (AZ-5 / +7 s; DREG 3.94 / 6.10).
+      - Static ramp peak unchanged (+521.1 / +521.6 pcm).
+    - **Axial refit alone ((c) → (a): only `U4_AXBURN` differs).**
+      - Peak −39 % (83.35 → 50.56 P0), E(7 s) −33 % (32.83 → 21.87 GJ), peak 0.37 s later.
+      - Hottest rod 117.5 → 92.0 cal/g; max Eadia 144 → 100; m(Eadia > 100) 19.2 → 0 t.
+      - Drums within 0.5 kgf/cm² of (c) at +7 s (R − L 3.81 against 4.27).
+      - Static ramp peak −20 pcm (+521.6 → +501.6), and −19.5 pcm at 40 cm.
+    - So the halving belongs to the axial refit. The refit changes g by at most 0.56 %, and that is enough to move the coupled t = 0 axial shape by up to 3 % and the excursion by a third or more. The drum split belongs to the tilt map.
+    - The comparison with #27 (old types, 79.96 → 94.41 P0 with the tilt) is a tilt step with the axial file kept, like (b) → (c), not like (b) → (a). On the old types it raised the excursion. On the Fig. 11 types, at 1.7/0.8, it lowers it by 10 %. Those two tilt steps still differ in rod types and tilt size (2.8/0.4 against 1.7/0.8), so this run does not separate those two.
+  - **What differs in the refit procedure, and how well each file is supported.**
+    - The procedure is the same (27) method for both files: `tools/a8_axinvert.py`, N = 6 log-Legendre Levenberg–Marquardt on the static device model (`U4_DEV=1 U4_RODS=wat`, no THM), `U4_RODTYPE=fig11 U4_CPSB=1 U4_VOIDB=1`, target Fig. II-9 at t = 0.
+    - The only differences are the static model's burnup map (`U4_BURNMAP=pl1p7_0p8` against flat) and the starting point (f11 against `fit_cB`).
+    - The tilt map lowers the static axial match from rms 0.0192 to 0.0286. The refit brings it back to 0.0193.
+    - Under the tilt map, the refitted file is the better supported of the two:
+      - on the data it is fitted to: static rms 0.0193 against 0.0286; coupled t = 0 rms 0.0204 against 0.0263;
+      - on the independent ДКЭв detector shapes, which are not fitted: 12-string rms 0.057 against 0.066; the untilted deck gives 0.058.
+    - Taken as printed, the (27) method calls for the refit whenever the static model's inputs change. #27's old-type tilted deck was not refitted: its static rms is 0.0546, and the shape is shifted down (upper/lower 1.26 against 1.38).
+    - Not chosen here: which deck is the nominal. That is the owner's call.
+  - **Files:**
+    - new deck (gitignored): `decks/Donjon/data/<(c) stem>.don{,.access}`, the `_tbd0` deck written by tierb_kinref, and `tierb/xs/<(c) stem>_tbd0/` with the outputs above;
+    - the static ramp decks `rbmk_unit4_core_dev…` written by `a8_ramp.py` (gitignored, in `decks/` and `5.1/…/Linux_aarch64`);
+    - modified: this card;
+    - scratch: `~/rbmk_logs/card48c/`: `scratch/`, `regen.{sh,log}`, `ramps.{sh,log}`, `ramp_R1…R5_*.log`, `shape_R*/`, `axcmp.py`, `axcmp_t0*.txt`, `static_axial.txt`, `pchan_cmp.{py,txt}`, `t0_and_loop.{sh,log}`, `t0.log`, and the log `~/rbmk_logs/card48c_tilt_ax980_loop.log`.
+    - No Tier B source, generator or `sources/` file was changed. (by @assistant)
+- 2026-12-27 (review): Peak and end line of (c) spot-checked against the trace. Reading: a refit that changes the axial burnup by at most 0.56 % (well inside what Fig. II-9 can fix: both fits sit at rms 0.019) moves the peak by 39 % and the energy by 33 %, through the top-of-core shape and 20 pcm of static ramp worth. The excursion is that sensitive to the axial burnup profile, so the profile's fit uncertainty is a first-rank B5 input (carried to #41), beside the rod depths, void worth and ЛАР displacer. The consistent state is (a)/the fig7 nominal: the axial file fitted under the same burnup map it is used with (static rms 0.0193 against 0.0286 for the unrefitted file; the independent ДКЭв rms 0.057 against 0.066). #27's deck was never refitted under its tilt (static rms 0.0546), so its 94.4 P0 is on an inconsistent axial state. Adoption of the fig7 nominal is put to the owner. (by @assistant)
