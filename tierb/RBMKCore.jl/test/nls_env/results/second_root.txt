@@ -1,0 +1,9 @@
+t6.95_ch1125  LevenbergMarquardt point (|r| 6.58e-07, reversed faces 4): Newton from it -> |r| NaN in 2 iterations, reversed faces 0; vs the NR root: max|dh| 9.14e+07 J/kg, |dG| 5.25e+07 kg/m2s
+   G (point): 873 872 872 872 871 875 873 878 879 883 886 891 896 903 910 918 928 938 947 954 952 932 866 510 -209 -382 -469 -495
+   G (after): 873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 910 909 900 876 821 692 52521026 8459639 3038565 1362308 632299
+t6.95_ch1125  TrustRegion, banded FD point (|r| 6.75e-07, reversed faces 3): Newton from it -> |r| 1.88e-10 in 62 iterations, reversed faces 5; vs the NR root: max|dh| 5.65e-07 J/kg, |dG| 3.62e-07 kg/m2s
+   G (point): 873 872 872 872 871 875 873 878 879 883 886 891 896 903 910 919 928 938 948 955 954 935 870 561 383 -227 -405 -466
+   G (after): 873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 909 906 895 866 797 581 -259 -412 -464 -507 -513
+t6.95_ch1125  TrustRegion point (|r| 6.92e-07, reversed faces 3): Newton from it -> |r| 4.10e-11 in 13 iterations, reversed faces 5; vs the NR root: max|dh| 3.72e-07 J/kg, |dG| 4.54e-07 kg/m2s
+   G (point): 873 872 872 872 871 875 873 878 879 883 886 891 896 903 910 919 929 939 949 956 956 938 875 584 357 -232 -407 -467
+   G (after): 873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 909 906 895 866 797 581 -259 -412 -464 -507 -513

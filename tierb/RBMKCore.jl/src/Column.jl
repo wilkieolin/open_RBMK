@@ -646,7 +646,13 @@ note_loose!(x) = (Threads.atomic_add!(LOOSE_N, 1); Threads.atomic_max!(LOOSE_MAX
 const PFLOOR = 1e-4      # ... and on the pressure-scaled rows (momentum, lines; 1 bar): 10 Pa, ~1e-4 of a
                          # channel's dp -- near the onset cell the wall/void closures' noise reaches ~5 Pa
 
-function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit, localonset, cache, qext=nothing, loose=0.0)
+# expose / stats (card #30 experiment, test/nls_env): purely diagnostic, `nothing` by default, and
+# then nothing below changes.  `expose` (a Ref): store the step's residual closure, its initial
+# iterate and scalings in it after the first residual evaluation and return `nothing` without
+# iterating.  `stats` (a Dict{Symbol,Any}): count residual evaluations and record iterations,
+# Jacobian builds, the accepted iterates and their |r|.
+function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit, localonset, cache, qext=nothing, loose=0.0,
+                          expose=nothing, stats=nothing)
     loop = bc[1] === :loop
     L, Av, ph, pd = loop ? bc[2:5] : (nothing, 0.0, 0.0, 0.0)
     Gbc = loop ? 0.0 : bc[2]; pout = s0.pout
@@ -677,6 +683,7 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
     sp = 1e5
     ces = Vector{Any}(undef, N)
     function resid!(r, x; keep=false)
+        stats === nothing || (stats[:nres] = get(stats, :nres, 0) + 1)
         Gin = x[1]; ptop = x[n]
         (PMIN <= x[ix(1, 2)] <= PMAX) || return false
         # every cell's enthalpy positive before any closure sees one: a cell's evaluation also
@@ -755,6 +762,9 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
     del(i) = i == 1 || (i - 2) % 3 == 2 ? 1e-6 * (abs(x[i]) + 10.0) : (i == n || (i - 2) % 3 == 1 ? 10.0 : 1e-6 * abs(x[i]))
     nr = norm(r, Inf); its = 0
     nres = 1; nbuild = 0
+    expose === nothing || (expose[] = (; resid!, x0=copy(x), r0=copy(r), n, N, kmin, ix, prow, strict, FLOOR, PFLOOR, tol,
+                                         ces, T11, smass, sen, sp); return nothing)
+    stats === nothing || (stats[:hist] = [(copy(x), nr)])
     F = (cache !== nothing && cache.F !== nothing && cache.n == n && cache.dt == dt) ? cache.F : nothing
     fresh = false
     for it in 1:maxit
@@ -817,11 +827,13 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
             # iterations), so |r| has a noise floor; a stall below FLOOR is convergence to it
             atfloor(r) && break
             global NEWTON_DEBUG = (; resid!, x=copy(x), dx=copy(dx), r=copy(r), J=copy(J), ces, kmin, N)
+            stats === nothing || (stats[:its] = it; stats[:nbuild] = nbuild; stats[:dx] = copy(dx); stats[:x] = copy(x))
             im = argmax(abs.(r)); jb = blk(im)
             throw(ColFailure("newton: line search failed at |r| = $nr (row $im: cell $(jb + kmin - 1) eq $(im in (1, n) ? "line" : ("mass", "energy", "momentum")[(im-2)%3+1]); k0 = $(ces[end].k0), eps = $(round.([c.eps for c in ces]; digits=3)))"))
         end
         nrold = nr
         copyto!(x, xp); resid!(r, x; keep=true); nr = norm(r, Inf); nres += 1
+        stats === nothing || (push!(stats[:hist], (copy(x), nr)); stats[:its] = it; stats[:nbuild] = nbuild)
         # chord Newton: keep the factorisation while it contracts well
         (!fresh && nr > 0.3nrold && nr >= tol) && (F = nothing)
         fresh = false
@@ -837,6 +849,7 @@ function col_step_newton1(g, o, s0::ColState, pow, burn, bc, tin, dt; tol, maxit
             cache.dGout_dph = xh[ix(N, 3)]; cache.dGout_dpd = xd[ix(N, 3)]
         end
     end
+    stats === nothing || (stats[:its] = its; stats[:nbuild] = nbuild; stats[:x] = copy(x); stats[:nr] = nr)
     atfloor(r) || throw(ColFailure("newton: $its iterations, |r| = $nr"))
     strict(r) || note_loose!(nr)
     # commit

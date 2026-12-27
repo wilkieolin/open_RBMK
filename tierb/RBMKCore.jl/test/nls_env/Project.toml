@@ -1,0 +1,8 @@
+[deps]
+ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
+FiniteDiff = "6a86dc24-6348-571c-b903-95158fe2bd41"
+LineSearch = "87fe0de2-c867-4266-b59a-2f0a94fc965b"
+NonlinearSolve = "8913a72c-1f9b-4ce2-8d82-65094dcecaec"
+RBMKCore = "7c3f6a52-9d1e-4e2b-8b61-4f0f2b8c1a93"
+SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
+SparseMatrixColorings = "0a514795-09f3-496d-8182-132a7b665d35"
