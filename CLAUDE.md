@@ -121,7 +121,7 @@ With Unit 4's own rod types (card #44: `U4_RODTYPE=fig11`, `U4_PCHAN=…/a8_fit_
   ~5 min) → `tierb/xs/<stem>_tbd0/fmap0.asc`.
 - Coupled AZ-5 transient (from `tierb/RBMKCore.jl`):
   `JULIA_CUDA_HARD_MEMORY_LIMIT=8GiB B4_TH=<thmtrs|newton|loop> julia --project=. -t 5 test/b4_coupled.jl <stem> tierb/xs/<stem>_tbd0 700 0.01`
-  - **`B4_TH=loop` is the only production path (owner, 2026-12-28; #30 closed).** `newton` (fixed inlet flow)
+  - **`B4_TH=loop` is the only production path (owner, 2026-12-27; #30 closed).** `newton` (fixed inlet flow)
     and `thmtrs` are verification tools: `newton` stalls on low-flow channels whose root has reversed flow at
     the top (every `U4_FLOW=fig7` deck at 0.02 s) and that is not to be fixed. Quote results from loop runs.
   - loop: `DRUM_TAU` (s; two-region drum), `B4_VST` (m³), `B4_QG` (MW), `B4_HSH`, `B4_FREEZE`,
