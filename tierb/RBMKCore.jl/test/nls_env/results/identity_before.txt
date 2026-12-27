@@ -1,0 +1,20 @@
+t5.58_ch583: ch 583 dt 0.01 Gin 622.708 (old 622.708) ncells 28 pow 5.1124 MW pout 6550842.0 postchf false
+  dt x 1: FAIL newton: 40 iterations, |r| = 0.006862799005345222
+  dt x 0.1: FAIL newton: line search failed at |r| = 0.002172235462982319 (row 77: cell 28 eq mass; k0 = 0, eps = [0.403, 0.555, 0.64, 0.
+  dt x 0.01: converged in 4 iterations; h[cells] sum 41449778.652307242
+  dt x 0.001: converged in 3 iterations; h[cells] sum 41448509.024541713
+t6.95_ch1125: ch 1125 dt 0.01 Gin 873.811 (old 873.811) ncells 28 pow 0.8265 MW pout 6550842.0 postchf false
+  dt x 1: FAIL newton: line search failed at |r| = 0.03139091316420716 (row 72: cell 26 eq energy; k0 = 0, eps = [0.156, 0.306, 0.421, 
+  dt x 0.1: FAIL newton: line search failed at |r| = 0.00722519193486314 (row 72: cell 26 eq energy; k0 = 0, eps = [0.156, 0.306, 0.421, 
+  dt x 0.01: converged in 8 iterations; h[cells] sum 40834194.064291157
+  dt x 0.001: converged in 4 iterations; h[cells] sum 40834050.480714582
+fig7_t0.02_ch1321: ch 1321 dt 0.01 Gin 1003.508 (old 1003.508) ncells 28 pow 0.1057 MW pout 6550842.0 postchf false
+  dt x 1: FAIL newton: 40 iterations, |r| = 0.005332712316529635
+  dt x 0.1: FAIL newton: line search failed at |r| = 0.0006920010063559932 (row 84: cell 30 eq energy; k0 = 0, eps = [0.0, 0.0, 0.0, 0.0,
+  dt x 0.01: converged in 4 iterations; h[cells] sum 35015185.85963501
+  dt x 0.001: converged in 3 iterations; h[cells] sum 35015187.39050357
+fig7pl_t0.02_ch1321: ch 1321 dt 0.01 Gin 1003.508 (old 1003.508) ncells 28 pow 0.1599 MW pout 6550842.0 postchf false
+  dt x 1: FAIL newton: 40 iterations, |r| = 0.01394717740911947
+  dt x 0.1: FAIL newton: line search failed at |r| = 0.0017727149092601534 (row 84: cell 30 eq energy; k0 = 0, eps = [0.0, 0.0, 0.0, 0.0,
+  dt x 0.01: converged in 5 iterations; h[cells] sum 35324571.483318001
+  dt x 0.001: converged in 3 iterations; h[cells] sum 35324580.275460616

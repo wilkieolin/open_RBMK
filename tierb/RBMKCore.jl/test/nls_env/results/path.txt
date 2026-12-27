@@ -1,0 +1,123 @@
+
+== t5.58_ch583
+  stall point of TrustRegion: |r|_inf 3.460e-05, |r|_2 8.242e-05; sigma_min(J) 1.88e-08, sigma_max 2.57e+01, |J'r|_inf 1.33e-04
+    largest rows there: cell 3 energy 3.46e-05; cell 6 energy 3.12e-05; cell 5 energy 3.04e-05; cell 3 mass -2.73e-05
+    G there: 649 677 708 740 773 807 843 879 916 955 995 1036 1079 1122 1165 1209 1251 1291 1327 1359 1382 1396 1397 1380 1339 1267 1146 935; drift floor active in cells Int64[]
+  [hand-written final iterate (0) -> stall point (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 6.863e-03, at lam=1.000 3.460e-05, min 3.440e-05 at lam=0.9942
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 3 energy; its largest 2nd difference 3.71e-13 (median 2.27e-13) at lam 0.9858, switches there: no listed switch
+  [stall point +- right singular vector 86 (sigma 1.88e-8, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.460e-05, at lam=1.000 3.461e-05, min 3.460e-05 at lam=-1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 3 energy; its largest 2nd difference 7.26e-14 (median 7.54e-15) at lam -0.6825, switches there: no listed switch
+  [stall point +- right singular vector 85 (sigma 3.87e-7, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.765e-05, at lam=1.000 3.862e-05, min 3.361e-05 at lam=0.3250
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 6 energy; its largest 2nd difference 2.39e-13 (median 1.73e-13) at lam -0.1025, switches there: no listed switch
+  plain Newton from the old state, |r|_inf per iterate: 0:2.1e-02(rev 0, Gmin 647) 1:7.1e-03(rev 0, Gmin 643) 2:1.3e-01(rev 3, Gmin -1401) 3:9.7e-01(rev 4, Gmin -1417) 4:2.2e-01(rev 3, Gmin -1088) 5:2.4e-01(rev 4, Gmin -1423) 6:2.4e-01(rev 6, Gmin -2728) 7:2.3e-01(rev 3, Gmin -349) 8:2.4e-01(rev 3, Gmin -2231) 9:2.7e+00(rev 1, Gmin -16368) 10:2.7e-01(rev 6, Gmin -2449) 11:5.9e-02(rev 0, Gmin 445) 12:2.1e+00(rev 4, Gmin -6984) 13:4.8e-02(rev 6, Gmin -1125) 14:3.1e-02(rev 6, Gmin -2232) 15:3.9e-03(rev 6, Gmin -1493) 16:2.3e-05(rev 6, Gmin -1542) 17:3.4e-07(rev 6, Gmin -1543) 18:4.0e-09(rev 6, Gmin -1543) 19:4.1e-11(rev 6, Gmin -1543)
+  Jacobians at the old state: max|J_dense| 2.19e-04, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 7.44e-10, max|J_1col - J_dense| 7.44e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 3.66e-06, |dx_1col - dx_dense|/|dx_dense| 3.66e-06; |r| after a full step: dense 7.10e-03, replica 7.10e-03, 1col 7.10e-03; cond(J_dense) 1.1e+04
+    switches crossed by the full dense Newton step: no listed switch
+  Jacobians at the hand-written final iterate: max|J_dense| 2.18e-04, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 2.75e-10, max|J_1col - J_dense| 2.75e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 1.89e-05, |dx_1col - dx_dense|/|dx_dense| 1.89e-05; |r| after a full step: dense 5.13e-01, replica 5.13e-01, 1col 5.13e-01; cond(J_dense) 7.3e+04
+    switches crossed by the full dense Newton step: sign(G top of cell 27), sign(G top of cell 28), sign(G top of cell 29), sign(G top of cell 30), drift floor cell 27
+  [hand-written final iterate (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 6.863e-03, at lam=1.000 4.068e-11, min 4.068e-11 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 mass; its largest 2nd difference 7.95e-04 (median 5.97e-08) at lam 0.3797, switches there: drift floor cell 30
+  [old state (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 2.055e-02, at lam=1.000 4.068e-11, min 4.068e-11 at lam=1.0000
+    steep (shrinks to 2.2e-15 on bisection) at lam 0.7042500013 (width 3.3e-16): cell 29 mass, |dr| 2.248e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.3e-15 on bisection) at lam 0.7250000019 (width 3.3e-16): cell 28 mass, |dr| 2.304e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.3e-15 on bisection) at lam 0.7045000020 (width 3.3e-16): cell 29 mass, |dr| 2.304e-15 (largest component); switches: no listed switch
+    steep (shrinks to 3.5e-15 on bisection) at lam 0.6544999994 (width 3.3e-16): cell 29 mass, |dr| 3.469e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.2e-15 on bisection) at lam 0.6997500010 (width 2.2e-16): cell 30 energy, |dr| 2.220e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.8e-15 on bisection) at lam 0.6537499989 (width 3.3e-16): cell 30 energy, |dr| 2.776e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.1e-15 on bisection) at lam 0.7252500011 (width 3.3e-16): cell 28 mass, |dr| 2.109e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.6e-15 on bisection) at lam 0.7047500014 (width 3.3e-16): cell 29 mass, |dr| 2.581e-15 (largest component); switches: no listed switch
+    steep (shrinks to 3.7e-15 on bisection) at lam 0.6542499979 (width 3.3e-16): cell 29 mass, |dr| 3.719e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.4e-15 on bisection) at lam 0.6699999980 (width 3.3e-16): cell 28 mass, |dr| 2.387e-15 (largest component); switches: no listed switch
+    steep (shrinks to 1.7e-15 on bisection) at lam 0.7255000012 (width 2.2e-16): cell 28 mass, |dr| 1.721e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.2e-15 on bisection) at lam 0.7000000009 (width 3.3e-16): cell 30 energy, |dr| 2.220e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.3e-15 on bisection) at lam 0.6534999990 (width 3.3e-16): cell 30 energy, |dr| 2.331e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.3e-15 on bisection) at lam 0.7050000020 (width 2.2e-16): cell 29 mass, |dr| 2.304e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.8e-15 on bisection) at lam 0.6697499993 (width 2.2e-16): cell 28 mass, |dr| 2.831e-15 (largest component); switches: no listed switch
+    steep (shrinks to 2.1e-15 on bisection) at lam 0.6539999992 (width 2.2e-16): cell 29 mass, |dr| 2.082e-15 (largest component); switches: no listed switch
+    dominant component at the minimum: cell 30 mass; its largest 2nd difference 1.32e-03 (median 4.11e-08) at lam 0.6995, switches there: drift floor cell 30
+
+== t6.95_ch1125
+  stall point of NewtonRaphson+BackTracking: |r|_inf 3.822e-02, |r|_2 5.475e-02; sigma_min(J) 1.04e-16, sigma_max 1.11e-03, |J'r|_inf 1.09e-05
+    largest rows there: cell 26 energy 3.82e-02; cell 26 mass 3.82e-02; cell 27 energy 6.11e-03; cell 27 mass 6.10e-03
+    G there: 873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 909 906 895 866 798 603 510 393 -224 -403 -465; drift floor active in cells Int64[]
+  [hand-written final iterate (0) -> stall point (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 3.139e-02, at lam=1.000 3.822e-02, min 3.139e-02 at lam=0.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 26 energy; its largest 2nd difference 1.87e-15 (median 3.40e-16) at lam 0.4060, switches there: no listed switch
+  [stall point +- right singular vector 86 (sigma 1.04e-16, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.822e-02, at lam=1.000 3.822e-02, min 3.822e-02 at lam=0.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 26 energy; its largest 2nd difference 2.27e-13 (median 2.25e-13) at lam 0.8075, switches there: no listed switch
+  [stall point +- right singular vector 85 (sigma 3.96e-7, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.822e-02, at lam=1.000 3.822e-02, min 3.822e-02 at lam=-1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 26 energy; its largest 2nd difference 5.19e-14 (median 8.25e-15) at lam -0.4550, switches there: no listed switch
+  plain Newton from the old state, |r|_inf per iterate: 0:3.1e-01(rev 4, Gmin -539) 1:9.2e-02(rev 3, Gmin -446) 2:1.2e-01(rev 3, Gmin -467) 3:5.9e-02(rev 3, Gmin -465) 4:4.2e-02(rev 3, Gmin -465) 5:8.3e-01(rev 3, Gmin -1867) 6:5.9e-01(rev 1, Gmin -276) 7:1.1e-01(rev 1, Gmin -316) 8:2.3e-01(rev 2, Gmin -629) 9:1.7e-01(rev 0, Gmin 189) 10:1.1e-01(rev 0, Gmin 187) 11:5.4e-02(rev 0, Gmin 117) 12:4.5e-02(rev 0, Gmin 119) 13:1.6e-01(rev 4, Gmin -639) 14:1.4e-01(rev 4, Gmin -480) 15:1.4e-01(rev 5, Gmin -1270) 16:5.3e-02(rev 5, Gmin -507) 17:9.7e-03(rev 5, Gmin -507) 18:3.4e-04(rev 5, Gmin -512) 19:2.4e-05(rev 5, Gmin -513) 20:1.7e-06(rev 5, Gmin -513) 21:1.2e-07(rev 5, Gmin -513) 22:8.7e-09(rev 5, Gmin -513) 23:6.2e-10(rev 5, Gmin -513)
+  Jacobians at the old state: max|J_dense| 2.72e-04, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 9.41e-10, max|J_1col - J_dense| 9.41e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 2.58e-05, |dx_1col - dx_dense|/|dx_dense| 2.58e-05; |r| after a full step: dense 9.23e-02, replica 9.23e-02, 1col 9.23e-02; cond(J_dense) 1.8e+05
+    switches crossed by the full dense Newton step: sign(G top of cell 27)
+  Jacobians at the hand-written final iterate: max|J_dense| 7.55e-04, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 6.84e-10, max|J_1col - J_dense| 6.84e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 1.98e-04, |dx_1col - dx_dense|/|dx_dense| 1.98e-04; |r| after a full step: dense 2.48e+01, replica 2.48e+01, 1col 2.48e+01; cond(J_dense) 4.2e+08
+    switches crossed by the full dense Newton step: sign(G top of cell 26), kwa cell 27 2->0, x>0 cell 27
+  [hand-written final iterate (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 3.139e-02, at lam=1.000 6.183e-10, min 6.183e-10 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 energy; its largest 2nd difference 2.83e-14 (median 2.67e-14) at lam 0.1500, switches there: no listed switch
+  [old state (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 3.091e-01, at lam=1.000 6.183e-10, min 6.183e-10 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 30 energy; its largest 2nd difference 1.12e-12 (median 1.10e-12) at lam 0.9988, switches there: no listed switch
+
+== fig7_t0.02_ch1321
+  stall point of LevenbergMarquardt: |r|_inf 3.034e-05, |r|_2 1.098e-04; sigma_min(J) 3.23e-13, sigma_max 1.58e-04, |J'r|_inf 1.00e-15
+    largest rows there: cell 17 energy 3.03e-05; cell 16 energy 3.03e-05; cell 18 energy 2.87e-05; cell 15 energy 2.80e-05
+    G there: 1004 1004 1004 1003 1003 1003 1003 1003 1003 1005 1010 1018 1028 1040 1054 1068 1083 1096 1109 1120 1128 1131 1126 1108 1070 1001 876 512; drift floor active in cells Int64[]
+  [hand-written final iterate (0) -> stall point (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 5.333e-03, at lam=1.000 3.034e-05, min 3.034e-05 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 17 energy; its largest 2nd difference 1.30e-11 (median 2.53e-13) at lam 0.1222, switches there: no listed switch
+  [stall point +- right singular vector 86 (sigma 3.23e-13, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.034e-05, at lam=1.000 3.034e-05, min 3.034e-05 at lam=0.9875
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 17 energy; its largest 2nd difference 1.15e-14 (median 1.70e-15) at lam 0.0075, switches there: no listed switch
+  [stall point +- right singular vector 85 (sigma 4.61e-7, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 3.083e-05, at lam=1.000 2.996e-05, min 2.996e-05 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 17 energy; its largest 2nd difference 2.14e-13 (median 4.94e-14) at lam 0.7425, switches there: no listed switch
+  plain Newton from the old state, |r|_inf per iterate: 0:6.5e-03(rev 0, Gmin 1003) 1:7.7e-02(rev 0, Gmin 148) 2:4.2e+00(rev 2, Gmin -29695) 3:1.2e-01(rev 5, Gmin -672) 4:1.6e+00(rev 0, Gmin 733) 5:1.7e-02(rev 0, Gmin 733) 6:1.7e-02(rev 0, Gmin 582) 7:1.6e+00(rev 4, Gmin -37356) 8:5.3e-01(rev 5, Gmin -7365) 9:1.7e-02(rev 0, Gmin 733) 10:2.6e-02(rev 0, Gmin 445) 11:1.1e+02(rev 3, Gmin -1255881) 12:5.3e-02(rev 1, Gmin -2890) 13:5.9e-02(rev 2, Gmin -3835) 14:2.2e-01(rev 4, Gmin -6190) 15:1.0e-01(rev 0, Gmin 53) 16:1.7e-01(rev 4, Gmin -5998) 17:1.1e-01(rev 4, Gmin -282) 18:5.3e-02(rev 4, Gmin -463) 19:2.3e-01(rev 3, Gmin -563) 20:9.7e-02(rev 3, Gmin -886) 21:6.2e-02(rev 4, Gmin -742) 22:9.9e-02(rev 4, Gmin -1303) 23:8.4e-02(rev 3, Gmin -708) 24:9.6e-02(rev 4, Gmin -1094) 25:3.4e-02(rev 3, Gmin -690) 26:2.6e-02(rev 3, Gmin -730) 27:1.4e-02(rev 3, Gmin -758) 28:2.3e-02(rev 3, Gmin -733) 29:2.2e-01(rev 2, Gmin -474) 30:1.4e-02(rev 2, Gmin -541) 31:2.1e-01(rev 3, Gmin -2558) 32:3.7e-01(rev 0, Gmin 329) 33:2.4e-02(rev 0, Gmin 454) 34:9.6e-02(rev 2, Gmin -487) 35:1.1e-01(rev 3, Gmin -2216) 36:8.2e-02(rev 5, Gmin -1439) 37:8.7e-02(rev 4, Gmin -579) 38:9.8e-02(rev 4, Gmin -1228) 39:7.6e-02(rev 3, Gmin -766) 40:3.0e-02(rev 3, Gmin -769)
+  Jacobians at the old state: max|J_dense| 6.69e-05, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 1.29e-09, max|J_1col - J_dense| 1.29e-09, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 4.01e-06, |dx_1col - dx_dense|/|dx_dense| 4.01e-06; |r| after a full step: dense 7.75e-02, replica 7.75e-02, 1col 7.75e-02; cond(J_dense) 2.1e+03
+    switches crossed by the full dense Newton step: no listed switch
+  Jacobians at the hand-written final iterate: max|J_dense| 6.69e-05, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 1.29e-09, max|J_1col - J_dense| 1.29e-09, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 4.62e-06, |dx_1col - dx_dense|/|dx_dense| 4.62e-06; |r| after a full step: dense 5.41e-01, replica 5.41e-01, 1col 5.41e-01; cond(J_dense) 1.5e+04
+    switches crossed by the full dense Newton step: sign(G top of cell 29), sign(G top of cell 30), drift floor cell 28
+  [hand-written final iterate (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 5.333e-03, at lam=1.000 2.068e-10, min 2.068e-10 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 27 mass; its largest 2nd difference 1.53e-04 (median 3.39e-08) at lam 0.7350, switches there: drift floor cell 27
+  [old state (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 6.503e-03, at lam=1.000 2.068e-10, min 2.068e-10 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 27 mass; its largest 2nd difference 2.40e-04 (median 2.62e-08) at lam 0.6552, switches there: drift floor cell 27
+
+== fig7pl_t0.02_ch1321
+  stall point of LevenbergMarquardt: |r|_inf 9.472e-05, |r|_2 3.308e-04; sigma_min(J) 9.41e-14, sigma_max 1.88e-04, |J'r|_inf 8.76e-15
+    largest rows there: cell 13 energy 9.47e-05; cell 14 energy 9.25e-05; cell 12 energy 8.78e-05; cell 13 mass -8.68e-05
+    G there: 1004 1004 1004 1004 1004 1004 1010 1027 1051 1083 1120 1162 1206 1252 1299 1347 1393 1436 1473 1501 1515 1512 1488 1439 1358 1235 1045 572; drift floor active in cells Int64[]
+  [hand-written final iterate (0) -> stall point (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 1.395e-02, at lam=1.000 9.472e-05, min 9.472e-05 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 13 energy; its largest 2nd difference 2.21e-11 (median 3.58e-12) at lam 0.1263, switches there: no listed switch
+  [stall point +- right singular vector 86 (sigma 9.41e-14, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 9.472e-05, at lam=1.000 9.472e-05, min 9.472e-05 at lam=0.9400
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 13 energy; its largest 2nd difference 1.34e-14 (median 1.90e-15) at lam -0.9125, switches there: no listed switch
+  [stall point +- right singular vector 85 (sigma 4.44e-7, max relative change 1e-3)] 801 points, lam -1.000..1.000: inadmissible at 0 points; |r|_inf: at lam=-1.000 9.525e-05, at lam=1.000 9.419e-05, min 9.419e-05 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 13 energy; its largest 2nd difference 1.95e-13 (median 4.47e-14) at lam 0.9575, switches there: no listed switch
+  plain Newton from the old state, |r|_inf per iterate: 0:1.6e-02(rev 0, Gmin 1003) 1:1.4e-01(rev 5, Gmin -860) 2:9.7e-01(rev 7, Gmin -4780) 3:4.0e-01(rev 10, Gmin -5805) 4:8.5e-02(rev 0, Gmin 213) 5:4.9e+01(rev 7, Gmin -232618) 6:6.3e-01(rev 10, Gmin -10041) 7:1.0e+02(rev 0, Gmin 747) 8:4.5e+00(rev 9, Gmin -67212) 9:4.1e+00(rev 9, Gmin -65830) 10:1.3e+00(rev 9, Gmin -46151) 11:3.2e-01(rev 9, Gmin -11162) 12:3.2e-01(rev 5, Gmin -6042) 13:2.0e-01(rev 6, Gmin -1197) 14:1.6e-01(rev 6, Gmin -2562) 15:1.5e-01(rev 10, Gmin -2631) 16:1.7e-02(rev 10, Gmin -1290) 17:1.7e-03(rev 10, Gmin -1386) 18:3.2e-04(rev 10, Gmin -1401) 19:6.5e-07(rev 10, Gmin -1405) 20:2.6e-09(rev 10, Gmin -1405) 21:1.1e-11(rev 10, Gmin -1405)
+  Jacobians at the old state: max|J_dense| 7.86e-05, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 8.57e-10, max|J_1col - J_dense| 8.57e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 4.07e-06, |dx_1col - dx_dense|/|dx_dense| 4.07e-06; |r| after a full step: dense 1.35e-01, replica 1.35e-01, 1col 1.35e-01; cond(J_dense) 3.2e+03
+    switches crossed by the full dense Newton step: sign(G top of cell 26), sign(G top of cell 27), sign(G top of cell 28), sign(G top of cell 29), sign(G top of cell 30), drift floor cell 26
+  Jacobians at the hand-written final iterate: max|J_dense| 7.86e-05, largest out-of-band |J_dense| 1.00e-05; on the band max|J_replica - J_dense| 8.92e-10, max|J_1col - J_dense| 8.92e-10, max|J_replica - J_1col| 0.00e+00
+    Newton steps: |dx_replica - dx_dense|/|dx_dense| 6.12e-06, |dx_1col - dx_dense|/|dx_dense| 6.12e-06; |r| after a full step: dense 1.02e+00, replica 1.02e+00, 1col 1.02e+00; cond(J_dense) 2.1e+04
+    switches crossed by the full dense Newton step: sign(G top of cell 24), sign(G top of cell 25), sign(G top of cell 26), sign(G top of cell 27), sign(G top of cell 28), sign(G top of cell 29), sign(G top of cell 30)
+  [hand-written final iterate (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 1.395e-02, at lam=1.000 1.059e-11, min 1.059e-11 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 22 mass; its largest 2nd difference 2.12e-04 (median 3.84e-08) at lam 0.6142, switches there: drift floor cell 22
+  [old state (0) -> root (1)] 4001 points, lam 0.000..1.000: inadmissible at 0 points; |r|_inf: at lam=0.000 1.647e-02, at lam=1.000 1.059e-11, min 1.059e-11 at lam=1.0000
+    no jump candidates (every first difference within 50x its component's median)
+    dominant component at the minimum: cell 22 mass; its largest 2nd difference 2.42e-04 (median 2.95e-08) at lam 0.7835, switches there: drift floor cell 22

@@ -1,0 +1,120 @@
+
+== t5.58_ch583  dt 1e-02 s  (n = 86 unknowns, 28 cells; |r(x0)| = 2.055e-02)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         fail     false  false   6.863e-03     40     20     412     1.27   newton: 40 iterations, |r| = 0.006862799005345222 ...; best |r| 0.00686
+  NewtonRaphson+BackTracking     Internal false  false         NaN    134    135   15402    43.68
+  NewtonRaphson (no LS)          Success  true   true    4.068e-11     19     15    1325     4.09
+  TrustRegion                    ShrinkTh false  false   3.460e-05     65     16    1458     4.37
+  LevenbergMarquardt             MaxIters false  false   1.455e-04    200     86    7858    24.72
+  NewtonRaphson+BT, banded FD    MaxIters false  false   6.828e-03    200    200    6517    19.47
+  TrustRegion, banded FD         ShrinkTh false  false   8.671e-05    104     31     446     1.35
+
+== t5.58_ch583  dt 1e-04 s  (n = 86 unknowns, 28 cells; |r(x0)| = 2.185e-04)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    8.983e-12      4      1      16     0.03   
+  NewtonRaphson+BackTracking     Success  true   true    9.028e-12      3      2     199     0.36   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.66e-08 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    9.028e-12      3      2     178     0.32   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.66e-08 kg/m2s
+  TrustRegion                    Success  true   true    9.028e-12      3      2     178     0.32   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.66e-08 kg/m2s
+  LevenbergMarquardt             Success  true   true    8.901e-10     15     14    1249     2.44   max|dh| 2.86e-04 J/kg  max|dp| 7.82e-08 Pa  max|dG| 6.39e-04 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    8.018e-12      3      1      36     0.07   max|dh| 3.26e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.55e-07 kg/m2s
+  TrustRegion, banded FD         Success  true   true    8.018e-12      3      1      15     0.03   max|dh| 3.26e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.54e-07 kg/m2s
+
+== t5.58_ch583  dt 1e-05 s  (n = 86 unknowns, 28 cells; |r(x0)| = 2.186e-05)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    1.061e-12      3      1      14     0.02   
+  NewtonRaphson+BackTracking     Success  true   true    1.106e-12      2      2     191     0.23   max|dh| 1.86e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.24e-08 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    1.106e-12      2      2     177     0.21   max|dh| 1.86e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.24e-08 kg/m2s
+  TrustRegion                    Success  true   true    1.106e-12      2      2     177     0.21   max|dh| 1.86e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.24e-08 kg/m2s
+  LevenbergMarquardt             Success  true   true    4.352e-10     14     14    1247     1.95   max|dh| 1.39e-03 J/kg  max|dp| 1.40e-07 Pa  max|dG| 1.41e-03 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    7.643e-13      2      1      28     0.04   max|dh| 1.40e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.73e-07 kg/m2s
+  TrustRegion, banded FD         Success  true   true    7.643e-13      2      1      14     0.02   max|dh| 1.40e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.73e-07 kg/m2s
+
+== t6.95_ch1125  dt 1e-02 s  (n = 86 unknowns, 28 cells; |r(x0)| = 3.091e-01)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         fail     false  false   3.139e-02     11      6     105     0.33   newton: line search failed at |r| = 0.03139091316420716 (row ...; best |r| 0.0314
+  NewtonRaphson+BackTracking     MaxIters false  false   3.822e-02    200    201   26579    67.77
+  NewtonRaphson (no LS)          Success  true   true    6.183e-10     23     19    1677     4.61
+  TrustRegion                    MaxIters false  true    6.922e-07    200    133   11772    32.91
+  LevenbergMarquardt             MaxIters false  true    6.578e-07    200     73    6654    19.03
+  NewtonRaphson+BT, banded FD    MaxIters false  false   3.220e-02    200    200   10892    29.72
+  TrustRegion, banded FD         MaxIters false  true    6.749e-07    200    187    2258     6.31
+
+== t6.95_ch1125  dt 1e-04 s  (n = 86 unknowns, 28 cells; |r(x0)| = 3.496e-03)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    1.096e-10      8      1      24     0.04   
+  NewtonRaphson+BackTracking     Success  true   true    1.096e-10      7      2     231     0.38   max|dh| 2.33e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.80e-10 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    1.096e-10      7      2     182     0.29   max|dh| 2.33e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.80e-10 kg/m2s
+  TrustRegion                    Success  true   true    1.096e-10      7      2     182     0.29   max|dh| 2.33e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 7.54e-10 kg/m2s
+  LevenbergMarquardt             Success  true   true    7.321e-10     14     14    1247     2.19   max|dh| 2.03e-03 J/kg  max|dp| 5.87e-08 Pa  max|dG| 1.46e-04 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    1.065e-10      7      1      68     0.11   max|dh| 9.31e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.95e-08 kg/m2s
+  TrustRegion, banded FD         Success  true   true    1.065e-10      7      1      19     0.03   max|dh| 9.31e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.95e-08 kg/m2s
+
+== t6.95_ch1125  dt 1e-05 s  (n = 86 unknowns, 28 cells; |r(x0)| = 3.500e-04)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    1.281e-10      4      1      16     0.02   
+  NewtonRaphson+BackTracking     Success  true   true    1.282e-10      3      2     199     0.21   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.87e-10 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    1.282e-10      3      2     178     0.19   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.87e-10 kg/m2s
+  TrustRegion                    Success  true   true    1.282e-10      3      2     178     0.19   max|dh| 4.66e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.87e-10 kg/m2s
+  LevenbergMarquardt             Success  true   true    6.566e-11     14     14    1247     1.57   max|dh| 1.93e-04 J/kg  max|dp| 4.66e-08 Pa  max|dG| 1.68e-05 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    1.113e-10      3      1      36     0.04   max|dh| 3.03e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.17e-07 kg/m2s
+  TrustRegion, banded FD         Success  true   true    1.113e-10      3      1      15     0.02   max|dh| 3.03e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 1.17e-07 kg/m2s
+
+== fig7_t0.02_ch1321  dt 1e-02 s  (n = 86 unknowns, 28 cells; |r(x0)| = 6.503e-03)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         fail     false  false   5.333e-03     40     20     414     1.30   newton: 40 iterations, |r| = 0.005332712316529635 ...; best |r| 0.00533
+  NewtonRaphson+BackTracking     MaxIters false  false   3.783e-03    200    201   22190    67.23
+  NewtonRaphson (no LS)          MaxIters false  false   1.302e-02    200    195   17166    55.32
+  TrustRegion                    ShrinkTh false  false   3.034e-05    106     47    4196    13.16
+  LevenbergMarquardt             MaxIters false  false   3.034e-05    200     83    7615    24.38
+  NewtonRaphson+BT, banded FD    MaxIters false  false   5.255e-03    200    200    7668    23.44
+  TrustRegion, banded FD         ShrinkTh false  false   3.033e-05    104     42     567     1.80
+
+== fig7_t0.02_ch1321  dt 1e-04 s  (n = 86 unknowns, 28 cells; |r(x0)| = 6.965e-05)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    3.127e-11      4      1      16     0.03   
+  NewtonRaphson+BackTracking     Success  true   true    5.573e-11      3      2     199     0.38   max|dh| 3.83e-07 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.79e-04 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    5.573e-11      3      2     178     0.34   max|dh| 3.83e-07 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.79e-04 kg/m2s
+  TrustRegion                    Success  true   true    5.572e-11      3      2     178     0.33   max|dh| 3.83e-07 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.79e-04 kg/m2s
+  LevenbergMarquardt             Success  true   true    8.021e-11     21     22    1957     3.88   max|dh| 5.50e-05 J/kg  max|dp| 3.73e-08 Pa  max|dG| 3.52e-03 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    5.500e-11      3      1      36     0.07   max|dh| 3.90e-07 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.79e-04 kg/m2s
+  TrustRegion, banded FD         Success  true   true    5.501e-11      3      1      15     0.03   max|dh| 3.90e-07 J/kg  max|dp| 0.00e+00 Pa  max|dG| 3.79e-04 kg/m2s
+
+== fig7_t0.02_ch1321  dt 1e-05 s  (n = 86 unknowns, 28 cells; |r(x0)| = 6.969e-06)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    4.518e-11      3      1      14     0.02   
+  NewtonRaphson+BackTracking     Success  true   true    3.036e-12      2      2     191     0.25   max|dh| 4.89e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.04e-05 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    3.036e-12      2      2     177     0.23   max|dh| 4.89e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.04e-05 kg/m2s
+  TrustRegion                    Success  true   true    3.036e-12      2      2     177     0.23   max|dh| 4.89e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.04e-05 kg/m2s
+  LevenbergMarquardt             Success  true   true    7.099e-10     16     17    1512     2.10   max|dh| 1.43e-03 J/kg  max|dp| 3.08e-07 Pa  max|dG| 2.06e-02 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    1.141e-12      2      1      28     0.04   max|dh| 4.89e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.05e-05 kg/m2s
+  TrustRegion, banded FD         Success  true   true    1.141e-12      2      1      14     0.02   max|dh| 4.89e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 6.05e-05 kg/m2s
+
+== fig7pl_t0.02_ch1321  dt 1e-02 s  (n = 86 unknowns, 28 cells; |r(x0)| = 1.647e-02)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         fail     false  false   1.395e-02     40     20     437     1.39   newton: 40 iterations, |r| = 0.01394717740911947 ...; best |r| 0.0139
+  NewtonRaphson+BackTracking     MaxIters false  false   1.264e-02    200    201   20256    64.11
+  NewtonRaphson (no LS)          Success  true   true    1.059e-11     21     17    1501     4.79
+  TrustRegion                    ShrinkTh false  false   9.472e-05    122     58    5169    16.63
+  LevenbergMarquardt             MaxIters false  false   9.472e-05    200     83    7615    24.37
+  NewtonRaphson+BT, banded FD    MaxIters false  false   1.347e-02    200    200    5214    16.48
+  TrustRegion, banded FD         ShrinkTh false  false   9.472e-05    124     57     752     2.39
+
+== fig7pl_t0.02_ch1321  dt 1e-04 s  (n = 86 unknowns, 28 cells; |r(x0)| = 1.786e-04)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    8.149e-11      5      1      18     0.04   
+  NewtonRaphson+BackTracking     Success  true   true    8.148e-11      4      2     207     0.41   max|dh| 1.16e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 4.14e-07 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    8.148e-11      4      2     179     0.35   max|dh| 1.16e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 4.14e-07 kg/m2s
+  TrustRegion                    Success  true   true    8.148e-11      4      2     179     0.35   max|dh| 1.16e-09 J/kg  max|dp| 0.00e+00 Pa  max|dG| 4.14e-07 kg/m2s
+  LevenbergMarquardt             Success  true   true    2.519e-10     18     19    1690     3.33   max|dh| 3.12e-04 J/kg  max|dp| 9.59e-08 Pa  max|dG| 4.77e-03 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    7.831e-11      4      1      44     0.09   max|dh| 6.98e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 7.41e-07 kg/m2s
+  TrustRegion, banded FD         Success  true   true    7.831e-11      4      1      16     0.03   max|dh| 6.98e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 7.41e-07 kg/m2s
+
+== fig7pl_t0.02_ch1321  dt 1e-05 s  (n = 86 unknowns, 28 cells; |r(x0)| = 1.788e-05)
+  method                         retcode  tight  floor     |r|_inf  iters   jacs F evals   wall s
+  hand-written (1 level)         ok       true   true    7.322e-11      3      1      14     0.02   
+  NewtonRaphson+BackTracking     Success  true   true    7.315e-11      2      2     191     0.27   max|dh| 1.09e-08 J/kg  max|dp| 0.00e+00 Pa  max|dG| 5.81e-06 kg/m2s
+  NewtonRaphson (no LS)          Success  true   true    7.315e-11      2      2     177     0.24   max|dh| 1.09e-08 J/kg  max|dp| 0.00e+00 Pa  max|dG| 5.81e-06 kg/m2s
+  TrustRegion                    Success  true   true    7.315e-11      2      2     177     0.25   max|dh| 1.09e-08 J/kg  max|dp| 0.00e+00 Pa  max|dG| 5.81e-06 kg/m2s
+  LevenbergMarquardt             Success  true   true    9.524e-10     15     16    1423     2.06   max|dh| 2.32e-03 J/kg  max|dp| 3.91e-07 Pa  max|dG| 1.90e-02 kg/m2s
+  NewtonRaphson+BT, banded FD    Success  true   true    5.760e-11      2      1      28     0.04   max|dh| 9.31e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 5.83e-06 kg/m2s
+  TrustRegion, banded FD         Success  true   true    5.760e-11      2      1      14     0.02   max|dh| 9.31e-10 J/kg  max|dp| 0.00e+00 Pa  max|dG| 5.83e-06 kg/m2s

@@ -1,0 +1,71 @@
+
+== t5.58_ch583  dt 1e-02 s (hand-written: fails at |r| 6.863e-03)
+  variant                                                    retcode   tight floor    |r|_inf iters  jacs F evals  wall s
+  NR, dense FD (default increment), from x0                  Success   true  true   4.068e-11    19    15    1325    4.07
+  NR, banded FD (default increment, coloured), from x0       Success   true  true   1.098e-10    72    64     777    2.40
+  NR, dense FD (hand-written increments), from x0            Success   true  true   3.062e-10    19    15    1238    3.79
+  NR, banded FD (hand-written increments), from x0           Success   true  true   3.062e-10    19    15    1238    3.78
+  NR, hand-written coloured Jacobian (replica), from x0      Success   true  true   3.062e-10    19    15     160    1.06
+  NR+BackTracking, banded FD (coloured), from x0             MaxIters  false false  6.828e-03   200   200    6517   19.24
+  TrustRegion, banded FD (coloured), from x0                 ShrinkThr false false  8.671e-05   104    31     446    1.35
+  NR, dense FD, from the hand-written final iterate          Success   true  true   3.737e-10    14    13    1146    3.55
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, banded FD (default increment, coloured), from x0': max|dh| 1.03e-05, |dp| 0.00e+00, |dG| 1.22e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (default increment), from x0': max|dh| 8.62e-06, |dp| 0.00e+00, |dG| 2.43e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD, from the hand-written final iterate': max|dh| 9.53e-06, |dp| 0.00e+00, |dG| 2.41e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, banded FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root: Gin 622.7, top-face G -1542.6 .. 1114.5 (reversed faces: 6), h 1285180 .. 1639852 J/kg, eps 0.404 .. 0.770; vs the hand-written final iterate: max|dh| 3.76e+03 J/kg, |dG| 2.41e+03 kg/m2s
+  G (root):  643 674 705 736 768 800 832 865 898 931 964 996 1027 1056 1082 1102 1114 1115 1097 1051 956 737 -266 -674 -964 -1205 -1415 -1543
+  G (hw fin):643 674 705 736 768 801 833 867 900 935 969 1004 1038 1072 1105 1136 1165 1191 1213 1230 1241 1244 1236 1215 1176 1108 995 769
+
+== t6.95_ch1125  dt 1e-02 s (hand-written: fails at |r| 3.139e-02)
+  variant                                                    retcode   tight floor    |r|_inf iters  jacs F evals  wall s
+  NR, dense FD (default increment), from x0                  Success   true  true   6.183e-10    23    19    1677    4.57
+  NR, banded FD (default increment, coloured), from x0       Success   true  true   3.401e-10    36    31     378    1.02
+  NR, dense FD (hand-written increments), from x0            Success   true  true   9.756e-11    30    27    2293    6.22
+  NR, banded FD (hand-written increments), from x0           Success   true  true   9.756e-11    30    27    2293    6.23
+  NR, hand-written coloured Jacobian (replica), from x0      Success   true  true   9.756e-11    30    27     291    0.79
+  NR+BackTracking, banded FD (coloured), from x0             MaxIters  false false  3.220e-02   200   200   10892   29.41
+  TrustRegion, banded FD (coloured), from x0                 MaxIters  false true   6.749e-07   200   187    2258    6.23
+  NR, dense FD, from the hand-written final iterate          Success   true  true   3.612e-10    72    60    5293   14.27
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, banded FD (default increment, coloured), from x0': max|dh| 5.63e-07, |dp| 0.00e+00, |dG| 7.63e-07
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (default increment), from x0': max|dh| 5.68e-07, |dp| 0.00e+00, |dG| 1.84e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD, from the hand-written final iterate': max|dh| 5.66e-07, |dp| 0.00e+00, |dG| 8.43e-07
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, banded FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'TrustRegion, banded FD (coloured), from x0': max|dh| 1.57e+03, |dp| 3.35e-04, |dG| 8.21e+02
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root: Gin 873.8, top-face G -513.1 .. 909.1 (reversed faces: 5), h 1248737 .. 1533058 J/kg, eps 0.156 .. 0.725; vs the hand-written final iterate: max|dh| 9.26e+02 J/kg, |dG| 7.70e+02 kg/m2s
+  G (root):  873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 909 906 895 866 797 581 -259 -412 -464 -507 -513
+  G (hw fin):873 872 872 872 871 875 873 877 878 881 884 888 891 896 900 904 908 909 907 896 868 806 650 510 -227 -446 -506 -512
+
+== fig7_t0.02_ch1321  dt 1e-02 s (hand-written: fails at |r| 5.333e-03)
+  variant                                                    retcode   tight floor    |r|_inf iters  jacs F evals  wall s
+  NR, dense FD (default increment), from x0                  MaxIters  false false  1.302e-02   200   195   17166   54.72
+  NR, banded FD (default increment, coloured), from x0       MaxIters  false false  4.103e-02   200   194    2335    7.44
+  NR, dense FD (hand-written increments), from x0            MaxIters  false false  3.597e-02   200   194   16992   54.00
+  NR, banded FD (hand-written increments), from x0           MaxIters  false false  3.597e-02   200   194   16992   54.03
+  NR, hand-written coloured Jacobian (replica), from x0      MaxIters  false false  3.597e-02   200   194    2137    6.77
+  NR+BackTracking, banded FD (coloured), from x0             MaxIters  false false  5.255e-03   200   200    7668   23.31
+  TrustRegion, banded FD (coloured), from x0                 ShrinkThr false false  3.033e-05   104    42     567    1.76
+  NR, dense FD, from the hand-written final iterate          Success   true  true   2.068e-10    21    20    1762    5.57
+  root: Gin 1003.5, top-face G -925.7 .. 1006.8 (reversed faces: 5), h 1228799 .. 1275157 J/kg, eps 0.000 .. 0.259; vs the hand-written final iterate: max|dh| 1.67e+02 J/kg, |dG| 1.61e+03 kg/m2s
+  G (root):  1003 1003 1003 1003 1003 1003 1003 1003 1003 1004 1006 1007 1007 1007 1006 1004 999 991 978 955 917 853 733 -189 -491 -674 -810 -926
+  G (hw fin):1003 1003 1003 1003 1003 1003 1003 1003 1003 1016 1013 1013 1013 1014 1016 1019 1022 1025 1027 1028 1025 1019 1007 986 952 896 802 576
+
+== fig7pl_t0.02_ch1321  dt 1e-02 s (hand-written: fails at |r| 1.395e-02)
+  variant                                                    retcode   tight floor    |r|_inf iters  jacs F evals  wall s
+  NR, dense FD (default increment), from x0                  Success   true  true   1.059e-11    21    17    1501    4.66
+  NR, banded FD (default increment, coloured), from x0       MaxIters  false false        NaN   200   199    2390    0.24
+  NR, dense FD (hand-written increments), from x0            Success   true  true   6.895e-10    24    17    1417    4.43
+  NR, banded FD (hand-written increments), from x0           Success   true  true   6.895e-10    24    17    1417    4.46
+  NR, hand-written coloured Jacobian (replica), from x0      Success   true  true   6.895e-10    24    17     206    0.65
+  NR+BackTracking, banded FD (coloured), from x0             MaxIters  false false  1.347e-02   200   200    5214   16.20
+  TrustRegion, banded FD (coloured), from x0                 ShrinkThr false false  9.472e-05   124    57     752    2.38
+  NR, dense FD, from the hand-written final iterate          Success   true  true   1.340e-10   110   106    9333   29.78
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (default increment), from x0': max|dh| 8.56e-06, |dp| 0.00e+00, |dG| 8.86e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD, from the hand-written final iterate': max|dh| 8.55e-06, |dp| 0.00e+00, |dG| 8.94e-06
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, banded FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root of 'NR, hand-written coloured Jacobian (replica), from x0' vs 'NR, dense FD (hand-written increments), from x0': max|dh| 0.00e+00, |dp| 0.00e+00, |dG| 0.00e+00
+  root: Gin 1003.5, top-face G -1404.9 .. 1019.8 (reversed faces: 10), h 1229127 .. 1299270 J/kg, eps 0.000 .. 0.385; vs the hand-written final iterate: max|dh| 4.67e+02 J/kg, |dG| 2.24e+03 kg/m2s
+  G (root):  1003 1003 1003 1003 1003 1003 1008 1014 1018 1020 1019 1015 1008 994 972 934 869 747 -197 -501 -683 -816 -926 -1023 -1116 -1207 -1302 -1405
+  G (hw fin):1003 1003 1003 1003 1003 1003 1039 1039 1043 1045 1046 1047 1050 1054 1059 1064 1070 1075 1079 1081 1080 1076 1068 1054 1031 995 936 828
