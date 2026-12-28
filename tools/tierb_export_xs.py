@@ -11,13 +11,15 @@ mixtures exactly as the A8 decks build them (MACREF).  The Julia side then
 interpolates multilinearly between nodes, which is what NCR LINEAR does; the
 B0 gate checks that against NCR at off-grid states.
 
-    tierb_export_xs.py run  [--vb] [--cb]   # write and run the DONJON deck
+    tierb_export_xs.py run  [--vb] [--cb] [--fuel F]  # write and run the DONJON deck
     tierb_export_xs.py h5   <stem> <out.h5> # parse its macrolibs into HDF5
     tierb_export_xs.py check <stem>         # 20 off-grid states for the gate
 
 --vb stages _ACompoVB (bracket B) as the fuel COMPO, --cb the corrected CPS
 COMPOs (_CCompoABScB/_CCompoDSPcB), exactly as gen_rbmk_unit4.py's U4_VOIDB
 and U4_CPSB do.  The stem is content-addressed on the staged COMPOs.
+--fuel <file> stages that fuel COMPO instead (card #51: _ACompoVBm<m>, the
+void bracket C of U4_VOIDBM); without it nothing changes.
 
 Run `h5` with the OpenMC venv python (h5py).
 """
@@ -57,8 +59,8 @@ def fuel_axes(path):
     return keys, [ax[i + 1] for i in range(len(keys))]
 
 
-def staged(vb, cb):
-    fuel = "_ACompoVB" if vb else "_ACompo"
+def staged(vb, cb, fuelfile=None):
+    fuel = fuelfile or ("_ACompoVB" if vb else "_ACompo")
     abs_, dsp = ("_CCompoABScB", "_CCompoDSPcB") if cb else ("_CCompoABS", "_CCompoDSP")
     return {"_ACompo": fuel, "_CCompoWAT": "_CCompoWAT", "_CCompoABS": abs_,
             "_CCompoDSP": dsp, "_RCompo": "_RCompo"}
@@ -153,7 +155,8 @@ def grid(axes):
 
 
 def cmd_run(argv):
-    files = staged("--vb" in argv, "--cb" in argv)
+    files = staged("--vb" in argv, "--cb" in argv,
+                   argv[argv.index("--fuel") + 1] if "--fuel" in argv else None)
     stem = stem_of(files)
     keys, axes = fuel_axes(os.path.join(COMPO, files["_ACompo"]))
     states = grid(axes)

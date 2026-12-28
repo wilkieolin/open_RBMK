@@ -21,7 +21,18 @@ DRAGON's; every edited point re-read from the written file reproduces its target
 to 0.05 pcm (measured worst 0.014 pcm, the
 8-digit E16.8 storage); points with delta = 0 are byte-identical.
 
-Usage: compo_voidB.py <in _ACompo> <out file> [--check-only]
+--mult m (card #51, void bracket C, an IMPOSED value labelled ASSUMPTION):
+scale the whole void dependence of bracket B, not only its correction.  At
+every point below 0.72 g/cm3 the target void reactivity becomes m x dRho_B(bu,
+dca) (B's reactivity relative to 0.72 at the same burnup), so the edit is
+    delta = m * dB - dA          (m = 1: exactly B's dB - dA, same bytes),
+again as thermal absorption in *MAC*RES at every TF and TG.  The shape of
+rho(gamma) and its burnup dependence stay B's; only the amplitude is scaled.
+Points at and above 0.72 are untouched (dA = dB = 0 there), as in B.  m is
+derived elsewhere (the pinned-pair core void worth set to the sourced 5 beta,
+card #51); this tool only applies it.  Without --mult the tool is unchanged.
+
+Usage: compo_voidB.py <in _ACompo> <out file> [--check-only] [--mult m]
 """
 import os
 import sys
@@ -213,11 +224,16 @@ def main():
     import void_bracket as vb
     src, dst = sys.argv[1], sys.argv[2]
     check_only = "--check-only" in sys.argv
+    # --mult m: bracket C (card #51); None leaves every line below as it was
+    mult = float(sys.argv[sys.argv.index("--mult") + 1]) if "--mult" in sys.argv else None
+    target = (lambda a, b: b - a) if mult is None else (lambda a, b: mult * b - a)
     lines, recs = parse(src)
     calc_par = tree(lines, recs)
     calcs = calculations(recs)
     D, M, O = vb.dragon(), vb.method_correction(), vb.openmc_full_void()
     print(f"{len(calcs)} calculations, {len(calc_par)} on the tree")
+    if mult is not None:
+        print(f"--mult {mult!r}: target void reactivity m x dRho_B below 0.72 (bracket C, imposed)")
     # nominal fresh point first: the reconstruction check
     for ic, (bu, tf, tg, dca) in sorted(calc_par.items()):
         if bu == 0.0 and abs(tf - 900) < 1 and abs(tg - 750) < 1 and abs(dca - 0.72) < 1e-4:
@@ -226,7 +242,7 @@ def main():
     edits, nedit, worst = {}, 0, 0.0
     for ic, (bu, tf, tg, dca) in sorted(calc_par.items()):
         a, _, b = vb.corrections(bu, dca, D, M, O)
-        delta = b - a
+        delta = target(a, b)
         if abs(delta) < 1e-9:
             continue
         h = homog(lines, recs, calcs[ic])
@@ -265,7 +281,7 @@ def main():
         a, _, b = vb.corrections(bu, dca, D, M, O)
         k0 = kinf(homog(lines, recs, calcs[ic]))
         k1 = kinf(homog(l2, r2, c2[ic]))
-        if abs((1 / k0 - 1 / k1) - (b - a)) > 5e-7:
+        if abs((1 / k0 - 1 / k1) - target(a, b)) > 5e-7:
             bad += 1
     print(f"re-read {dst}: {bad} of {len(calc_par)} points miss their target by > 0.05 pcm")
 

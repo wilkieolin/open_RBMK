@@ -36,7 +36,12 @@ d = read_deck(deckpath)
 haskey(d.fuelstate, "TG") || (d.fuelstate["TG"] = 750.0)
 # the cross-section export for the deck's COMPOs: bracket B fuel (vB65c86e) or production, + cB CPS
 @assert occursin("cB4af83e", stem) "cross sections: the exports carry the cB CPS only"
-xsf = joinpath(ROOT, "tierb", "xs", occursin("vB65c86e", stem) ? "tierb_xs_af4c362b.h5" : "tierb_xs_664b244a.h5")
+# card #51: void bracket C (U4_VOIDBM=1.535, _ACompoVBm1p535, stem "_vC04f758") has its own export.  A stem
+# with a fuel-COMPO key that has no export here stops (it used to fall through to the production export)
+const XSEXPORT = Dict("_vB65c86e" => "tierb_xs_af4c362b.h5", "_vC04f758" => "tierb_xs_08a6a656.h5")
+vkey = match(r"_v[A-Z][0-9a-f]{6}", stem)
+(vkey === nothing || haskey(XSEXPORT, vkey.match)) || error("cross sections: no export registered for fuel COMPO key $(vkey.match)")
+xsf = joinpath(ROOT, "tierb", "xs", vkey === nothing ? "tierb_xs_664b244a.h5" : XSEXPORT[vkey.match])
 ncrclamp = occursin("MACRO LINEAR CLAMP", read(deckpath, String))   # U4_NCRCLAMP decks (patch 0014)
 # B4_CLAMP=1: the same for any deck -- a fuel-map parameter past its COMPO axis (T-FUEL > 2000 K) is
 # held at the axis end, so Doppler stops growing there and the power after it is an UPPER estimate

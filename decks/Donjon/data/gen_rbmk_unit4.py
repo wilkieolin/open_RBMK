@@ -111,6 +111,21 @@ if VOIDB:
     _VSFX = "_vB" + _hl.md5(open(_VBFILE, "rb").read()).hexdigest()[:6]
 else:
     _VSFX = ""
+# U4_VOIDBM=<m> (card #51, void bracket C, IMPOSED, labelled ASSUMPTION): stage
+# _ACompoVBm<m> (tools/compo_voidB.py --mult m: B's whole void dependence below
+# 0.72 g/cm3 scaled by m, m derived so the pinned 0.74 -> 0.02 core void worth
+# is the sourced 5 beta) in place of _ACompoVB.  Keyed "_vC" on the staged
+# file's content, so it can never be served a B deck or cache.  Unset: nothing
+# below changes.
+VOIDBM = os.environ.get("U4_VOIDBM", "")
+if VOIDBM:
+    if not VOIDB:
+        raise SystemExit("U4_VOIDBM needs U4_VOIDB=1")
+    _VBFILE = os.path.join(ROOT, "5.1", "Dragon", "compo",
+                           "_ACompoVBm" + VOIDBM.replace(".", "p"))
+    if not os.path.exists(_VBFILE):
+        raise SystemExit(f"U4_VOIDBM: {_VBFILE} not found; run tools/compo_voidB.py --mult")
+    _VSFX = "_vC" + _hl.md5(open(_VBFILE, "rb").read()).hexdigest()[:6]
 # U4_CPSB=1 stages _CCompoABScB/_CCompoDSPcB (tools/compo_cpsB.py) in place of
 # the ABS and DSP CPS COMPOs: mixture 5 rebuilt as WAT + f (T - WAT) so the
 # core-equivalent A64V supercell carries OpenMC's absorber and displacer worth
@@ -144,6 +159,28 @@ _RD0 = os.environ.get("U4_RODDEPTH", "")
 if _RD0:
     import hashlib as _hl
     _BSFX += "_rd" + _hl.md5(open(_RD0, "rb").read()).hexdigest()[:8]
+# --- Card #36: clustered fresh fuel, a B5 bracket on the burnup placement.
+# U4_FRESH=<blk|alt><n> puts n channels at [PAV] Table 1's freshest group
+# (1.2 MWd/kgU; n = 172 is that group's count) on top of a per-channel
+# U4_BURNMAP, and rescales every other channel by one factor so the core mean
+# is kept exactly (for n = 172 the rest then average the histogram's groups
+# 1-7).  WHERE they go is an ASSUMPTION, stated as a rule: the high-flux region
+# of INSAG-7 Fig. II-7 as printed (sources/derived/insag7_fig_II7_lattice.csv,
+# the pre-AZ-5 01:22:30 field): channels ranked by the figure's value, ties
+# broken by distance to the centroid of every channel at or above the n-th
+# value.  blk: the n top-ranked channels (one compact cluster); alt: the n
+# top-ranked of the lattice parity of the first (fresh never side by side).
+# Keyed on the figure file's content (rule 7).  Off (unset), nothing changes.
+_FR0 = os.environ.get("U4_FRESH", "")
+FRFILE = os.path.join(ROOT, "sources", "derived", "insag7_fig_II7_lattice.csv")
+if _FR0:
+    import hashlib as _hl
+    import re as _re
+    if not _re.fullmatch(r"(blk|alt)[1-9][0-9]*", _FR0):
+        raise SystemExit(f"U4_FRESH={_FR0!r}: want blk<n> or alt<n>")
+    if _BURN0 == "flat":
+        raise SystemExit("U4_FRESH needs a per-channel U4_BURNMAP (e.g. pl<ax>_<ay>)")
+    _BSFX += "_fr" + _FR0 + _hl.md5(open(FRFILE, "rb").read()).hexdigest()[:6]
 # --- Card #44: Unit 4's own rod types and the rod-construction brackets.
 # U4_RODTYPE=fig11 reads sources/derived/unit4_channel_map_fig11.csv
 # (tools/retype_unit4_map.py): the same rows, sites and depths, with the 211 rod
@@ -1064,6 +1101,44 @@ def burnup_list(cells, nx, ny):
     byc = dict(zip(order, pool))
     return [byc[c] for c in cells], why
 
+
+FRESH_BU = 1200.0       # MWd/t: [PAV] Table 1 group 8 (172 assemblies at 1.2 MWd/kgU)
+
+
+def fresh_overlay(cells, ny, bulist):
+    """U4_FRESH (card #36): n channels set to FRESH_BU in Fig. II-7's high-flux region,
+    every other channel scaled by one factor so the core mean is unchanged."""
+    mode, n = _FR0[:3], int(_FR0[3:])
+    val = {(int(r["ix"]), int(r["iy"])): float(r["value"]) for r in csv.DictReader(
+        l for l in open(FRFILE) if not l.startswith("#"))}
+    # the figure file is on the FMAP lattice: ix = i + 1, iy = ny - j for the
+    # generator's padded (i, j) (the mapping tools/a8_tiltfit.py uses)
+    f = [val[(i + 1, ny - j)] for i, j in cells]
+    f = [x if x == x else -1.0 for x in f]          # 3 cells outside the outline (nan) rank last
+    fn = sorted(f, reverse=True)[n - 1]
+    top = [c for c in range(len(cells)) if f[c] >= fn]
+    cx = sum(cells[c][0] for c in top) / len(top)
+    cy = sum(cells[c][1] for c in top) / len(top)
+    order = sorted(range(len(cells)), key=lambda c: (-f[c], (cells[c][0] - cx) ** 2
+                                                     + (cells[c][1] - cy) ** 2, c))
+    if mode == "alt":
+        p0 = sum(cells[order[0]]) % 2
+        order = [c for c in order if sum(cells[c]) % 2 == p0]
+    pick = set(order[:n])
+    if len(pick) != n:
+        raise SystemExit(f"U4_FRESH={_FR0}: only {len(pick)} channels available")
+    tot = sum(bulist)
+    rest = sum(b for c, b in enumerate(bulist) if c not in pick)
+    s = (tot - FRESH_BU * n) / rest
+    out = [FRESH_BU if c in pick else b * s for c, b in enumerate(bulist)]
+    assert abs(sum(out) - tot) < 1e-6 * tot and min(out) > 0.0
+    lo = min(f[c] for c in pick)
+    why = (f"*  U4_FRESH={_FR0}: {n} channels at {FRESH_BU:.0f} MWd/t, "
+           f"{'one compact cluster' if mode == 'blk' else 'one lattice parity'} in Fig. II-7's\n"
+           f"*  high-flux region (values >= {lo:.0f}, centroid i {cx:.1f} j {cy:.1f}); the rest x {s:.5f}.\n"
+           "*  An ASSUMPTION (card #36), a bracket on the unsourced placement.\n")
+    return out, why
+
 DKTOL = os.environ.get("U4_DKTOL", "1.0E-6")
 MAXIT = os.environ.get("U4_MAXIT", "40")
 # U4_DCA: the coolant density fed to the fuel interpolation in the SINGLE-PASS
@@ -1596,6 +1671,9 @@ def main():
                 num[(i, j)] = nfuel
                 cells.append((i, j))
     bulist, buwhy = burnup_list(cells, nx, ny)
+    frwhy = ""
+    if _FR0:
+        bulist, frwhy = fresh_overlay(cells, ny, bulist)
     assert len(bulist) == nfuel
     xebin, xeval, xewhy = xenon_bins(cells, nfuel)
     assert len(xebin) == nfuel and len(xeval) == XEBINS
@@ -1620,7 +1698,8 @@ def main():
         INSTB = (
             # a file: path can be long enough to break the 120-column limit;
             # its basename identifies it and the multipliers are printed below
-            f"*  PER-BUNDLE BURNUP (U4_AXBURN={_axlabel}): each channel's burnup\n"
+            frwhy
+            + f"*  PER-BUNDLE BURNUP (U4_AXBURN={_axlabel}): each channel's burnup\n"
             "*  redistributed along the channel with its average kept exactly.\n"
             "*  A SENSITIVITY, not a sourced profile.  Multipliers bottom to top:\n"
             + "".join("*   " + " ".join(f"{x:.3f}" for x in _axf[i:i + 14]) + "\n"
@@ -1640,7 +1719,8 @@ def main():
             "*  The counts and the values are sourced; the PLACEMENT is not, and no\n"
             "*  spatial map has been found, so it is an assumption whose worth is\n"
             "*  measured by running the variants rather than argued.\n"
-            f"*  mean {sum(bulist)/len(bulist):.0f} MWd/t, range {min(bulist):.0f}"
+            + frwhy
+            + f"*  mean {sum(bulist)/len(bulist):.0f} MWd/t, range {min(bulist):.0f}"
             f" to {max(bulist):.0f}.\n"
             "  INST-BVAL CHAN\n" + _bu)
 
@@ -2350,7 +2430,7 @@ QUIT .
                          "# Generated by gen_rbmk_unit4.py: stage the MULTICOMPOs into the\n"
                          "# scratch run directory, as the A6.4 gate decks do.\n"
                          'src="$1"/../Dragon/compo\n'
-                         + ('cp "$src"/_ACompoVB ./_ACompo || exit 1\n' if VOIDB else
+                         + ('cp "$src"/%s ./_ACompo || exit 1\n' % os.path.basename(_VBFILE) if VOIDB else
                             'cp "$src"/_ACompo . || exit 1\n')
                          + 'cp "$src"/_CCompoWAT . || exit 1\n'
                          + ('cp "$src"/_CCompoABScB ./_CCompoABS || exit 1\n'
