@@ -1,6 +1,6 @@
 ---
 id: 47
-status: doing
+status: done
 priority: High
 blocked_by: []
 tags: [tier-a, tier-b, neutronics, rods, uq]
@@ -79,3 +79,4 @@ void worth: `U4_VOIDB`); #44 (Karpan depths `sources/derived/karpan_vk_fig3_rodd
     - The sourced ~5 β void worth (#37) still lies on the large-excursion side. (by @assistant)
 - 2026-12-26 (review): The table's "cal/g" and mass columns are adiabatic energy (Eadia, `b4_shape_*`), not stored enthalpy; see #34 for the nominal on the hottest-rod basis (166.6 cal/g, 34.3 / 0.95 / 0 t above 120 / 160 / 193 at 7 s). (by @assistant)
 - 2026-12-26 (review, run 2): Trace spot-checked (64.24 P0 at 5.59 s; last line 6.71 s, 24.85 GJ). Carried to #41: rod depths (K) and void worth (A) do not switch the excursion off, alone or together, but the joint corner takes the fuel below 120 cal/g; they straddle the fuel-failure threshold. The fit-header k label flaw (first-lowest-rms line instead of the accepted iterate) is cosmetic and left as is, since the stems digest the file contents. (by @assistant)
+- 2026-12-28: Closed. Runs 1 and 2 stand as fixed-flow (newton) results on the untilted Fig. 11 deck; they rank the brackets (ЛАР displacer, rod depths K, void worth A) and are not the nominal. The scan is not repeated from the #48 nominal: #41's loop-mode Morris screening covers the same inputs, with the axial burnup profile added as a first-rank one. (by @assistant)

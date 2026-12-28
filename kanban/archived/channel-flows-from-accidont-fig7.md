@@ -1,6 +1,6 @@
 ---
 id: 45
-status: todo
+status: done
 priority: High
 blocked_by: []
 tags: [tier-a, tier-b, th, loop, sourcing]
@@ -246,3 +246,4 @@ nominal channel flow; DREG `dreg_0123_mfcc.csv` for the total at 01:23.
   t = 7.00 s with 0 loose steps; 53-54 converges there behind its own valve throat. The fixed-pressure newton failure above is
   specific to that path, where the channel's inlet flow is held fixed. The prop-against-fig7 B4 comparison still needs either a newton fix or a
   loop run of a prop deck with the same rod types and tilt (`a8_fit_pchan_f11pl1p7_0p8.txt` now exists for one). (by @assistant)
+- 2026-12-28: `U4_FLOW=fig7` is in the nominal (#48, owner decision). Its effect against power-proportional flow in loop mode: peak unchanged (50.61 against 50.56 P0), energy −6 %, DCAmin at t = 0.01 s 0.44 against 0.64. The `U4_F7X=nbr` and `U4_F7TOT=fig7` brackets and the Fig. 7 rod-site conflicts go to #41. The fixed-flow newton comparison is not made and will not be (#30). Closed. (by @assistant)
