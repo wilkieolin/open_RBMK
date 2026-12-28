@@ -1,6 +1,6 @@
 ---
 id: 50
-status: doing
+status: done
 priority: High
 blocked_by: []
 tags: [tier-b, loop, th]
@@ -110,3 +110,4 @@ takes a speed), `test/loop_setup.jl` (`infer_rundown`), `test/b3b_loop_core.jl`,
     - One loop AZ-5 run: done, compared with `infer_rundown` (#27). A `LOOP_WREC=1` run exists only on the untilted base deck (`…pc99b7f3…_cB4af83e_tbd0`: 85.35 P0 at 6.02 s, 31.02 GJ, against that deck's `infer_rundown` 79.96 P0 at 5.90 s, 31.39 GJ). It is not on the tilted deck, so there is no like-for-like third column.
     - `LOOP_WREC` is **not** retired: the split is unexplained under both boundary conditions. Left for the owner. Status stays `doing` pending that decision. (by @assistant)
 - 2026-12-27 (review): Branch merged to `main`. The driver diff was read (option off adds nothing to the pre-run key; `src/` untouched); the numbers are the worker's and were not rerun. Reading: Fig. 15's speed and the model's pump curve cannot both hold. At hsh 1.2 the prescribed speed stalls pumps 3 and 4 (0.08 / 0.21 against DREG's 5.6–6.0 thousand m³/h each), which the record contradicts; the inferred speed (0.978) keeps the per-pump flows but gives −1.2 % against the recorded −12 / −14 %. So the nominal stays `infer_rundown`, `LOOP_PSPEED=nom` becomes a B5 bracket on the pump boundary condition (effect on the tilted deck: peak 94.4 → 107.2 P0, E(7 s) 37.5 → 39.3 GJ, mass above 120 cal/g 1.97 → 3.84 t), and `LOOP_WREC` is kept. Not done: the `lo` variant; a homologous pump curve at reduced speed (the hsh bracket 1.1–1.5 is the only handle, and hsh 1.5 logged 142 header-closure warnings). Left in `doing` for the owner's decision on whether to close as a bracket. (by @assistant)
+- 2026-12-28 (owner decision): Closed as a bracket. The nominal keeps `infer_rundown`; `LOOP_PSPEED` (`nom` 0.786, range `lo` 0.77 – `hi` 0.84 at AZ-5) is a B5 input, ASSUMPTION that all four run-down pumps follow MCP-13. No pump-curve model is built; the per-pump split in DREG stays an unexplained check. (by @assistant)
