@@ -35,7 +35,7 @@ further incident records or documents will be found: an input the sources on dis
 ASSUMPTION with a bracket, not a research question. The post-AZ-5 drum and flow record is an unexplained check
 (#29 closed; no fuel-dispersal model). INSAG-7 Fig. II-7 is taken as printed (#28 closed).
 
-Order: #27 (done) → #48 (the new nominal: as-printed tilt on Fig. 11 rod types) and, beside them, #31
+Order: #27, #48 done (the nominal is in "How to run") and, beside them, #31
 (#30 and #34 closed), #45 (measured channel flows), #47 run 2, #46 (1983 start-up act) → close #32,
 #35, #37, #36 as brackets → #41 Morris. The real-time line is #42 (GPU thermal-hydraulics, ~1000x) → #49
 (detectors) → #43 (panel).
@@ -106,6 +106,15 @@ Order: #27 (done) → #48 (the new nominal: as-printed tilt on Fig. 11 rod types
 | `kanban/`, `docs/history/` | tracking; retired plans and the frozen log |
 
 ## How to run (Tier B)
+
+**The nominal deck (owner, 2026-12-28; card #48):** Unit 4's own rod types (Fig. 11), the as-printed tilt
+`pl1p7_0p8` with the axial burnup refitted under it, measured channel flows (`U4_FLOW=fig7`):
+`rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_rt9f0a8f`
+(built by `tools/nominal_fig11_tilt_fig7.sh`). Loop mode, `DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1`: 50.61 P0 at
+6.27 s, 20.49 GJ at 7 s, hottest rod 88.9 cal/g, no fuel past 120 cal/g. The excursion is very sensitive to the
+axial burnup profile (a 0.56 % refit moved the peak from 83 to 51 P0): an axial file must be refitted under the
+burnup map it is used with, and its fit uncertainty is a first-rank B5 input. The stems below are earlier
+reference decks (Tier A band, newton verification), not the nominal.
 
 The band-B AZ-5 deck stem:
 `rbmk_unit4_a7_acco668_pc99b7f3_dev_axf527ca_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e`.

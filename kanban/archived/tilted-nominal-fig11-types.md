@@ -1,6 +1,6 @@
 ---
 id: 48
-status: todo
+status: done
 priority: High
 blocked_by: []
 tags: [tier-a, tier-b, neutronics, rods, loop]
@@ -360,3 +360,4 @@ old rod types; the only Fig. 11 deck is untilted. The nominal for B5, B6 and Tie
     - scratch: `~/rbmk_logs/card48c/`: `scratch/`, `regen.{sh,log}`, `ramps.{sh,log}`, `ramp_R1…R5_*.log`, `shape_R*/`, `axcmp.py`, `axcmp_t0*.txt`, `static_axial.txt`, `pchan_cmp.{py,txt}`, `t0_and_loop.{sh,log}`, `t0.log`, and the log `~/rbmk_logs/card48c_tilt_ax980_loop.log`.
     - No Tier B source, generator or `sources/` file was changed. (by @assistant)
 - 2026-12-27 (review): Peak and end line of (c) spot-checked against the trace. Reading: a refit that changes the axial burnup by at most 0.56 % (well inside what Fig. II-9 can fix: both fits sit at rms 0.019) moves the peak by 39 % and the energy by 33 %, through the top-of-core shape and 20 pcm of static ramp worth. The excursion is that sensitive to the axial burnup profile, so the profile's fit uncertainty is a first-rank B5 input (carried to #41), beside the rod depths, void worth and ЛАР displacer. The consistent state is (a)/the fig7 nominal: the axial file fitted under the same burnup map it is used with (static rms 0.0193 against 0.0286 for the unrefitted file; the independent ДКЭв rms 0.057 against 0.066). #27's deck was never refitted under its tilt (static rms 0.0546), so its 94.4 P0 is on an inconsistent axial state. Adoption of the fig7 nominal is put to the owner. (by @assistant)
+- 2026-12-28 (owner decision): The refitted, measured-flow deck is adopted as the nominal: `rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_rt9f0a8f`, loop mode, 50.61 P0 at 6.27 s, 20.49 GJ, hottest rod 88.9 cal/g, no fuel past 120 cal/g. The central prediction is therefore no fuel failure by the enthalpy criteria within 7 s, with failure inside the uncertainty band (#41). Written into `CLAUDE.md`. Still confounded and left to #41: rod types against tilt size in the comparison with #27. Closed. (by @assistant)
