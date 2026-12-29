@@ -111,3 +111,20 @@ own void worth, not fitted to any post-AZ-5 quantity. The post-AZ-5 record stays
   - **C is slower than the nominal until 6 s** (13.4 against 21.0 P0 at 5 s) and overtakes it there. Inference, not checked node by node: the rods first cut power in the boiling upper core, where a stronger void effect costs more reactivity as the void collapses; the gain comes once the bottom, where the power goes, starts to boil.
   - **The drums do not move**: +0.14 / +0.31 kgf/cm² on the nominal at 7 s, against a DREG shortfall of 4.4 / 6.6. The void worth does not explain the drum-pressure record inside 7 s.
   - **The 7 s window no longer contains the outcome.** Continued from the step-700 checkpoint to 9 s with the same settings (`B4_RESUME=1`, 900 steps; rods keep moving at 40 cm/s; log `~/rbmk_logs/card51_voidC_loop_to9s.log`). Result in the next entry. (by @assistant)
+- 2026-12-29 (continuation): **5 β passes the 120 cal/g level and stops short of 160: the hottest rod levels near 149 cal/g. The continuation stopped at 7.94 s on a failed channel solve.**
+  - Run: `B4_RESUME=1`, 900 steps asked, same settings, resumed from `b4_loop_ckpt_88a8096ebad5.jls` at step 700 (log `~/rbmk_logs/card51_voidC_loop_to9s.log`). The resume rewrote `b4_fuel_*`, `b4_fuelhot_*`, `b4_shape_*` and `b4_pw_*` from 7.01 s on; their 0–7 s rows are in `<dump>/to7s/`. `b4_trace_*` and `b4_loop_*` are whole.
+  - **Stop:** step 794 (7.94 s), `ColFailure` "newton: line search failed" in channel 659 after the loop path's retries; dump `b4_loop_colfail_t7.94.jls`. The channel has cells at void 1.0 beside cells at 0.88. No setting was changed to get past it. The last good step is 7.93 s.
+
+    | t, s | P/P0 | E, GJ | T-FUEL max, K | hottest rod, cal/g | mass past 120 cal/g (rod basis), t |
+    |---|---|---|---|---|---|
+    | 7.00 | 139.7 | 28.81 | 1683 | 118.6 | 0 |
+    | 7.03 | | | | 120.5 | first crossing |
+    | 7.25 | 117.1 | 35.32 | 1803 | 132.3 | 3.0 |
+    | 7.50 | 86.8 | 40.40 | 1871 | 141.1 | 9.3 |
+    | 7.75 | 60.7 | 44.06 | 1906 | 146.5 | 13.7 |
+    | 7.93 | 47.4 | 45.99 | 1917 | 148.9 | 15.5 (of 226.6) |
+
+  - Nothing passes 160 cal/g. At 7.93 s the hottest rod gains 0.1 cal/g per step with the power falling 1.3 % per step, so it is levelling at about 149–150 cal/g. The clamp (2000 K) is never reached. No clad past 700 °C (max 445 °C), no dry node.
+  - Adiabatic energy at 7.93 s: max 208 cal/g; 75.5 / 46.0 / 11.7 / 0 t past 60 / 100 / 160 / 240.
+  - Drums at 7.93 s: L 73.08 (DREG 75.12), R 77.77 (DREG 87.82) kgf/cm².
+  - **Reading.** The sourced 5 β turns the nominal's mild excursion (51 P0, 88.9 cal/g) into one of 141 P0 that puts 7 % of the fuel past 120 cal/g, the lowest failure level tabulated, and none past 160. It is still not prompt critical (period 0.60 s). Void worth is a first-rank B5 input beside the axial burnup profile; whether C or B is the panel's default is the owner's call. (by @assistant)
