@@ -89,3 +89,25 @@ own void worth, not fitted to any post-AZ-5 quantity. The post-AZ-5 record stays
     - modified: `tools/compo_voidB.py` (`--mult`), `decks/Donjon/data/gen_rbmk_unit4.py` (`U4_VOIDBM`, two additive hunks), `tools/tierb_export_xs.py` (`--fuel`), this card;
     - gitignored products: `5.1/Dragon/compo/_ACompoVBm1p50`, `_ACompoVBm1p535`; decks `rbmk_unit4_a7_fig7_nvf_d0{74,02}_…_{vB65c86e,vC04f758,vCb2145d}_…`, the C kinetic deck and its `_tbd0` deck, `tierb/xs/<C stem>_tbd0/`, `tierb/xs/tierb_xs_08a6a656{,.h5}`, the two ramp decks `rbmk_unit4_core_dev_ax54124b_vC04f758_…`;
     - scratch: `~/rbmk_logs/card51/`. (by @assistant)
+- 2026-12-29: **Driver fixed, loop run done to 7 s. 5 β nearly triples the peak, and the run ends at the peak with the hottest rod at 118.6 cal/g and rising.**
+  - **Driver** (commit 65af591, by the controller): `b4_coupled.jl` now takes the cross-section export from an explicit map of fuel-COMPO keys (`_vB65c86e` → `tierb_xs_af4c362b.h5`, `_vC04f758` → `tierb_xs_08a6a656.h5`, no key → `tierb_xs_664b244a.h5`) and stops on an unregistered key. Not checked by a byte-identity run; every existing stem carries `_vB65c86e`, `_vC04f758` or no key (the m = 1.5 stem `_vCb2145d` now stops, as intended). The run's log line 2 confirms `tierb_xs_08a6a656.h5`. `test/kin_cpu_bench.jl:19` still has the old ternary.
+  - **Run:** stem `rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vC04f758_cB4af83e_bpl1p7_0p8_rt9f0a8f`, loop, `DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1`, 700 steps of 0.01 s; log `~/rbmk_logs/card51_voidC_loop.log`; outputs `b4_*_dt0.01_loop_h1.2_v296_q34_tau3_cl.*` (copies of the 7 s files in `<dump>/to7s/`). It ran all 700 steps: no failed column, no loose step, clamp never reached (TFmax 1683 K).
+
+    | | nominal (B, 3.33 β) | C (5.00 β) |
+    |---|---|---|
+    | peak P/P0 | 50.61 at 6.27 s | **141.29 at 6.93 s** (139.7 at 7.00 s: the run ends on the peak) |
+    | P/P0 at 3 / 4 / 5 / 6 / 6.5 / 7 s | 3.03 / 8.77 / 21.0 / 47.9 / 47.8 / 33.6 | 2.50 / 6.38 / 13.4 / 48.1 / 105.0 / 139.7 |
+    | E at 5 / 6 / 7 s, GJ | 4.56 / 11.43 / 20.49 | 3.34 / 8.47 / 28.81 |
+    | fastest d ln P/dt (0.2 s window) | 1.29 /s at 3.18 s (period 0.77 s) | 1.65 /s at 6.28 s (period 0.60 s) |
+    | Kv, Kr, Kz at 7 s | 4.32, 1.55, 2.80 | 4.22, 1.57, 2.71 |
+    | hottest rod at 7 s, cal/g (bundle) | 88.9 (86.8) | **118.6 (115.8)**, rising about 7.5 cal/g per 0.1 s |
+    | fuel mass past 120 / 160 / 193 cal/g (rod basis) | 0 / 0 / 0 | 0 / 0 / 0 at 7 s |
+    | Eadia max, cal/g; mass past 60 / 100 | 93.9; 23.5 t / 0 | 133.5; 48.1 t / 12.3 t |
+    | T-FUEL max, K; clad max, °C | 1377; 380 | 1683; 421 |
+    | drums at 7 s, kgf/cm² (DREG L 74.00, R 80.10) | L 69.44, R 73.20 | L 69.58, R 73.51 |
+    | total flow at 7 s, kg/s L / R | 5619 / 5591 | 5386 / 5351 |
+
+  - **Not prompt critical**: the fastest period is 0.60 s; the rise is a delayed-supercritical one, steeper and later than the nominal's.
+  - **C is slower than the nominal until 6 s** (13.4 against 21.0 P0 at 5 s) and overtakes it there. Inference, not checked node by node: the rods first cut power in the boiling upper core, where a stronger void effect costs more reactivity as the void collapses; the gain comes once the bottom, where the power goes, starts to boil.
+  - **The drums do not move**: +0.14 / +0.31 kgf/cm² on the nominal at 7 s, against a DREG shortfall of 4.4 / 6.6. The void worth does not explain the drum-pressure record inside 7 s.
+  - **The 7 s window no longer contains the outcome.** Continued from the step-700 checkpoint to 9 s with the same settings (`B4_RESUME=1`, 900 steps; rods keep moving at 40 cm/s; log `~/rbmk_logs/card51_voidC_loop_to9s.log`). Result in the next entry. (by @assistant)

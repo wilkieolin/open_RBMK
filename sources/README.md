@@ -319,7 +319,7 @@ top-entry absorber, all in the top 0.8 m).
 
 **Derived search notes (cards #32, #35, #37, 2026-12-25; sources on disk only).**
 - `derived/flow_drop_search.md` (#32): the pre-AZ-5 flow drop and pump inputs; uses [ACC] Fig. 15 (`accidont/picture215.JPG`, TG-8 / MCP-13 run-down oscillograms).
-- `derived/void_worth_definitions.md` (#37): the "~5 β" void worth by definition and state; the A / B / C bracket.
+- `derived/void_worth_definitions.md` (#37): the "~5 β" void worth by definition and state; the A / B / C bracket. Member C is the sourced 5 β imposed (card #51): `U4_VOIDBM=1.535` on B's void correction, computed to give 5.00 β on the nominal family (whose own worth is 3.33 β); an imposed value, labelled ASSUMPTION, not a fit to the transient.
 - `derived/chf_postchf_correlations.md` §6.1 (#35): gap status; [KM0011] Appendix C used to check [GRO06T] at 6–7 MPa.
 
 **Derived for the loop model (card #50, 2026-12-26).**
