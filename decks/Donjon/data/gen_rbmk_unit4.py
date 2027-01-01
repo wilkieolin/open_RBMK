@@ -176,11 +176,30 @@ FRFILE = os.path.join(ROOT, "sources", "derived", "insag7_fig_II7_lattice.csv")
 if _FR0:
     import hashlib as _hl
     import re as _re
-    if not _re.fullmatch(r"(blk|alt)[1-9][0-9]*", _FR0):
-        raise SystemExit(f"U4_FRESH={_FR0!r}: want blk<n> or alt<n>")
+    if not _re.fullmatch(r"(blk|alt|spr|per)[1-9][0-9]*", _FR0):
+        raise SystemExit(f"U4_FRESH={_FR0!r}: want blk<n>, alt<n>, spr<n> or per<n>")
     if _BURN0 == "flat":
         raise SystemExit("U4_FRESH needs a per-channel U4_BURNMAP (e.g. pl<ax>_<ay>)")
-    _BSFX += "_fr" + _FR0 + _hl.md5(open(FRFILE, "rb").read()).hexdigest()[:6]
+    if _FR0[:3] in ("blk", "alt"):
+        _BSFX += "_fr" + _FR0 + _hl.md5(open(FRFILE, "rb").read()).hexdigest()[:6]
+    else:
+        # spr/per read no data file: the placement is a pure function of the
+        # channel map (keyed by the stem's other parts) and the rule below
+        _BSFX += "_fr" + _FR0 + "d1"
+# U4_FRESH=spr<n> / per<n> (card #36, 2027-01-01): the same n fresh channels
+# DISPERSED, as isolated channels, by a stated deterministic rule (no seed):
+# greedy farthest-point sampling on the channel lattice (Euclidean distance in
+# lattice pitches), started from the candidate channel nearest the centroid of
+# all fuel channels, each next pick the candidate whose distance to the nearest
+# pick is largest, ties to the fewest picks within 2.83 pitches (sqrt 8), then
+# to the lowest channel number.  spr: every fuel channel
+# is a candidate (spread evenly over the whole core).  per: only the outer 25 %
+# of fuel channels by distance from that centroid (ties to the higher channel
+# number), following GRS-121 p. 60 (75 % of the fuel, mainly central, at 12-15
+# MWd/kg), and only the lattice parity (i + j mod 2) with more channels in that
+# band (ties even), since the band is too thin for the plain rule to keep 172
+# apart; the 25 % share is read from that sentence, the start point, the metric
+# and the parity are ASSUMPTIONS.  No two fresh channels may share a side (checked).
 # --- Card #44: Unit 4's own rod types and the rod-construction brackets.
 # U4_RODTYPE=fig11 reads sources/derived/unit4_channel_map_fig11.csv
 # (tools/retype_unit4_map.py): the same rows, sites and depths, with the 211 rod
@@ -1109,6 +1128,8 @@ def fresh_overlay(cells, ny, bulist):
     """U4_FRESH (card #36): n channels set to FRESH_BU in Fig. II-7's high-flux region,
     every other channel scaled by one factor so the core mean is unchanged."""
     mode, n = _FR0[:3], int(_FR0[3:])
+    if mode in ("spr", "per"):
+        return fresh_dispersed(cells, bulist, mode, n)
     val = {(int(r["ix"]), int(r["iy"])): float(r["value"]) for r in csv.DictReader(
         l for l in open(FRFILE) if not l.startswith("#"))}
     # the figure file is on the FMAP lattice: ix = i + 1, iy = ny - j for the
@@ -1138,6 +1159,57 @@ def fresh_overlay(cells, ny, bulist):
            f"*  high-flux region (values >= {lo:.0f}, centroid i {cx:.1f} j {cy:.1f}); the rest x {s:.5f}.\n"
            "*  An ASSUMPTION (card #36), a bracket on the unsourced placement.\n")
     return out, why
+
+def fresh_dispersed(cells, bulist, mode, n):
+    """U4_FRESH=spr<n>|per<n> (card #36): n isolated fresh channels by greedy
+    farthest-point sampling (rule stated where U4_FRESH is parsed); every other
+    channel scaled by one factor so the core mean is unchanged."""
+    nc = len(cells)
+    cx = sum(c[0] for c in cells) / nc
+    cy = sum(c[1] for c in cells) / nc
+    r2 = [(c[0] - cx) ** 2 + (c[1] - cy) ** 2 for c in cells]
+    if mode == "spr":
+        cand = list(range(nc))
+    else:
+        nper = -(-nc // 4)                              # ceil(25 %)
+        cand = sorted(sorted(range(nc), key=lambda c: (-r2[c], -c))[:nper])
+        # the band is too thin for plain farthest-point sampling to keep n
+        # channels apart, so per takes one lattice parity of it (the one with
+        # more channels; ties even): fresh channels then meet at corners at most
+        par = [[c for c in cand if sum(cells[c]) % 2 == q] for q in (0, 1)]
+        cand = par[1] if len(par[1]) > len(par[0]) else par[0]
+    if n > len(cand):
+        raise SystemExit(f"U4_FRESH={_FR0}: only {len(cand)} candidate channels")
+    first = min(cand, key=lambda c: (r2[c], c))
+    pick = [first]
+    dmin = {c: (cells[c][0] - cells[first][0]) ** 2 + (cells[c][1] - cells[first][1]) ** 2
+            for c in cand}
+    crowd = {c: int(dmin[c] <= 8) for c in cand}       # picks within 2.83 pitches
+    while len(pick) < n:
+        nxt = max((c for c in cand if c not in pick), key=lambda c: (dmin[c], -crowd[c], -c))
+        pick.append(nxt)
+        for c in cand:
+            d = (cells[c][0] - cells[nxt][0]) ** 2 + (cells[c][1] - cells[nxt][1]) ** 2
+            if d < dmin[c]:
+                dmin[c] = d
+            if d <= 8:
+                crowd[c] += 1
+    sp = min((cells[a][0] - cells[b][0]) ** 2 + (cells[a][1] - cells[b][1]) ** 2
+             for k, a in enumerate(pick) for b in pick[k + 1:])
+    if sp < 2:
+        raise SystemExit(f"U4_FRESH={_FR0}: two fresh channels share a side")
+    pick = set(pick)
+    tot = sum(bulist)
+    rest = sum(b for c, b in enumerate(bulist) if c not in pick)
+    s = (tot - FRESH_BU * n) / rest
+    out = [FRESH_BU if c in pick else b * s for c, b in enumerate(bulist)]
+    assert abs(sum(out) - tot) < 1e-6 * tot and min(out) > 0.0
+    why = (f"*  U4_FRESH={_FR0}: {n} isolated channels at {FRESH_BU:.0f} MWd/t, farthest-point spread\n"
+           f"*  over {'the whole core' if mode == 'spr' else 'one lattice parity of the outer 25 % of channels'}"
+           f" (closest pair {sp ** 0.5:.2f} pitches); the rest x {s:.5f}.\n"
+           "*  An ASSUMPTION (card #36), a bracket on the unsourced placement.\n")
+    return out, why
+
 
 DKTOL = os.environ.get("U4_DKTOL", "1.0E-6")
 MAXIT = os.environ.get("U4_MAXIT", "40")

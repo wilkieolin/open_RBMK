@@ -75,3 +75,59 @@ the sources (placement worth up to +10 860 pcm). Enters B5 as an uncertain input
     - Scratch: `~/rbmk_logs/card36/` (`gen_new.py`, `gen_tree_1735.py`, `regen{,2}.{sh,log}`, `probe.{sh,log}`, `t0_probe_*.log`, `tiltprobe.{sh,log}`, `tilt_blk172/`, `tilt_alt172/`, `t0score.sh`, `frcheck.py`, `frpow.py`, `scratch/`).
     - No Tier B source, `sources/` file or derived file was created or changed, so nothing new is registered. (by @assistant)
 - 2026-12-28 (review): Not rerun; the worker's numbers stand as reported. The clustered placement the card proposed is refuted by the pre-AZ-5 record (Kr 7.5–11.8 against 2.0; Fig. II-7 r 0.52–0.63 against 0.914) and contradicts GRS-121's order (high burnup central), so no clustered bracket deck goes to #41. The `U4_FRESH` option is kept (off = byte-identical). Noted for the owner: the nominal's burnup map is radially uniform at 10.9 MWd/kg plus the planar tilt, with no fresh assemblies at all, while [PAV] has 172 at 1.2 and the rest averaging 12.0. A dispersed placement (isolated fresh assemblies spread over the core, mean preserved) is not built; it would need one t = 0 dump scored against Kr 2.0 and a void-worth calculation, since the void worth of a 12.0 / 1.2 mixture need not equal that of uniform 10.9. (by @assistant)
+- 2027-01-01: **Dispersed fresh fuel probed (owner-approved). Neither member survives the pre-AZ-5 record. On the better member (whole-core spread) the full-core void worth is 3.391 β, against the nominal's 3.332 β: +31 pcm (+1.8 %), nowhere near the sourced 5 β.** No tilt, axial or other refit was done. No loop or coupled transient was run.
+  - **Placement rules** (generator `U4_FRESH=spr<n>` / `per<n>`; n = 172, [PAV] group 8 at 1.2 MWd/kgU; every other channel scaled by one factor so the core mean stays 10.9 MWd/kgU; the nominal's tilt `pl1p7_0p8` stays underneath).
+    - Both use greedy farthest-point sampling on the channel lattice. Distance is Euclidean, in pitches. It starts from the candidate nearest the centroid of all fuel channels. Each next pick is the candidate farthest from its nearest pick. Ties go to the fewest picks within 2.83 pitches (√8), then to the lowest channel number. No random seed.
+    - `spr`: every fuel channel is a candidate (spread evenly over the whole core). Closest pair 2.24 pitches. The rest × 1.10285, so they average 12.0 MWd/kgU (max 12.25).
+    - `per`: only the outer 25 % of fuel channels by radius from that centroid (416 channels, r > 21.3 pitches), following GRS-121 p. 60. Within that band, only the lattice parity with more channels. Plain farthest-point sampling put two fresh channels side by side there (the generator checks this and stopped), so the parity restriction is needed. Closest pair 1.41 pitches (corners only). The rest × 1.10279.
+    - ASSUMPTIONS: the start point, the metric, the tie-breaks and the parity. The 25 % share is read from GRS-121's "approx. 75 %". The stem key is `_fr<mode><n>d1` (no data file is read; `d1` is the rule's version).
+    - Placement statistics (`~/rbmk_logs/card36/frcheck.py`):
+      - spr: inner 75 % mean 10.93, outer 25 % mean 10.80 MWd/kgU;
+      - per: inner 12.02, outer 7.55 (GRS-121's order).
+      - Both: 50 % of channels in 12–15 MWd/kgU (GRS-121 says about 75 %; [PAV] groups 1–3 give 76 %, but this option scales one tilted map and does not reproduce the histogram's spread).
+  - **Off = byte-identical** (`~/rbmk_logs/card36b/regen.sh`, `regen.log`; new generator in a scratch tree, `cmp` against the tree's decks). 8 decks, `.don` and `.don.access`, 16 of 16 identical:
+    - the nominal (md5 6432c595c812);
+    - the untilted Fig. 11 deck `…pc9f6a01…` (6f791e357114);
+    - the static device deck `rbmk_unit4_core_dev_ax54124b_…_bpl1p7_0p8_rt9f0a8f` (db0d21de9f7f);
+    - `_frblk1724934c6` (352a173ba498) and `_fralt1724934c6` (29467cc5f250);
+    - the #51 void pair `nvf_d074` (0965759c98c6) and `nvf_d002` (666983610d16);
+    - the bracket-C kinetic deck `_vC04f758` (22eeef24b595).
+  - **t = 0 probes** (nominal inputs plus `U4_FRESH`, axial `ax54124b` not refitted; `~/rbmk_logs/card36b/probe.sh`, `probe.log`, `t0_probe_*.log`; dumps 15:52 and 15:57, each after its deck). Scored with #36's own scripts (`~/rbmk_logs/card36b/score.sh` calls `card36/t0score.sh`, `frpow.py`, `frcheck.py`; `score.txt`):
+
+    | t = 0 | **nominal** | spr172 (whole core) | per172 (peripheral) |
+    |---|---|---|---|
+    | coupled k (DONJON) | 1.031143 | 1.030088 | 1.031175 |
+    | channel Kr (Ref. [28]: 2.0); bundle Kv | **1.683; 2.43** | 2.552; 3.84 | 5.686; 8.86 |
+    | Fig. II-7 as printed: r, rms | **0.914, 15.5 %** | 0.698, 32.2 % | 0.020, 112 % |
+    | Fig. 8 ДКЭр identity: r (inner r) | **0.824 (0.457)** | 0.620 (0.112) | −0.216 (−0.441) |
+    | ДКЭв 12-string rms; string levels r | **0.056; 0.134** | 0.057; −0.116 | 0.100; −0.254 |
+    | Fig. II-9 rms (coupled, core axial); upper/lower | **0.0219; 1.41** | 0.0396; 1.48 | 0.0930; 1.62 |
+    | power share of the 172 fresh channels (mean P/⟨P⟩) | (none) | 12.5 % (1.21) | 18.8 % (1.81) |
+    | channels with P/⟨P⟩ > 2 | 0 | 18 | 265 |
+
+    - The hottest channel is a fresh one in both (spr: ch 404, p 2.55; per: ch 159, p 5.69).
+    - Check on the score: Fig. II-7 is a flux map and the score compares channel power. Against channel flux instead (`FLUX-AV`, `~/rbmk_logs/card36b/fluxcmp.py`, `fluxcmp.txt`) the r values are the same: nominal 0.916, spr 0.717, per 0.047. The drop is not a power-to-flux artefact.
+  - **Survival.**
+    - spr172 does not survive. Its Kr of 2.55 is on the far side of Ref. [28]'s 2.0 from the nominal's 1.68, and 0.55 away against the nominal's 0.32. Fig. II-7 r falls from 0.914 to 0.698 and its rms doubles. Fig. 8 r falls from 0.824 to 0.620 (inner r from 0.457 to 0.112). The ДКЭв string levels lose their (weak) correlation.
+    - An axial refit could repair the Fig. II-9 line. It does not act on the radial scores. #36's tilt fit showed the planar tilt has no leverage on local burnup cuts.
+    - per172 does not survive by a wide margin: Kr 5.7, no correlation with Fig. II-7 or Fig. 8. Packing 172 fresh channels into one parity of the outer band drops the band's mean to 7.5 MWd/kgU, and the flux follows it, as with alt172.
+  - **Full-core void worth, spr172** (#51's procedure unchanged: static A7 decks, `U4_VOIDFB=0`, `U4_DCA=0.74 / 0.02`, Δρ = 1/k₀ − 1/k₁, β 0.00529; `~/rbmk_logs/card36b/genw.sh` is #51's `genw.sh` with `U4_FRESH` added; `void.sh`, `void.log`; DONJON via #51's `donrun.sh`):
+    - `rbmk_unit4_a7_fig7_nvf_d074_acco668_f7ea89d9_dev_ax54124b_vB65c86e_cB4af83e_bpl1p7_0p8_frspr172d1_rt9f0a8f`: k 1.030161;
+    - `…nvf_d002…_frspr172d1_rt9f0a8f`: k 1.049558;
+    - **worth 1794.0 pcm = 3.391 β**. Nominal family (#51's existing results, not re-run): 1.031259 / 1.050354, 1762.9 pcm = 3.332 β.
+    - Reading: raising 90 % of the fuel from 10.9 to 12.0 MWd/kgU and adding 10 % at 1.2 moves the void worth by +1.8 %. The histogram's mixture closes about 3.5 % of the gap to 5 β (1.67 β). per172's worth was not computed: it is refuted and it was not the better member.
+  - **Static AZ-5 ramp, spr172** (#51's `a8_ramp.py 0 160`, `A8_USP=0 U4_PBUND=1`, nominal axial file **not refitted**; `~/rbmk_logs/card36b/ramp.sh`, `ramp_spr172.log`, shapes in `shape_spr172/`):
+    - k 1.026368 → 1.031276, **+475.9 pcm** at 160 cm, against the nominal family's +501.6 pcm (k₀ 1.027393).
+    - This is indicative only. The static 0 cm shape scores rms **0.0318** against Fig. II-9 (`axstat.py`, `axstat.txt`), against 0.0193 for the nominal family (the same script reproduces 0.0193 on #51's `shape_C`).
+  - **Axial refit: required** by the project rule. The burnup map changed, and the numbers confirm it: the static rms goes from 0.0193 to 0.0318.
+    - Not done. Cost, from #48's refit (`~/rbmk_logs/card48/fit/log.txt`, about 26 s per static solve, 70 solves): about 30–40 min of DONJON. Then a new kinetic deck and t = 0 dump (5 min), and a loop run (4–6 h, about 10 GB).
+    - The refit would change the axial shape only. It would leave the radial refutation above in place.
+  - **Files.**
+    - Committed: `decks/Donjon/data/gen_rbmk_unit4.py` (`U4_FRESH=spr<n>|per<n>`, `fresh_dispersed`) and this card.
+    - Gitignored products:
+      - decks `rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_fr{spr,per}172d1_rt9f0a8f.don*` and their `_tbd0` decks;
+      - the two `nvf_d0{74,02}…_frspr172d1…` decks;
+      - the ramp decks `rbmk_unit4_core_dev_ax54124b_vB65c86e_cB4af83e_bpl1p7_0p8_rd{1757770f,6026e049}_frspr172d1_rt9f0a8f`;
+      - dumps `tierb/xs/<stem>_tbd0/` for spr172 and per172 (675 MB each, deletable).
+    - Scratch: `~/rbmk_logs/card36b/`.
+    - No `sources/` file or Tier B source was changed. (by @assistant)
