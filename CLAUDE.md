@@ -35,6 +35,10 @@ further incident records or documents will be found: an input the sources on dis
 ASSUMPTION with a bracket, not a research question. The post-AZ-5 drum and flow record is an unexplained check
 (#29 closed; no fuel-dispersal model). INSAG-7 Fig. II-7 is taken as printed (#28 closed).
 
+**Prompt criticality is not a requirement (owner, 2027-01-01).** It was never measured, and reaching it may depend on
+phase changes, channel damage and material relocation that this model does not represent. A significant excursion
+with fuel past the failure levels is the target; do not tune or add physics to reach prompt criticality.
+
 Order: #27, #48 done (the nominal is in "How to run") and, beside them, #31
 (#30 and #34 closed), #45 (measured channel flows), #47 run 2, #46 (1983 start-up act) → close #32,
 #35, #37, #36 as brackets → #41 Morris. The real-time line is #42 (GPU thermal-hydraulics, ~1000x) → #49
