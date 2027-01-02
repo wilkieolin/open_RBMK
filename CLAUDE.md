@@ -41,7 +41,7 @@ with fuel past the failure levels is the target; do not tune or add physics to r
 
 Order: #27, #48 done (the nominal is in "How to run") and, beside them, #31
 (#30 and #34 closed), #45 (measured channel flows), #47 run 2, #46 (1983 start-up act) → close #32,
-#35, #37, #36 as brackets → #41 Morris. The real-time line is #42 (GPU thermal-hydraulics, ~1000x) → #49
+#35, #37 as brackets (#36 closed with no placement bracket, #51 closed: 5 β is the default) → #41 Morris. The real-time line is #42 (GPU thermal-hydraulics, ~1000x) → #49
 (detectors) → #43 (panel).
 
 ## Machine and process rules (hard)
@@ -111,11 +111,17 @@ Order: #27, #48 done (the nominal is in "How to run") and, beside them, #31
 
 ## How to run (Tier B)
 
-**The nominal deck (owner, 2026-12-28; card #48):** Unit 4's own rod types (Fig. 11), the as-printed tilt
-`pl1p7_0p8` with the axial burnup refitted under it, measured channel flows (`U4_FLOW=fig7`):
-`rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vB65c86e_cB4af83e_bpl1p7_0p8_rt9f0a8f`
-(built by `tools/nominal_fig11_tilt_fig7.sh`). Loop mode, `DRUM_TAU=3 B4_VST=296 B4_QG=34 B4_CLAMP=1`: 50.61 P0 at
-6.27 s, 20.49 GJ at 7 s, hottest rod 88.9 cal/g, no fuel past 120 cal/g. The excursion is very sensitive to the
+**The nominal deck (owner, 2027-01-01; cards #48, #51):** Unit 4's own rod types (Fig. 11), the as-printed tilt
+`pl1p7_0p8` with the axial burnup refitted under it, measured channel flows (`U4_FLOW=fig7`), and the **sourced
+void worth of 5 β imposed** (`U4_VOIDBM=1.535` on bracket B's void correction; an ASSUMPTION, labelled as such):
+`rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vC04f758_cB4af83e_bpl1p7_0p8_rt9f0a8f`
+(#48's build, `tools/nominal_fig11_tilt_fig7.sh`, with `U4_VOIDBM=1.535`; fuel COMPO `_ACompoVBm1p535` from
+`tools/compo_voidB.py --mult 1.535`; export `tierb_xs_08a6a656.h5`). Loop mode, `DRUM_TAU=3 B4_VST=296 B4_QG=34
+B4_CLAMP=1`: 141.3 P0 at 6.93 s, 28.81 GJ at 7 s; hottest rod 118.6 cal/g at 7 s, levelling near 149 at 7.93 s with
+15.5 t past 120 cal/g and none past 160. The peak is at the end of a 700-step run: run 900 steps to see the outcome
+(the first such run stopped at 7.94 s on a channel solve). The computed void worth is 3.33 β: the same stem with
+`_vB65c86e` (#48's nominal: 50.61 P0 at 6.27 s, 20.49 GJ, hottest rod 88.9 cal/g, nothing past 120) is the lower
+bracket for B5. The excursion is very sensitive to the
 axial burnup profile (a 0.56 % refit moved the peak from 83 to 51 P0): an axial file must be refitted under the
 burnup map it is used with, and its fit uncertainty is a first-rank B5 input. The stems below are earlier
 reference decks (Tier A band, newton verification), not the nominal.

@@ -1,6 +1,6 @@
 ---
 id: 36
-status: doing
+status: done
 priority: Normal
 blocked_by: []
 tags: [tier-a, neutronics, burnup, uq]
@@ -131,3 +131,4 @@ the sources (placement worth up to +10 860 pcm). Enters B5 as an uncertain input
       - dumps `tierb/xs/<stem>_tbd0/` for spr172 and per172 (675 MB each, deletable).
     - Scratch: `~/rbmk_logs/card36b/`.
     - No `sources/` file or Tier B source was changed. (by @assistant)
+- 2027-01-01 (review and close): Worker's score lines and void-worth arithmetic checked against `~/rbmk_logs/card36b/score.txt` and `void.log`; nothing rerun. Clustered (blk, alt) and dispersed (spr, per) fresh fuel are all refuted by the pre-AZ-5 record, and the spread member moves the void worth only from 3.332 to 3.391 β. **Owner decision: closed with no placement bracket.** The nominal keeps its smooth burnup map (10.9 MWd/kgU plus the planar tilt); `U4_FRESH` stays as an option (off = byte-identical). The acceptance criterion (a placement family for B5) is not met and is withdrawn: #41 carries no placement input. (by @assistant)

@@ -2,7 +2,7 @@
 id: 41
 status: backlog
 priority: Normal
-blocked_by: [36]
+blocked_by: []
 tags: [tier-b, uq]
 ---
 
@@ -65,3 +65,4 @@ worth (brackets A/B), CPS worth, flow, subcooling, B₄C density, pin peaking, s
 - 2026-12-28: The nominal for the Morris screening is fixed (owner): the #48 deck `…_fig7_…_ax54124b_…_bpl1p7_0p8_rt9f0a8f` in loop mode (50.61 P0, 20.49 GJ, hottest rod 88.9 cal/g). Every perturbed member that changes the burnup map refits the axial file under it; the axial fit uncertainty is sampled separately. (by @assistant)
 - 2026-12-28: #31 closed (clamp adopted as the reading; flag members that reach 2000 K) and #50 closed (pump speed bracket `LOOP_PSPEED` nom / 0.77–0.84). Remaining blocker: #36, the clustered-fresh-fuel deck, being built. (by @assistant)
 - 2027-01-01: Owner decision: prompt criticality is dropped as a requirement (never measured; may depend on phase changes, channel damage and material relocation outside this model). The study's outputs are the excursion size and the fuel past the failure levels (hottest-rod basis), not whether the core goes prompt critical. Recorded in CLAUDE.md. (by @assistant)
+- 2027-01-01: Unblocked (#36 closed with no placement bracket). **Nominal changed (owner): void worth 5 β imposed** (`_vC04f758`, card #51: 141 P0 at 6.93 s, hottest rod 118.6 cal/g at 7 s and 148.9 at 7.93 s, 15.5 t past 120 cal/g). Void worth is a first-rank input with range 3.33 β (computed, `_vB65c86e`: 51 P0, 88.9 cal/g) to 5 β (sourced); the axial burnup profile is the other. Runs on the 5 β nominal should go past 7 s (the peak is at 6.93 s); one did stop at 7.94 s on a channel solve. No placement input. (by @assistant)

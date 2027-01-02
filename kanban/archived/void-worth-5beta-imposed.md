@@ -1,6 +1,6 @@
 ---
 id: 51
-status: doing
+status: done
 priority: High
 blocked_by: []
 tags: [tier-a, tier-b, neutronics, uq]
@@ -129,3 +129,4 @@ own void worth, not fitted to any post-AZ-5 quantity. The post-AZ-5 record stays
   - Drums at 7.93 s: L 73.08 (DREG 75.12), R 77.77 (DREG 87.82) kgf/cm².
   - **Reading.** The sourced 5 β turns the nominal's mild excursion (51 P0, 88.9 cal/g) into one of 141 P0 that puts 7 % of the fuel past 120 cal/g, the lowest failure level tabulated, and none past 160. It is still not prompt critical (period 0.60 s). Void worth is a first-rank B5 input beside the axial burnup profile; whether C or B is the panel's default is the owner's call. (by @assistant)
 - 2027-01-01: Owner decision: prompt criticality is not a requirement; the significant excursion is enough. The 5 β result (141 P0, 15.5 t past 120 cal/g, period 0.60 s) is therefore judged on excursion size and fuel enthalpy only. The card stays open until #36's dispersed-placement probe reports its computed void worth. (by @assistant)
+- 2027-01-01 (close): **Owner decision: 5 β is the default; "let's take the source."** #36's probe found no sourced placement that raises the computed worth (3.391 β at best). The nominal deck is now `rbmk_unit4_a7_fig7_acco668_f7ea89d9_dev_ax54124b_kin700v40g12shvdfr025fi60cc01dt001_vC04f758_cB4af83e_bpl1p7_0p8_rt9f0a8f` (`U4_VOIDBM=1.535`, export `tierb_xs_08a6a656.h5`), labelled as a sourced value imposed (ASSUMPTION: the shape of ρ(γ) is bracket B's). The computed 3.33 β deck (`_vB65c86e`, #48's nominal) becomes the lower bracket in #41. CLAUDE.md updated. Left open for whoever next needs t > 7.93 s: the channel-659 solve failure at 7.94 s (`b4_loop_colfail_t7.94.jls`). (by @assistant)

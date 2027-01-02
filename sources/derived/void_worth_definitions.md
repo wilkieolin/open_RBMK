@@ -107,3 +107,5 @@ Notes for B5 (#41): #47 run 1 found void bracket A still gives an excursion (109
 void worth sets the size by ~×2 but not, alone, whether it happens; member C will enlarge it. Member C must carry
 its label in every output ("void worth imposed from the sources, not computed"). S4's 1.29 β is not a bracket
 member: it is a superseded station figure for full power, below the computed A.
+
+**2027-01-01 (owner decision, card #51):** member C (5 β imposed) is the default of the nominal deck; member B (3.33 β computed on the nominal family) is the lower bracket. Card #36 found no sourced burnup placement that raises the computed worth (dispersed fresh fuel: 3.391 β, and refuted by the t = 0 record).
